@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf7">
+  <title>LaTeX 论文插图，从导出到并排排版 · songyu0903</title>
+  <meta name="description" content="按图的类型选择 PDF 或 PNG，再用 graphicx 和 subcaption 组织子图、图注与交叉引用。">
+  <link rel="canonical" href="https://songyu0903.github.io/writing/latex-publication-figures/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="研究笔记" href="/index.xml">
+  <link rel="stylesheet" href="/assets/academic.css">
+</head>
+<body>
+  <a class="skip-nav" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="site-container site-top">
+      <a class="site-brand" href="/" aria-label="songyu0903 的学术主页">
+        <img src="/assets/mark.svg" width="33" height="33" alt="">
+        <span>songyu0903</span>
+      </a>
+      <nav aria-label="主导航" class="site-nav"><a href="/">首页</a><a href="/research/">研究方向</a><a href="/notes/">研究笔记</a><a href="/writing/" aria-current="page">排版与绘图</a><a href="/about/">关于</a></nav>
+      <a class="site-github" href="https://github.com/songyu0903">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="site-container article-page">
+  <header class="page-intro article-intro">
+    <nav class="breadcrumbs" aria-label="当前位置"><a href="/writing/">排版与科研绘图</a></nav>
+    <h1>LaTeX 论文插图，从导出到并排排版</h1>
+    <p>按图的类型选择 PDF 或 PNG，再用 graphicx 和 subcaption 组织子图、图注与交叉引用。</p>
+    <time datetime="2026-12-13">2026-12-13</time>
+  </header>
+  <div class="article-layout">
+    <nav class="article-toc" aria-label="本文目录">
+      <p>本文目录</p><ol><li><a href="#section-1">按最终栏宽选格式</a></li><li><a href="#section-2">让两张图共享一个图注</a></li><li><a href="#section-3">让编号和版面自动调整</a></li><li><a href="#references">进一步阅读</a></li></ol>
+    </nav>
+    <article class="note-text"><section id="section-1"><h2>按最终栏宽选格式</h2><p>折线图和示意图通常适合导出为矢量 PDF，调整到论文栏宽后文字与线条仍能放大查看。显微照片和按像素着色的热图可保留为位图；PNG 适合需要无损保存的图像，像素尺寸按期刊要求和最终印刷尺寸确定。插入前检查图中文字、线宽和坐标单位。</p></section><section id="section-2"><h2>让两张图共享一个图注</h2><p>用 graphicx 的 \includegraphics 插图。示例用 subcaption 创建两个宽度各为 0.48\linewidth 的子图，\hfill 将余下空间留在中间。子图内部的 \linewidth 就是各自的边框宽度。示例图来自 mwe 包，可替换为自己的 PDF 或 PNG。</p><pre><code>\documentclass{article}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{mwe}
+\begin{document}
+
+See Figures~\ref{fig:overview} and \ref{fig:baseline}.
+
+\begin{figure}[tbp]
+  \centering
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{example-image-a}
+    \caption{Baseline}
+    \label{fig:baseline}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{example-image-b}
+    \caption{Proposed method}
+    \label{fig:proposed}
+  \end{subfigure}
+  \caption{Comparison of two methods.}
+  \label{fig:overview}
+\end{figure}
+
+\end{document}</code></pre></section><section id="section-3"><h2>让编号和版面自动调整</h2><p>把 \label 放在对应的 \caption 之后，这样 \ref 会读到正确的图号。[tbp] 允许 LaTeX 把图安排在页顶、页底或浮动页。定稿时按模板的单栏或双栏尺寸检查两图刻度能否直接比较，再确认总图注交代了变量、单位和各子图的含义。</p></section>
+      <section id="references"><h2>进一步阅读</h2><ul class="article-references"><li><a href="https://ctan.org/pkg/graphicx">CTAN · graphicx 图形宏包和使用指南 <span aria-hidden="true">↗</span></a></li><li><a href="https://ctan.org/pkg/subcaption">CTAN · subcaption 子图宏包 <span aria-hidden="true">↗</span></a></li><li><a href="https://ctan.org/pkg/mwe">CTAN · mwe 示例图片宏包 <span aria-hidden="true">↗</span></a></li></ul></section>
+    </article>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="site-container footer-content">
+      <div><a href="/" class="footer-identity">songyu0903</a><p>数学 · 组合优化与机器学习</p></div>
+      <nav aria-label="页脚导航"><a href="/research/">研究方向</a><a href="/notes/">研究笔记</a><a href="/writing/">排版与绘图</a><a href="/about/">关于</a><a href="/index.xml">RSS</a><a href="https://github.com/songyu0903">GitHub ↗</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

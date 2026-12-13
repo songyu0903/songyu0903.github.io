@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf7">
+  <title>动态规划 · songyu0903</title>
+  <meta name="description" content="研究问题中哪些历史信息必须进入状态，以及怎样根据最优子结构推导递推、处理边界并分析状态空间。">
+  <link rel="canonical" href="https://songyu0903.github.io/research/dynamic-programming/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="研究笔记" href="/index.xml">
+  <link rel="stylesheet" href="/assets/academic.css">
+  <link rel="stylesheet" href="/assets/research.css">
+</head>
+<body>
+  <a class="skip-nav" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="site-container site-top">
+      <a class="site-brand" href="/" aria-label="songyu0903 的学术主页">
+        <img src="/assets/mark.svg" width="33" height="33" alt="">
+        <span>songyu0903</span>
+      </a>
+      <nav aria-label="主导航" class="site-nav"><a href="/">首页</a><a href="/research/" aria-current="page">研究方向</a><a href="/notes/">研究笔记</a><a href="/writing/">排版与绘图</a><a href="/about/">关于</a></nav>
+      <a class="site-github" href="https://github.com/songyu0903">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main" class="research-page" tabindex="-1">
+  <div class="site-container">
+    <header class="research-masthead research-masthead--topic">
+      <nav class="research-crumb" aria-label="当前位置">
+        <a href="/">首页</a><span aria-hidden="true">/</span>
+        <a href="/research/">研究方向</a><span aria-hidden="true">/</span>
+        <span aria-current="page">动态规划</span>
+      </nav>
+      <h1>动态规划</h1>
+      <p>研究问题中哪些历史信息必须进入状态，以及怎样根据最优子结构推导递推、处理边界并分析状态空间。</p>
+    </header>
+    <div class="research-topic-grid">
+      <section aria-labelledby="research-question-heading">
+        <h2 id="research-question-heading">关注的问题</h2>
+        <ul class="research-questions"><li>一个状态需要记录哪些信息，才能让余下的决策独立于已经走过的路径？</li><li>压缩状态后，怎样选择更新顺序，避免直接读到刚刚覆盖的值？</li><li>状态空间依赖数值大小时，怎样区分多项式与伪多项式时间？</li></ul>
+      </section>
+      <section class="research-topic-note" aria-labelledby="research-note-heading">
+        <h2 id="research-note-heading">研究笔记</h2>
+        <a class="research-feature-link" href="/notes/dag-shortest-path/">
+          从最后一条边推导 DAG 最短路<span aria-hidden="true">↗</span>
+        </a>
+        <p>把每个顶点看作一个子问题，用拓扑顺序求解带负边的最短路。</p>
+      </section>
+    </div>
+    <section class="research-related" aria-labelledby="research-related-heading">
+      <h2 id="research-related-heading">相关方向</h2>
+      <ul>
+      <li><a href="/research/scheduling/">排序与调度<span aria-hidden="true">↗</span></a></li>
+      <li><a href="/research/tsp/">旅行商问题（TSP）<span aria-hidden="true">↗</span></a></li></ul>
+    </section>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="site-container footer-content">
+      <div><a href="/" class="footer-identity">songyu0903</a><p>数学 · 组合优化与机器学习</p></div>
+      <nav aria-label="页脚导航"><a href="/research/">研究方向</a><a href="/notes/">研究笔记</a><a href="/writing/">排版与绘图</a><a href="/about/">关于</a><a href="/index.xml">RSS</a><a href="https://github.com/songyu0903">GitHub ↗</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

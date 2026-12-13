@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf7">
+  <title>研究方向 · songyu0903</title>
+  <meta name="description" content="供应链、机器学习、排序与调度、动态规划和旅行商问题。">
+  <link rel="canonical" href="https://songyu0903.github.io/research/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="研究笔记" href="/index.xml">
+  <link rel="stylesheet" href="/assets/academic.css">
+  <link rel="stylesheet" href="/assets/research.css">
+</head>
+<body>
+  <a class="skip-nav" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="site-container site-top">
+      <a class="site-brand" href="/" aria-label="songyu0903 的学术主页">
+        <img src="/assets/mark.svg" width="33" height="33" alt="">
+        <span>songyu0903</span>
+      </a>
+      <nav aria-label="主导航" class="site-nav"><a href="/">首页</a><a href="/research/" aria-current="page">研究方向</a><a href="/notes/">研究笔记</a><a href="/writing/">排版与绘图</a><a href="/about/">关于</a></nav>
+      <a class="site-github" href="https://github.com/songyu0903">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main" class="research-page" tabindex="-1">
+  <div class="site-container">
+    <header class="research-masthead">
+      <h1>研究方向</h1>
+      <p>我关注如何用数学描述离散决策、用算法求解，以及如何检验机器学习对实际决策的帮助。以下是以组合优化与机器学习为主线的五个研究方向。</p>
+    </header>
+    <div class="research-grid">
+    <article class="research-card" id="supply-chain" aria-labelledby="supply-chain-title">
+      <h2 id="supply-chain-title">
+        <a class="research-card-link" href="/research/supply-chain/">
+          供应链<span aria-hidden="true">↗</span>
+        </a>
+      </h2>
+      <p>把选址、运输、库存和服务水平放进同一个模型，观察需求波动与供应中断如何改变成本和可行方案。</p>
+      <a class="research-note-link" href="/notes/inventory-critical-fractile/">单周期库存，为什么要看需求分位数</a>
+    </article>
+    <article class="research-card" id="machine-learning" aria-labelledby="machine-learning-title">
+      <h2 id="machine-learning-title">
+        <a class="research-card-link" href="/research/machine-learning/">
+          机器学习<span aria-hidden="true">↗</span>
+        </a>
+      </h2>
+      <p>关注预测、排序与搜索怎样辅助组合优化，并用真实成本、约束满足率和求解时间评估最终决策。</p>
+      <a class="research-note-link" href="/notes/algorithm-selection/">让模型为每个实例选求解器</a>
+    </article>
+    <article class="research-card" id="scheduling" aria-labelledby="scheduling-title">
+      <h2 id="scheduling-title">
+        <a class="research-card-link" href="/research/scheduling/">
+          排序与调度<span aria-hidden="true">↗</span>
+        </a>
+      </h2>
+      <p>从单机作业的处理顺序出发，比较完成时间、延期和资源占用等目标如何决定可用的排序规则。</p>
+      <a class="research-note-link" href="/notes/earliest-due-date/">单机排程怎么压低最大延误</a>
+    </article>
+    <article class="research-card" id="dynamic-programming" aria-labelledby="dynamic-programming-title">
+      <h2 id="dynamic-programming-title">
+        <a class="research-card-link" href="/research/dynamic-programming/">
+          动态规划<span aria-hidden="true">↗</span>
+        </a>
+      </h2>
+      <p>研究问题中哪些历史信息必须进入状态，以及怎样根据最优子结构推导递推、处理边界并分析状态空间。</p>
+      <a class="research-note-link" href="/notes/dag-shortest-path/">从最后一条边推导 DAG 最短路</a>
+    </article>
+    <article class="research-card" id="tsp" aria-labelledby="tsp-title">
+      <h2 id="tsp-title">
+        <a class="research-card-link" href="/research/tsp/">
+          旅行商问题（TSP）<span aria-hidden="true">↗</span>
+        </a>
+      </h2>
+      <p>用旅行商问题比较整数规划、下界与局部搜索，理解一条可行路线离全局最优还有多远。</p>
+      <a class="research-note-link" href="/notes/held-karp-tsp/">旅行商问题的子集动态规划</a>
+    </article>
+    </div>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="site-container footer-content">
+      <div><a href="/" class="footer-identity">songyu0903</a><p>数学 · 组合优化与机器学习</p></div>
+      <nav aria-label="页脚导航"><a href="/research/">研究方向</a><a href="/notes/">研究笔记</a><a href="/writing/">排版与绘图</a><a href="/about/">关于</a><a href="/index.xml">RSS</a><a href="https://github.com/songyu0903">GitHub ↗</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

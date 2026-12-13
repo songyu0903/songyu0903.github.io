@@ -1,43 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel>
-<title>Y.S · 研究笔记</title>
-<link>https://songyu0903.github.io/</link>
-<description>五篇研究笔记涵盖供应链、机器学习、排序与调度、动态规划和旅行商问题。</description>
-<language>zh-CN</language>
-<lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0800</lastBuildDate>
-<item>
-<title>供应链网络设计：仓库关停风险如何改变选址</title>
-<link>https://songyu0903.github.io/papers/supply-chain-optimization/</link>
-<guid>https://songyu0903.github.io/papers/supply-chain-optimization/</guid>
-<pubDate>Sun, 13 Dec 2026 00:00:00 +0800</pubDate>
-<description>用两个仓库和两个需求点的例子，建立含容量约束的两阶段选址模型，比较日常成本与中断成本。</description>
-</item>
-<item>
-<title>机器学习辅助组合优化，怎样验证决策真的变好了</title>
-<link>https://songyu0903.github.io/papers/machine-learning-combinatorial-optimization/</link>
-<guid>https://songyu0903.github.io/papers/machine-learning-combinatorial-optimization/</guid>
-<pubDate>Sun, 13 Dec 2026 00:00:00 +0800</pubDate>
-<description>从配对回放出发，检查预测模型带来的实际成本、约束满足率和分布外表现。</description>
-</item>
-<item>
-<title>单机作业排序：Smith 规则为什么有效</title>
-<link>https://songyu0903.github.io/papers/scheduling-sequencing/</link>
-<guid>https://songyu0903.github.io/papers/scheduling-sequencing/</guid>
-<pubDate>Sun, 13 Dec 2026 00:00:00 +0800</pubDate>
-<description>从加权完成时间出发，用相邻交换证明 Smith 规则，并通过三个作业说明排序对总成本的影响。</description>
-</item>
-<item>
-<title>动态规划的状态怎么设计，用 0/1 背包走一遍</title>
-<link>https://songyu0903.github.io/papers/dynamic-programming/</link>
-<guid>https://songyu0903.github.io/papers/dynamic-programming/</guid>
-<pubDate>Sun, 13 Dec 2026 00:00:00 +0800</pubDate>
-<description>用一个能手算的背包问题理解状态、最优子结构、倒序更新和伪多项式复杂度。</description>
-</item>
-<item>
-<title>旅行商问题入门，从子回路约束到 2-opt</title>
-<link>https://songyu0903.github.io/papers/traveling-salesperson-problem/</link>
-<guid>https://songyu0903.github.io/papers/traveling-salesperson-problem/</guid>
-<pubDate>Sun, 13 Dec 2026 00:00:00 +0800</pubDate>
-<description>用四城算例解释对称 TSP 的整数规划、2-opt 换边以及全局最优的判定。</description>
-</item>
+<rss version="2.0"><channel><title>songyu0903 · 研究笔记</title><link>https://songyu0903.github.io/notes/</link><description>组合优化与机器学习笔记</description><language>zh-CN</language>
+    <item><title>单周期库存，为什么要看需求分位数</title><link>https://songyu0903.github.io/notes/inventory-critical-fractile/</link><guid>https://songyu0903.github.io/notes/inventory-critical-fractile/</guid><description>用三种需求情景算出订货量，并看清缺货与积压成本如何决定分位数。</description><pubDate>Sat, 12 Dec 2026 16:00:00 GMT</pubDate></item>
+    <item><title>让模型为每个实例选求解器</title><link>https://songyu0903.github.io/notes/algorithm-selection/</link><guid>https://songyu0903.github.io/notes/algorithm-selection/</guid><description>用两组运行时间理解算法选择，以及什么时候值得先计算实例特征。</description><pubDate>Sat, 12 Dec 2026 16:00:00 GMT</pubDate></item>
+    <item><title>单机排程怎么压低最大延误</title><link>https://songyu0903.github.io/notes/earliest-due-date/</link><guid>https://songyu0903.github.io/notes/earliest-due-date/</guid><description>用三个作业和一次相邻交换，理解最早交期优先的最优性。</description><pubDate>Sat, 12 Dec 2026 16:00:00 GMT</pubDate></item>
+    <item><title>从最后一条边推导 DAG 最短路</title><link>https://songyu0903.github.io/notes/dag-shortest-path/</link><guid>https://songyu0903.github.io/notes/dag-shortest-path/</guid><description>把每个顶点看作一个子问题，用拓扑顺序求解带负边的最短路。</description><pubDate>Sat, 12 Dec 2026 16:00:00 GMT</pubDate></item>
+    <item><title>旅行商问题的子集动态规划</title><link>https://songyu0903.github.io/notes/held-karp-tsp/</link><guid>https://songyu0903.github.io/notes/held-karp-tsp/</guid><description>用已访问城市与路径终点描述状态，从一组四城距离算出最优回路。</description><pubDate>Sat, 12 Dec 2026 16:00:00 GMT</pubDate></item>
+    <item><title>LaTeX 多行公式的对齐与引用</title><link>https://songyu0903.github.io/writing/latex-equation-alignment/</link><guid>https://songyu0903.github.io/writing/latex-equation-alignment/</guid><description>用 amsmath 在等号处对齐推导，并给需要引用的结果留一个稳定编号。</description><pubDate>Sat, 12 Dec 2026 16:00:00 GMT</pubDate></item>
+    <item><title>LaTeX 论文插图，从导出到并排排版</title><link>https://songyu0903.github.io/writing/latex-publication-figures/</link><guid>https://songyu0903.github.io/writing/latex-publication-figures/</guid><description>按图的类型选择 PDF 或 PNG，再用 graphicx 和 subcaption 组织子图、图注与交叉引用。</description><pubDate>Sat, 12 Dec 2026 16:00:00 GMT</pubDate></item>
+    <item><title>用 TikZ 画易读的节点与连线图</title><link>https://songyu0903.github.io/writing/tikz-node-edge-diagrams/</link><guid>https://songyu0903.github.io/writing/tikz-node-edge-diagrams/</guid><description>用相对定位和可复用样式绘制一个三节点流程图，让节点间距、箭头和标签易于维护。</description><pubDate>Sat, 12 Dec 2026 16:00:00 GMT</pubDate></item>
+    <item><title>用 Matplotlib 生成可复做的实验结果图</title><link>https://songyu0903.github.io/writing/reproducible-matplotlib-result-figures/</link><guid>https://songyu0903.github.io/writing/reproducible-matplotlib-result-figures/</guid><description>使用固定示例数据计算均值和样本标准差，明确误差线含义，再导出 SVG 和 PDF。</description><pubDate>Sat, 12 Dec 2026 16:00:00 GMT</pubDate></item>
 </channel></rss>

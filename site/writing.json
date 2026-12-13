@@ -1,0 +1,150 @@
+[
+  {
+    "slug": "latex-equation-alignment",
+    "title": "LaTeX 多行公式的对齐与引用",
+    "summary": "用 amsmath 在等号处对齐推导，并给需要引用的结果留一个稳定编号。",
+    "blocks": [
+      {
+        "heading": "等号是对齐点",
+        "paragraphs": [
+          "在导言区加载 amsmath。连续推导可以用 align，每行把 & 放在希望对齐的关系符号前，通常是等号；两行之间用两个反斜杠换行。第二行只写 &=，就会从同一列的等号接着往下推导。"
+        ]
+      },
+      {
+        "heading": "给最终结果编号",
+        "paragraphs": [
+          "align 默认给每行编号。下面的推导把中间行标为 \\notag，在结果行用 \\label{eq:sample-mean} 保存编号。正文用 \\eqref{eq:sample-mean}，会自动带上圆括号。把标签取成公式含义，前面增删公式时，引用会随编号更新。"
+        ],
+        "code": "\\documentclass{article}\n\\usepackage{amsmath}\n\\begin{document}\n\n\\begin{align}\n  \\bar{x} &= \\frac{x_1+\\cdots+x_n}{n} \\notag \\\\\n          &= \\frac{1}{n}\\sum_{i=1}^{n} x_i \\label{eq:sample-mean}\n\\end{align}\n\nEquation~\\eqref{eq:sample-mean} gives the sample mean.\n\n\\end{document}",
+        "language": "latex"
+      },
+      {
+        "heading": "一组公式只需要一个编号时",
+        "paragraphs": [
+          "如果多行本来就是同一条公式，可以在 equation 里套一层 aligned，利用外层统一编号。整组无须编号时用 align*。首次编译若看到问号，通常再编译一次即可；若仍有问号，检查标签拼写、重复标签，以及标签是否写在被 \\notag 抑制的行。"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "title": "AMS · amsmath 用户手册",
+        "url": "https://www.ams.org/arc/tex/amsmath/amsldoc.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "latex-publication-figures",
+    "title": "LaTeX 论文插图，从导出到并排排版",
+    "summary": "按图的类型选择 PDF 或 PNG，再用 graphicx 和 subcaption 组织子图、图注与交叉引用。",
+    "blocks": [
+      {
+        "heading": "按最终栏宽选格式",
+        "paragraphs": [
+          "折线图和示意图通常适合导出为矢量 PDF，调整到论文栏宽后文字与线条仍能放大查看。显微照片和按像素着色的热图可保留为位图；PNG 适合需要无损保存的图像，像素尺寸按期刊要求和最终印刷尺寸确定。插入前检查图中文字、线宽和坐标单位。"
+        ]
+      },
+      {
+        "heading": "让两张图共享一个图注",
+        "paragraphs": [
+          "用 graphicx 的 \\includegraphics 插图。示例用 subcaption 创建两个宽度各为 0.48\\linewidth 的子图，\\hfill 将余下空间留在中间。子图内部的 \\linewidth 就是各自的边框宽度。示例图来自 mwe 包，可替换为自己的 PDF 或 PNG。"
+        ],
+        "code": "\\documentclass{article}\n\\usepackage{graphicx}\n\\usepackage{subcaption}\n\\usepackage{mwe}\n\\begin{document}\n\nSee Figures~\\ref{fig:overview} and \\ref{fig:baseline}.\n\n\\begin{figure}[tbp]\n  \\centering\n  \\begin{subfigure}[t]{0.48\\linewidth}\n    \\centering\n    \\includegraphics[width=\\linewidth]{example-image-a}\n    \\caption{Baseline}\n    \\label{fig:baseline}\n  \\end{subfigure}\\hfill\n  \\begin{subfigure}[t]{0.48\\linewidth}\n    \\centering\n    \\includegraphics[width=\\linewidth]{example-image-b}\n    \\caption{Proposed method}\n    \\label{fig:proposed}\n  \\end{subfigure}\n  \\caption{Comparison of two methods.}\n  \\label{fig:overview}\n\\end{figure}\n\n\\end{document}",
+        "language": "latex"
+      },
+      {
+        "heading": "让编号和版面自动调整",
+        "paragraphs": [
+          "把 \\label 放在对应的 \\caption 之后，这样 \\ref 会读到正确的图号。[tbp] 允许 LaTeX 把图安排在页顶、页底或浮动页。定稿时按模板的单栏或双栏尺寸检查两图刻度能否直接比较，再确认总图注交代了变量、单位和各子图的含义。"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "title": "CTAN · graphicx 图形宏包和使用指南",
+        "url": "https://ctan.org/pkg/graphicx"
+      },
+      {
+        "title": "CTAN · subcaption 子图宏包",
+        "url": "https://ctan.org/pkg/subcaption"
+      },
+      {
+        "title": "CTAN · mwe 示例图片宏包",
+        "url": "https://ctan.org/pkg/mwe"
+      }
+    ]
+  },
+  {
+    "slug": "tikz-node-edge-diagrams",
+    "title": "用 TikZ 画易读的节点与连线图",
+    "summary": "用相对定位和可复用样式绘制一个三节点流程图，让节点间距、箭头和标签易于维护。",
+    "blocks": [
+      {
+        "heading": "先安排信息的阅读顺序",
+        "paragraphs": [
+          "画算法流程时，先把主路径排成一行，让输入、中间状态和输出从左到右依次出现。箭头负责表达方向，短标签只写有区分作用的信息。遇到分支可把它挪到第二行，留出标注空间。调整前先在稿件的目标栏宽下查看一次，避免图在单独打开时清楚，放进论文后却读不出来。"
+        ]
+      },
+      {
+        "heading": "把外观写成可复用样式",
+        "paragraphs": [
+          "下面的示意图用 box 统一节点的圆角、宽度和边线，用 flow 统一箭头。positioning 提供 right=of，使对齐和间距随节点内容调整。保存为 diagram.tex，用 pdflatex diagram.tex 编译即可。示例使用常见的 article 文档类，TeX 环境需要安装 PGF/TikZ。"
+        ],
+        "code": "\\documentclass{article}\n\\usepackage{tikz}\n\\usetikzlibrary{positioning,arrows.meta}\n\\pagestyle{empty}\n\\begin{document}\n\\begin{center}\n\\begin{tikzpicture}[\n  node distance=11mm,\n  box/.style={draw, rounded corners=2pt, minimum width=20mm,\n              minimum height=7mm, font=\\small},\n  flow/.style={-{Stealth[length=2mm]}, semithick}\n]\n\\node[box] (input) {Data};\n\\node[box, right=of input] (model) {Model};\n\\node[box, right=of model] (output) {Decision};\n\\draw[flow] (input) -- (model);\n\\draw[flow] (model) -- (output);\n\\end{tikzpicture}\n\\end{center}\n\\end{document}",
+        "language": "latex"
+      },
+      {
+        "heading": "让黑白打印也保留含义",
+        "paragraphs": [
+          "需要区分常规流向与反馈时，可以用实线和虚线并加简短标注。先做一次灰度预览，确认箭头仍清晰、接在正确的节点上，长词也未把主路径挤乱。后续加节点时优先继承 box 或 flow，只把必要的差别写在对应节点或连线上。"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "title": "PGF/TikZ 手册 · 节点、定位与连线",
+        "url": "https://tikz.dev/tikz-shapes"
+      },
+      {
+        "title": "PGF/TikZ 手册 · 箭头",
+        "url": "https://tikz.dev/tikz-arrows"
+      }
+    ]
+  },
+  {
+    "slug": "reproducible-matplotlib-result-figures",
+    "title": "用 Matplotlib 生成可复做的实验结果图",
+    "summary": "使用固定示例数据计算均值和样本标准差，明确误差线含义，再导出 SVG 和 PDF。",
+    "blocks": [
+      {
+        "heading": "先确定每个点和误差线代表什么",
+        "paragraphs": [
+          "结果图至少应说明横轴的分组、纵轴的指标与单位，以及每组有几个观测。下面用三组虚构的运行时间演示，每组五次。点是算术平均值，误差线为均值上下各一个样本标准差，表示观测值的离散程度。若要回答均值估计有多精确，应根据实验设计另行构造并标注置信区间。"
+        ]
+      },
+      {
+        "heading": "从同一份数据导出两种矢量格式",
+        "paragraphs": [
+          "示例只依赖 Python 标准库和 Matplotlib。程序用同一份观测计算点和误差线，纵轴从零起，方便比较运行时间的绝对差异。运行后会在当前目录生成 SVG 和 PDF。"
+        ],
+        "code": "from statistics import mean, stdev\n\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\n\ntimes = [[1.7, 1.8, 1.9, 2.0, 2.1],\n         [3.0, 3.3, 3.4, 3.6, 3.7],\n         [5.0, 5.5, 5.8, 6.2, 6.5]]\ngroups = [\"50\", \"100\", \"200\"]\nfig, ax = plt.subplots(figsize=(4.3, 2.9), layout=\"constrained\")\nax.errorbar(groups, [mean(row) for row in times],\n            yerr=[stdev(row) for row in times],\n            fmt=\"o\", capsize=4, color=\"#2355a5\",\n            label=\"Mean +/- sample SD (n=5)\")\nax.set(xlabel=\"Jobs\", ylabel=\"Runtime (s)\", ylim=(0, None))\nax.legend(frameon=False)\nfor extension in (\"svg\", \"pdf\"):\n    fig.savefig(f\"runtime.{extension}\")\nplt.close(fig)",
+        "language": "python"
+      },
+      {
+        "heading": "把复做所需的信息留在图旁",
+        "paragraphs": [
+          "真实实验应把原始数据或数据版本、运行命令和绘图依赖一起保存。图注写明一次运行如何定义、各组样本数、误差线的计算方式。导出后按论文实际版面打开 PDF，检查字号、单位和误差线端帽是否易读，并确认网页引用的 SVG 与论文里的 PDF 来自同一次运行。"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "title": "Matplotlib 官方文档 · Axes.errorbar",
+        "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.errorbar.html"
+      },
+      {
+        "title": "Matplotlib 官方文档 · Figure.savefig",
+        "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html"
+      }
+    ]
+  }
+]

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf7">
+  <title>研究笔记 · songyu0903</title>
+  <meta name="description" content="模型、算例和进一步阅读资料。">
+  <link rel="canonical" href="https://songyu0903.github.io/notes/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="研究笔记" href="/index.xml">
+  <link rel="stylesheet" href="/assets/academic.css">
+</head>
+<body>
+  <a class="skip-nav" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="site-container site-top">
+      <a class="site-brand" href="/" aria-label="songyu0903 的学术主页">
+        <img src="/assets/mark.svg" width="33" height="33" alt="">
+        <span>songyu0903</span>
+      </a>
+      <nav aria-label="主导航" class="site-nav"><a href="/">首页</a><a href="/research/">研究方向</a><a href="/notes/" aria-current="page">研究笔记</a><a href="/writing/">排版与绘图</a><a href="/about/">关于</a></nav>
+      <a class="site-github" href="https://github.com/songyu0903">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="site-container notes-page">
+  <header class="page-intro">
+    <h1>研究笔记</h1><p>每篇从一个问题出发，给出模型、可核算的算例和进一步阅读的资料。</p>
+  </header>
+  <ol class="note-list notes-archive">
+    <li class="note-row">
+      <a class="note-category" href="/research/supply-chain/">供应链</a>
+      <h3><a href="/notes/inventory-critical-fractile/">单周期库存，为什么要看需求分位数</a></h3>
+      <p>用三种需求情景算出订货量，并看清缺货与积压成本如何决定分位数。</p>
+    </li>
+    <li class="note-row">
+      <a class="note-category" href="/research/machine-learning/">机器学习</a>
+      <h3><a href="/notes/algorithm-selection/">让模型为每个实例选求解器</a></h3>
+      <p>用两组运行时间理解算法选择，以及什么时候值得先计算实例特征。</p>
+    </li>
+    <li class="note-row">
+      <a class="note-category" href="/research/scheduling/">排序与调度</a>
+      <h3><a href="/notes/earliest-due-date/">单机排程怎么压低最大延误</a></h3>
+      <p>用三个作业和一次相邻交换，理解最早交期优先的最优性。</p>
+    </li>
+    <li class="note-row">
+      <a class="note-category" href="/research/dynamic-programming/">动态规划</a>
+      <h3><a href="/notes/dag-shortest-path/">从最后一条边推导 DAG 最短路</a></h3>
+      <p>把每个顶点看作一个子问题，用拓扑顺序求解带负边的最短路。</p>
+    </li>
+    <li class="note-row">
+      <a class="note-category" href="/research/tsp/">旅行商问题（TSP）</a>
+      <h3><a href="/notes/held-karp-tsp/">旅行商问题的子集动态规划</a></h3>
+      <p>用已访问城市与路径终点描述状态，从一组四城距离算出最优回路。</p>
+    </li></ol>
+</main>
+  <footer class="site-footer">
+    <div class="site-container footer-content">
+      <div><a href="/" class="footer-identity">songyu0903</a><p>数学 · 组合优化与机器学习</p></div>
+      <nav aria-label="页脚导航"><a href="/research/">研究方向</a><a href="/notes/">研究笔记</a><a href="/writing/">排版与绘图</a><a href="/about/">关于</a><a href="/index.xml">RSS</a><a href="https://github.com/songyu0903">GitHub ↗</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

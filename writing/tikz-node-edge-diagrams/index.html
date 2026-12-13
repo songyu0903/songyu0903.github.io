@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf7">
+  <title>用 TikZ 画易读的节点与连线图 · songyu0903</title>
+  <meta name="description" content="用相对定位和可复用样式绘制一个三节点流程图，让节点间距、箭头和标签易于维护。">
+  <link rel="canonical" href="https://songyu0903.github.io/writing/tikz-node-edge-diagrams/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="研究笔记" href="/index.xml">
+  <link rel="stylesheet" href="/assets/academic.css">
+</head>
+<body>
+  <a class="skip-nav" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="site-container site-top">
+      <a class="site-brand" href="/" aria-label="songyu0903 的学术主页">
+        <img src="/assets/mark.svg" width="33" height="33" alt="">
+        <span>songyu0903</span>
+      </a>
+      <nav aria-label="主导航" class="site-nav"><a href="/">首页</a><a href="/research/">研究方向</a><a href="/notes/">研究笔记</a><a href="/writing/" aria-current="page">排版与绘图</a><a href="/about/">关于</a></nav>
+      <a class="site-github" href="https://github.com/songyu0903">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="site-container article-page">
+  <header class="page-intro article-intro">
+    <nav class="breadcrumbs" aria-label="当前位置"><a href="/writing/">排版与科研绘图</a></nav>
+    <h1>用 TikZ 画易读的节点与连线图</h1>
+    <p>用相对定位和可复用样式绘制一个三节点流程图，让节点间距、箭头和标签易于维护。</p>
+    <time datetime="2026-12-13">2026-12-13</time>
+  </header>
+  <div class="article-layout">
+    <nav class="article-toc" aria-label="本文目录">
+      <p>本文目录</p><ol><li><a href="#section-1">先安排信息的阅读顺序</a></li><li><a href="#section-2">把外观写成可复用样式</a></li><li><a href="#section-3">让黑白打印也保留含义</a></li><li><a href="#references">进一步阅读</a></li></ol>
+    </nav>
+    <article class="note-text"><section id="section-1"><h2>先安排信息的阅读顺序</h2><p>画算法流程时，先把主路径排成一行，让输入、中间状态和输出从左到右依次出现。箭头负责表达方向，短标签只写有区分作用的信息。遇到分支可把它挪到第二行，留出标注空间。调整前先在稿件的目标栏宽下查看一次，避免图在单独打开时清楚，放进论文后却读不出来。</p></section><section id="section-2"><h2>把外观写成可复用样式</h2><p>下面的示意图用 box 统一节点的圆角、宽度和边线，用 flow 统一箭头。positioning 提供 right=of，使对齐和间距随节点内容调整。保存为 diagram.tex，用 pdflatex diagram.tex 编译即可。示例使用常见的 article 文档类，TeX 环境需要安装 PGF/TikZ。</p><pre><code>\documentclass{article}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+\begin{tikzpicture}[
+  node distance=11mm,
+  box/.style={draw, rounded corners=2pt, minimum width=20mm,
+              minimum height=7mm, font=\small},
+  flow/.style={-{Stealth[length=2mm]}, semithick}
+]
+\node[box] (input) {Data};
+\node[box, right=of input] (model) {Model};
+\node[box, right=of model] (output) {Decision};
+\draw[flow] (input) -- (model);
+\draw[flow] (model) -- (output);
+\end{tikzpicture}
+\end{center}
+\end{document}</code></pre></section><section id="section-3"><h2>让黑白打印也保留含义</h2><p>需要区分常规流向与反馈时，可以用实线和虚线并加简短标注。先做一次灰度预览，确认箭头仍清晰、接在正确的节点上，长词也未把主路径挤乱。后续加节点时优先继承 box 或 flow，只把必要的差别写在对应节点或连线上。</p></section>
+      <section id="references"><h2>进一步阅读</h2><ul class="article-references"><li><a href="https://tikz.dev/tikz-shapes">PGF/TikZ 手册 · 节点、定位与连线 <span aria-hidden="true">↗</span></a></li><li><a href="https://tikz.dev/tikz-arrows">PGF/TikZ 手册 · 箭头 <span aria-hidden="true">↗</span></a></li></ul></section>
+    </article>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="site-container footer-content">
+      <div><a href="/" class="footer-identity">songyu0903</a><p>数学 · 组合优化与机器学习</p></div>
+      <nav aria-label="页脚导航"><a href="/research/">研究方向</a><a href="/notes/">研究笔记</a><a href="/writing/">排版与绘图</a><a href="/about/">关于</a><a href="/index.xml">RSS</a><a href="https://github.com/songyu0903">GitHub ↗</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

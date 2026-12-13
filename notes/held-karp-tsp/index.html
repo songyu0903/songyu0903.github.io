@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf7">
+  <title>旅行商问题的子集动态规划 · songyu0903</title>
+  <meta name="description" content="用已访问城市与路径终点描述状态，从一组四城距离算出最优回路。">
+  <link rel="canonical" href="https://songyu0903.github.io/notes/held-karp-tsp/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="研究笔记" href="/index.xml">
+  <link rel="stylesheet" href="/assets/academic.css">
+</head>
+<body>
+  <a class="skip-nav" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="site-container site-top">
+      <a class="site-brand" href="/" aria-label="songyu0903 的学术主页">
+        <img src="/assets/mark.svg" width="33" height="33" alt="">
+        <span>songyu0903</span>
+      </a>
+      <nav aria-label="主导航" class="site-nav"><a href="/">首页</a><a href="/research/">研究方向</a><a href="/notes/" aria-current="page">研究笔记</a><a href="/writing/">排版与绘图</a><a href="/about/">关于</a></nav>
+      <a class="site-github" href="https://github.com/songyu0903">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="site-container article-page">
+  <header class="page-intro article-intro">
+    <nav class="breadcrumbs" aria-label="当前位置"><a href="/notes/">研究笔记</a><span aria-hidden="true">/</span><a href="/research/tsp/">旅行商问题（TSP）</a></nav>
+    <h1>旅行商问题的子集动态规划</h1>
+    <p>用已访问城市与路径终点描述状态，从一组四城距离算出最优回路。</p>
+    <time datetime="2026-12-13">2026-12-13</time>
+  </header>
+  <div class="article-layout">
+    <nav class="article-toc" aria-label="本文目录">
+      <p>本文目录</p><ol><li><a href="#section-1">一个状态记住什么</a></li><li><a href="#section-2">一步扩展一个城市</a></li><li><a href="#section-3">从四城算例看回路</a></li><li><a href="#references">进一步阅读</a></li></ol>
+    </nav>
+    <article class="note-text"><section id="section-1"><h2>一个状态记住什么</h2><p>固定从城市 A 出发。令 D(S, j) 表示恰好访问过集合 S 中的城市、停在 j 的最短路径长度，其中 S 不含 A，j 属于 S。若两个部分路线到过同一批城市且停在同一处，只需保留较短的那条，因为它们接下来拥有相同的走法。</p></section><section id="section-2"><h2>一步扩展一个城市</h2><p>当 S 只有 j 时，状态值就是 A 到 j 的距离。更大的集合可以先移去 j，逐个考察最后到达 j 之前可能停在哪座城市，比较前一状态加上最后一步的距离。所有城市访问完毕后，还要把回到 A 的距离加上，再在各个终点中取最小值。</p></section><section id="section-3"><h2>从四城算例看回路</h2><p>设对称距离 AB、AC、AD、BC、BD、CD 依次为 2、3、4、2、5、3。访问 B、C 且在 C 停下的状态为 2 + 2 = 4。由此扩展到 D 得到长度 7，与另一条到 D 的长度 10 比较后取 7。以 B、C、D 结束再返回 A 的最小长度分别为 11、13、11，因此 A→B→C→D→A 是一条最优回路。这种 Held–Karp 算法的标准实现需 O(n²·2ⁿ) 时间。</p></section>
+      <section id="references"><h2>进一步阅读</h2><ul class="article-references"><li><a href="https://epubs.siam.org/doi/10.1137/0110015">Held 与 Karp · A Dynamic Programming Approach to Sequencing Problems <span aria-hidden="true">↗</span></a></li><li><a href="https://mathworld.wolfram.com/Held-KarpAlgorithm.html">Wolfram MathWorld · Held–Karp 算法递推与复杂度 <span aria-hidden="true">↗</span></a></li></ul></section>
+    </article>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="site-container footer-content">
+      <div><a href="/" class="footer-identity">songyu0903</a><p>数学 · 组合优化与机器学习</p></div>
+      <nav aria-label="页脚导航"><a href="/research/">研究方向</a><a href="/notes/">研究笔记</a><a href="/writing/">排版与绘图</a><a href="/about/">关于</a><a href="/index.xml">RSS</a><a href="https://github.com/songyu0903">GitHub ↗</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

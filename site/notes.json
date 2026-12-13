@@ -1,0 +1,148 @@
+[
+  {
+    "topic": "supply-chain",
+    "slug": "inventory-critical-fractile",
+    "title": "单周期库存，为什么要看需求分位数",
+    "summary": "用三种需求情景算出订货量，并看清缺货与积压成本如何决定分位数。",
+    "blocks": [
+      {
+        "heading": "把订货量放进成本",
+        "paragraphs": [
+          "一个摊位需要在开售前订好当天的鲜花，营业期间无法补货。设 Q 是订货量，D 是实际需求。每剩一束损失 2 元，每少一束损失 3 元。销售结束后，两种损失分别按实际积压和缺货数量计算。目标是让这些情景下的平均损失尽可能小。"
+        ]
+      },
+      {
+        "heading": "多订一束值多少钱",
+        "paragraphs": [
+          "当 D ≤ Q，多订的一束会积压，增加 2 元成本。当 D > Q，它可以减少 3 元缺货损失。需求和订货量都取整数时，只要 P(D ≤ Q) < 3/5，多订一束就能降低期望成本。因此可选累计概率首次达到 60% 的订货量。缺货越贵，这个分位数就越高。"
+        ]
+      },
+      {
+        "heading": "用三个情景核对",
+        "paragraphs": [
+          "需求为 20、50、110 束的概率分别是 30%、45%、25%。累计概率到 50 束时第一次达到 60% 以上，所以订 50 束。期望损失为 0.30 × 30 × 2 + 0.25 × 60 × 3 = 63 元。若按平均需求订 56 束，期望损失是 67.5 元。这里统一使用同一组需求情景和成本，差别来自订货量本身。"
+        ]
+      }
+    ],
+    "references": [
+      {"title": "MIT OpenCourseWare · Newsvendor Inventory Problem", "url": "https://ocw.mit.edu/courses/15-772j-d-lab-supply-chains-fall-2014/resources/mit15_772jf14_newsboy/"}
+    ]
+  },
+  {
+    "topic": "machine-learning",
+    "slug": "algorithm-selection",
+    "title": "让模型为每个实例选求解器",
+    "summary": "用两组运行时间理解算法选择，以及什么时候值得先计算实例特征。",
+    "blocks": [
+      {
+        "heading": "实例决定用哪一个",
+        "paragraphs": [
+          "同一个问题的不同实例，可能适合不同求解器。以布尔可满足性（SAT）为例，可以记录实例的变量数、子句数和一次短时探测的结果，再结合历史运行时间，为新实例选择候选求解器。预测的对象是各求解器的耗时或表现，返回的解仍由求解器产生。"
+        ]
+      },
+      {
+        "heading": "特征也占用时间",
+        "paragraphs": [
+          "设两类实例数量相等。求解器甲在两组分别耗时 1 秒和 14 秒，求解器乙耗时 6 秒和 3 秒。固定使用较快的乙，平均耗时为 4.5 秒。若按组总能选对，平均求解耗时降为 2 秒。假设提取特征每次需要 0.5 秒，端到端耗时就是 2.5 秒。误选和额外探测都会消耗这部分收益。"
+        ]
+      },
+      {
+        "heading": "记录超时和回退",
+        "paragraphs": [
+          "对照实验应给不同策略相同的总时限，并把提取特征的时间计入预算。约定探测超时后使用哪个默认求解器，同时报告在时限内解出的比例和总耗时。SATzilla 是这种按实例选择算法的一个经典实例。"
+        ]
+      }
+    ],
+    "references": [
+      {"title": "Xu 等 · SATzilla: Portfolio-based Algorithm Selection for SAT", "url": "https://arxiv.org/abs/1111.2249"}
+    ]
+  },
+  {
+    "topic": "scheduling",
+    "slug": "earliest-due-date",
+    "title": "单机排程怎么压低最大延误",
+    "summary": "用三个作业和一次相邻交换，理解最早交期优先的最优性。",
+    "blocks": [
+      {
+        "heading": "先确定要优化的指标",
+        "paragraphs": [
+          "一台机器一次加工一个作业。所有作业在时刻 0 就绪，开工后不中断，也没有换线时间。若某作业在时刻 C 完成，交期为 d，则延误量为 C − d，提前完成时这个值可以为负。为了让最严重的延误尽可能小，可以按交期从早到晚排程，也就是 EDD。"
+        ]
+      },
+      {
+        "heading": "交换一个交期逆序",
+        "paragraphs": [
+          "考虑两个相邻作业。原本交期早的作业被放在后面，在时刻 t 完成。交换后，它提前完成。交期较晚的作业移到 t 完成，它的延误也不会超过原来那个作业在 t 的延误。其余作业的完成时间都一样。逐次消去交期逆序，最大延误不会上升。"
+        ]
+      },
+      {
+        "heading": "三个作业手算一遍",
+        "paragraphs": [
+          "A、B、C 的加工时间分别为 4、2、3，交期分别为 6、3、8。按 B→A→C 加工，完成时刻是 2、6、9，最大延误为 1。改成 A→B→C，B 会晚 3 个时间单位。所有作业共需 9 个单位，最后一个作业的交期至多是 8，因此最大延误至少为 1，恰好由 EDD 达到。"
+        ]
+      }
+    ],
+    "references": [
+      {"title": "NYU Stern · 单机交期调度讲义", "url": "https://web-static.stern.nyu.edu/om/faculty/pinedo/scheduling/shakhlevich/handout04.pdf"}
+    ]
+  },
+  {
+    "topic": "dynamic-programming",
+    "slug": "dag-shortest-path",
+    "title": "从最后一条边推导 DAG 最短路",
+    "summary": "把每个顶点看作一个子问题，用拓扑顺序求解带负边的最短路。",
+    "blocks": [
+      {
+        "heading": "让依赖先算出来",
+        "paragraphs": [
+          "在有向无环图（DAG）中，从起点 s 到某个顶点 v 的路径总有一条最后的边 u→v。对每个前驱 u，把到 u 的最短距离与最后一条边的权重相加，取最小值便得到到 v 的最短距离。将起点距离设为 0，不可达的顶点视作无穷远。拓扑顺序保证各前驱都先于 v 处理。"
+        ]
+      },
+      {
+        "heading": "一条负权边的影响",
+        "paragraphs": [
+          "设边 s→a、s→b、a→b、a→t、b→t 的权重依次为 3、6、−4、4、2。先算得 a 的距离为 3，再比较到 b 的两条路线，得到 min(6, 3 − 4) = −1。到 t 则有 min(3 + 4, −1 + 2) = 1，最短路径为 s→a→b→t。"
+        ]
+      },
+      {
+        "heading": "成本随图的大小增长",
+        "paragraphs": [
+          "拓扑排序和沿边更新合计只需 O(|V| + |E|) 时间。负权边可以一同处理，因为图中不存在回路。需要恢复路径时，在更新每个最短距离的同时记下产生这个值的前驱，再从终点逐步向前追溯即可。"
+        ]
+      }
+    ],
+    "references": [
+      {"title": "MIT 6.006 · DAG 松弛与最短路", "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-16-dijkstra/"}
+    ]
+  },
+  {
+    "topic": "tsp",
+    "slug": "held-karp-tsp",
+    "title": "旅行商问题的子集动态规划",
+    "summary": "用已访问城市与路径终点描述状态，从一组四城距离算出最优回路。",
+    "blocks": [
+      {
+        "heading": "一个状态记住什么",
+        "paragraphs": [
+          "固定从城市 A 出发。令 D(S, j) 表示恰好访问过集合 S 中的城市、停在 j 的最短路径长度，其中 S 不含 A，j 属于 S。若两个部分路线到过同一批城市且停在同一处，只需保留较短的那条，因为它们接下来拥有相同的走法。"
+        ]
+      },
+      {
+        "heading": "一步扩展一个城市",
+        "paragraphs": [
+          "当 S 只有 j 时，状态值就是 A 到 j 的距离。更大的集合可以先移去 j，逐个考察最后到达 j 之前可能停在哪座城市，比较前一状态加上最后一步的距离。所有城市访问完毕后，还要把回到 A 的距离加上，再在各个终点中取最小值。"
+        ]
+      },
+      {
+        "heading": "从四城算例看回路",
+        "paragraphs": [
+          "设对称距离 AB、AC、AD、BC、BD、CD 依次为 2、3、4、2、5、3。访问 B、C 且在 C 停下的状态为 2 + 2 = 4。由此扩展到 D 得到长度 7，与另一条到 D 的长度 10 比较后取 7。以 B、C、D 结束再返回 A 的最小长度分别为 11、13、11，因此 A→B→C→D→A 是一条最优回路。这种 Held–Karp 算法的标准实现需 O(n²·2ⁿ) 时间。"
+        ]
+      }
+    ],
+    "references": [
+      {"title": "Held 与 Karp · A Dynamic Programming Approach to Sequencing Problems", "url": "https://epubs.siam.org/doi/10.1137/0110015"},
+      {"title": "Wolfram MathWorld · Held–Karp 算法递推与复杂度", "url": "https://mathworld.wolfram.com/Held-KarpAlgorithm.html"}
+    ]
+  }
+]
