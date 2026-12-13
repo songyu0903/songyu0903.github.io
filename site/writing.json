@@ -1,60 +1,63 @@
 [
   {
     "slug": "latex-equation-alignment",
-    "title": "LaTeX 多行公式的对齐与引用",
-    "summary": "用 amsmath 在等号处对齐推导，并给需要引用的结果留一个稳定编号。",
+    "title": "LaTeX 多行推导的对齐、编号与引用",
+    "summary": "用样本均值推导比较 align、aligned 和 split，并排查编号重置、未定义引用与长公式溢出。",
     "blocks": [
       {
-        "heading": "等号是对齐点",
+        "heading": "从读者需要引用的结果倒推",
         "paragraphs": [
-          "在导言区加载 amsmath。连续推导可以用 align，每行把 & 放在希望对齐的关系符号前，通常是等号；两行之间用两个反斜杠换行。第二行只写 &=，就会从同一列的等号接着往下推导。"
+          "要在正文回指样本均值 $\\bar{x}$，先判断两个等号是同一条公式的推导，还是两条需要分别引用的结论。若只引用结果，把中间行用 \\notag 跳过编号，将 \\label 紧跟在结果所在行。需要给每条等式独立编号时，用 align 并分别写标签。对齐符 & 放在关系符前，下一行以 &= 起头，等号就会落在同一列。",
+          "$$\\begin{aligned}\\bar{x}&=\\frac{x_1+\\cdots+x_n}{n}\\\\ &=\\frac{1}{n}\\sum_{i=1}^{n}x_i\\qquad(n\\ge 1).\\end{aligned}$$"
         ]
       },
       {
-        "heading": "给最终结果编号",
+        "heading": "用可读标签保存引用",
         "paragraphs": [
-          "align 默认给每行编号。下面的推导把中间行标为 \\notag，在结果行用 \\label{eq:sample-mean} 保存编号。正文用 \\eqref{eq:sample-mean}，会自动带上圆括号。把标签取成公式含义，前面增删公式时，引用会随编号更新。"
+          "示例将公式命名为 eq:sample-mean，正文用 \\eqref 自动带上括号。给标签取一个与数学含义有关的名字，章节重排时便不用追着编号改。若整组推导始终只算一条，可在 equation 内使用 aligned；长等式要在同一个位置换行对齐，也可用 split，由外层决定编号。align* 适合全组不留编号的过渡推导。",
+          "下面的完整例子让上面两行出现在同一列，只保留结果行编号。正文新增公式或调整章节顺序后，引用编号会在下一轮编译更新。"
         ],
         "code": "\\documentclass{article}\n\\usepackage{amsmath}\n\\begin{document}\n\n\\begin{align}\n  \\bar{x} &= \\frac{x_1+\\cdots+x_n}{n} \\notag \\\\\n          &= \\frac{1}{n}\\sum_{i=1}^{n} x_i \\label{eq:sample-mean}\n\\end{align}\n\nEquation~\\eqref{eq:sample-mean} gives the sample mean.\n\n\\end{document}",
         "language": "latex"
       },
       {
-        "heading": "一组公式只需要一个编号时",
+        "heading": "引用显示问号或公式超宽时",
         "paragraphs": [
-          "如果多行本来就是同一条公式，可以在 equation 里套一层 aligned，利用外层统一编号。整组无须编号时用 align*。首次编译若看到问号，通常再编译一次即可；若仍有问号，检查标签拼写、重复标签，以及标签是否写在被 \\notag 抑制的行。"
+          "问号先从编译日志查未定义引用，核对 \\label 的拼写和位置，再编译到引用稳定。如果日志提示标签重复，给全文标签加上含义明确的前缀。过长的结果优先在加号、等号或逻辑连接处断开，并在目标栏宽下检查。公式中文字说明可用 \\text，数学变量仍按数学字体排版。提交前至少点开一次生成的 PDF 中的相关引用，确认读者跳转的位置就是希望他们阅读的等式。"
         ]
       }
     ],
     "references": [
       {
-        "title": "AMS · amsmath 用户手册",
-        "url": "https://www.ams.org/arc/tex/amsmath/amsldoc.pdf"
+        "title": "CTAN · amsmath 宏包与用户手册",
+        "url": "https://ctan.org/pkg/amsmath"
       }
     ]
   },
   {
     "slug": "latex-publication-figures",
-    "title": "LaTeX 论文插图，从导出到并排排版",
-    "summary": "按图的类型选择 PDF 或 PNG，再用 graphicx 和 subcaption 组织子图、图注与交叉引用。",
+    "title": "用 LaTeX 把原始插图排进双栏论文",
+    "summary": "按最终栏宽选择输出格式，用 graphicx 与 subcaption 并排排版，并检查印刷尺寸和子图引用。",
     "blocks": [
       {
-        "heading": "按最终栏宽选格式",
+        "heading": "先做一张最终尺寸的样张",
         "paragraphs": [
-          "折线图和示意图通常适合导出为矢量 PDF，调整到论文栏宽后文字与线条仍能放大查看。显微照片和按像素着色的热图可保留为位图；PNG 适合需要无损保存的图像，像素尺寸按期刊要求和最终印刷尺寸确定。插入前检查图中文字、线宽和坐标单位。"
+          "先读期刊模板，确认图要占单栏还是通栏，然后在绘图工具里按目标物理宽度预设字号和线宽。曲线、坐标轴和文字通常适合矢量 PDF。照片、遥感栅格和逐像素热图适合位图，保留能支持最终印刷尺寸的原始像素。把 PNG 放进 PDF 只能改变容器，原图的像素数不会增加。检查 PDF 里的轴标和单位，确认缩到栏宽仍然看得清。",
+          "位图所需的横向像素数可由最终印刷宽度 $w$（以英寸计）和期刊规定的分辨率 $r$（以 dpi 计）估算为 $\\lceil wr\\rceil$。例如 $w=3.2$、$r=300$ 时，需要至少 $960$ 像素。实际投稿时以期刊对该图类型的要求为准。"
         ]
       },
       {
-        "heading": "让两张图共享一个图注",
+        "heading": "两幅子图用各自的局部宽度",
         "paragraphs": [
-          "用 graphicx 的 \\includegraphics 插图。示例用 subcaption 创建两个宽度各为 0.48\\linewidth 的子图，\\hfill 将余下空间留在中间。子图内部的 \\linewidth 就是各自的边框宽度。示例图来自 mwe 包，可替换为自己的 PDF 或 PNG。"
+          "示例给每个 subfigure 分配外层 \\linewidth 的 48%，用 \\hfill 留出中缝。进入其中一个 subfigure 后，\\linewidth 指子图内部的可用宽度，因此两幅图可统一用 width=\\linewidth。各子图的 \\label 应紧跟各自 \\caption，总图标签则写在总图注后。示例图片由 mwe 提供，换成真实图时，先确保坐标的量纲和范围便于读者比较。"
         ],
         "code": "\\documentclass{article}\n\\usepackage{graphicx}\n\\usepackage{subcaption}\n\\usepackage{mwe}\n\\begin{document}\n\nSee Figures~\\ref{fig:overview} and \\ref{fig:baseline}.\n\n\\begin{figure}[tbp]\n  \\centering\n  \\begin{subfigure}[t]{0.48\\linewidth}\n    \\centering\n    \\includegraphics[width=\\linewidth]{example-image-a}\n    \\caption{Baseline}\n    \\label{fig:baseline}\n  \\end{subfigure}\\hfill\n  \\begin{subfigure}[t]{0.48\\linewidth}\n    \\centering\n    \\includegraphics[width=\\linewidth]{example-image-b}\n    \\caption{Proposed method}\n    \\label{fig:proposed}\n  \\end{subfigure}\n  \\caption{Comparison of two methods.}\n  \\label{fig:overview}\n\\end{figure}\n\n\\end{document}",
         "language": "latex"
       },
       {
-        "heading": "让编号和版面自动调整",
+        "heading": "排查浮动、空白和错号",
         "paragraphs": [
-          "把 \\label 放在对应的 \\caption 之后，这样 \\ref 会读到正确的图号。[tbp] 允许 LaTeX 把图安排在页顶、页底或浮动页。定稿时按模板的单栏或双栏尺寸检查两图刻度能否直接比较，再确认总图注交代了变量、单位和各子图的含义。"
+          "图跑到后页时，先看前面是否还有积压浮动体，再比较图的高度与页内可用空间。通栏样式通常使用模板定义的跨栏 figure*，放置规则以模板为准。图看起来过小时，检查源文件边框是不是带了大片空白。引用错号先查 \\label 是否放在正确的 \\caption 之后，并在重新编译后核对整图、子图各一次。总图注写比较对象和量纲，子图注只写能区分各面板的条件。"
         ]
       }
     ],
@@ -75,27 +78,29 @@
   },
   {
     "slug": "tikz-node-edge-diagrams",
-    "title": "用 TikZ 画易读的节点与连线图",
-    "summary": "用相对定位和可复用样式绘制一个三节点流程图，让节点间距、箭头和标签易于维护。",
+    "title": "用 TikZ 排好算法图的节点、方向和间距",
+    "summary": "用相对定位绘制一张三节点算法图，从节点语义、箭头锚点和可复用样式入手处理拥挤与分支。",
     "blocks": [
       {
-        "heading": "先安排信息的阅读顺序",
+        "heading": "先写节点代表什么",
         "paragraphs": [
-          "画算法流程时，先把主路径排成一行，让输入、中间状态和输出从左到右依次出现。箭头负责表达方向，短标签只写有区分作用的信息。遇到分支可把它挪到第二行，留出标注空间。调整前先在稿件的目标栏宽下查看一次，避免图在单独打开时清楚，放进论文后却读不出来。"
+          "示例把输入、模型和决策三个节点排成一行，一条边 $u\\to v$ 表示从 $u$ 进入 $v$。在画之前先写清箭头传的究竟是数据、触发条件还是控制流。主路径沿阅读方向排列，分支移到另一行，标签只记录这条边才有的条件。若某节点承担两种操作，把操作拆成两个名称比塞进一个大框更清楚。",
+          "先在纸上列出必须保留的节点和边，删掉仅重复正文的元素。用论文实际栏宽预览这部分骨架，再解决边的交叉。"
         ]
       },
       {
-        "heading": "把外观写成可复用样式",
+        "heading": "把定位和样式分开",
         "paragraphs": [
-          "下面的示意图用 box 统一节点的圆角、宽度和边线，用 flow 统一箭头。positioning 提供 right=of，使对齐和间距随节点内容调整。保存为 diagram.tex，用 pdflatex diagram.tex 编译即可。示例使用常见的 article 文档类，TeX 环境需要安装 PGF/TikZ。"
+          "positioning 的 right=of 让后续节点随前一个节点的位置调整。box 样式集中控制轮廓、字号和最小宽度，flow 样式集中控制箭头。minimum width 给的是下限，较长的标签会把节点撑宽。若需要限制换行，给节点设置合适的 text width 与对齐方式，在目标栏宽下一起调整标签和节点间距。",
+          "示例依赖 PGF/TikZ 的 positioning 和 arrows.meta。保存为 diagram.tex 后运行 pdflatex diagram.tex。若要在稿件中反复引用这张图，保留原始 .tex 和生成的 PDF，替换节点名时沿用已有样式。"
         ],
         "code": "\\documentclass{article}\n\\usepackage{tikz}\n\\usetikzlibrary{positioning,arrows.meta}\n\\pagestyle{empty}\n\\begin{document}\n\\begin{center}\n\\begin{tikzpicture}[\n  node distance=11mm,\n  box/.style={draw, rounded corners=2pt, minimum width=20mm,\n              minimum height=7mm, font=\\small},\n  flow/.style={-{Stealth[length=2mm]}, semithick}\n]\n\\node[box] (input) {Data};\n\\node[box, right=of input] (model) {Model};\n\\node[box, right=of model] (output) {Decision};\n\\draw[flow] (input) -- (model);\n\\draw[flow] (model) -- (output);\n\\end{tikzpicture}\n\\end{center}\n\\end{document}",
         "language": "latex"
       },
       {
-        "heading": "让黑白打印也保留含义",
+        "heading": "调试箭头落点与图面密度",
         "paragraphs": [
-          "需要区分常规流向与反馈时，可以用实线和虚线并加简短标注。先做一次灰度预览，确认箭头仍清晰、接在正确的节点上，长词也未把主路径挤乱。后续加节点时优先继承 box 或 flow，只把必要的差别写在对应节点或连线上。"
+          "若箭头走错边，可显式指定起点和终点的东、西等锚点。为分支留出折线空间，长注释移到图注中说明。主路径可保持实线，有不同含义的反馈用虚线并加字样。灰度打印时仍能区分两者，再检查箭头与文字是否碰撞。需要改整张图的字号时，优先在样式层修改字体并恢复目标尺寸，避免将示意图整体缩小后才发现标签不易辨认。"
         ]
       }
     ],
@@ -112,27 +117,29 @@
   },
   {
     "slug": "reproducible-matplotlib-result-figures",
-    "title": "用 Matplotlib 生成可复做的实验结果图",
-    "summary": "使用固定示例数据计算均值和样本标准差，明确误差线含义，再导出 SVG 和 PDF。",
+    "title": "用 Matplotlib 画可复算的科研误差线",
+    "summary": "从原始运行时间计算均值与样本标准差，明确误差线含义，并从同一份代码生成 SVG 与 PDF。",
     "blocks": [
       {
-        "heading": "先确定每个点和误差线代表什么",
+        "heading": "先约定数据与误差线的含义",
         "paragraphs": [
-          "结果图至少应说明横轴的分组、纵轴的指标与单位，以及每组有几个观测。下面用三组虚构的运行时间演示，每组五次。点是算术平均值，误差线为均值上下各一个样本标准差，表示观测值的离散程度。若要回答均值估计有多精确，应根据实验设计另行构造并标注置信区间。"
+          "示例使用三组虚构运行时间，每组独立列出五个观测值。点表示样本均值，误差线表示样本均值上下各一个样本标准差 $\\bar{x}\\pm s$。对第一组观测 $1.7,1.8,1.9,2.0,2.1$ 秒，均值是 $1.90$ 秒，样本标准差约 $0.158$ 秒。拿第一组点和两端的值做一次手算对照，可以检查图例与代码表达的是不是同一个统计量。",
+          "$$s=\\sqrt{\\frac{1}{n-1}\\sum_{i=1}^{n}(x_i-\\bar{x})^2}\\qquad(n\\ge2).$$",
+          "样本标准差描述观测的波动。若关心均值估计的精度，应依实验设计另算区间，并在图注给出区间类型与置信水平。两组误差线是否重叠无法代替合适的统计分析。"
         ]
       },
       {
-        "heading": "从同一份数据导出两种矢量格式",
+        "heading": "用脚本生成出版和网页版本",
         "paragraphs": [
-          "示例只依赖 Python 标准库和 Matplotlib。程序用同一份观测计算点和误差线，纵轴从零起，方便比较运行时间的绝对差异。运行后会在当前目录生成 SVG 和 PDF。"
+          "程序在同一份原始观测上计算两个统计量，并用 errorbar 的 yerr 传入各组误差线幅度。这里把 50、100、200 写成字符串，用等间距展示有序分组。如果读者需要判断耗时随规模变化的斜率，应传入数值型横坐标，让刻度真实反映距离。使用 Agg 后端可在无图形界面的环境运行，脚本一次保存 SVG 与 PDF。"
         ],
         "code": "from statistics import mean, stdev\n\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\n\ntimes = [[1.7, 1.8, 1.9, 2.0, 2.1],\n         [3.0, 3.3, 3.4, 3.6, 3.7],\n         [5.0, 5.5, 5.8, 6.2, 6.5]]\ngroups = [\"50\", \"100\", \"200\"]\nfig, ax = plt.subplots(figsize=(4.3, 2.9), layout=\"constrained\")\nax.errorbar(groups, [mean(row) for row in times],\n            yerr=[stdev(row) for row in times],\n            fmt=\"o\", capsize=4, color=\"#2355a5\",\n            label=\"Mean +/- sample SD (n=5)\")\nax.set(xlabel=\"Jobs\", ylabel=\"Runtime (s)\", ylim=(0, None))\nax.legend(frameon=False)\nfor extension in (\"svg\", \"pdf\"):\n    fig.savefig(f\"runtime.{extension}\")\nplt.close(fig)",
         "language": "python"
       },
       {
-        "heading": "把复做所需的信息留在图旁",
+        "heading": "把复算入口放在图旁",
         "paragraphs": [
-          "真实实验应把原始数据或数据版本、运行命令和绘图依赖一起保存。图注写明一次运行如何定义、各组样本数、误差线的计算方式。导出后按论文实际版面打开 PDF，检查字号、单位和误差线端帽是否易读，并确认网页引用的 SVG 与论文里的 PDF 来自同一次运行。"
+          "真实实验应记录数据版本、样本数、重复的判定规则、随机种子、运行命令和软件版本。有配对关系时保留同一次试验的标识；存在超时或缺失时写清处理方式。图注交代横轴、单位和误差线，按最终排版尺寸核对字号、端帽与颜色。留下一条生成命令，确保网页图与论文图可用同一份数据重建。"
         ]
       }
     ],
@@ -144,6 +151,14 @@
       {
         "title": "Matplotlib 官方文档 · Figure.savefig",
         "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html"
+      },
+      {
+        "title": "Matplotlib 官方文档 · 分类坐标轴",
+        "url": "https://matplotlib.org/stable/gallery/lines_bars_and_markers/categorical_variables.html"
+      },
+      {
+        "title": "NIST · Measures of Scale",
+        "url": "https://itl.nist.gov/div898/handbook/eda/section3/eda356.htm"
       }
     ]
   }

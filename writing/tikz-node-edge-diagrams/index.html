@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfbf7">
-  <title>用 TikZ 画易读的节点与连线图 · songyu0903</title>
-  <meta name="description" content="用相对定位和可复用样式绘制一个三节点流程图，让节点间距、箭头和标签易于维护。">
+  <title>用 TikZ 排好算法图的节点、方向和间距 · songyu0903</title>
+  <meta name="description" content="用相对定位绘制一张三节点算法图，从节点语义、箭头锚点和可复用样式入手处理拥挤与分支。">
   <link rel="canonical" href="https://songyu0903.github.io/writing/tikz-node-edge-diagrams/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="研究笔记" href="/index.xml">
   <link rel="stylesheet" href="/assets/academic.css">
+  <link rel="stylesheet" href="/assets/math/katex.min.css">
 </head>
 <body>
   <a class="skip-nav" href="#main">跳到主要内容</a>
@@ -26,15 +27,15 @@
   <main id="main" tabindex="-1" class="site-container article-page">
   <header class="page-intro article-intro">
     <nav class="breadcrumbs" aria-label="当前位置"><a href="/writing/">排版与科研绘图</a></nav>
-    <h1>用 TikZ 画易读的节点与连线图</h1>
-    <p>用相对定位和可复用样式绘制一个三节点流程图，让节点间距、箭头和标签易于维护。</p>
+    <h1>用 TikZ 排好算法图的节点、方向和间距</h1>
+    <p>用相对定位绘制一张三节点算法图，从节点语义、箭头锚点和可复用样式入手处理拥挤与分支。</p>
     <time datetime="2026-12-13">2026-12-13</time>
   </header>
   <div class="article-layout">
     <nav class="article-toc" aria-label="本文目录">
-      <p>本文目录</p><ol><li><a href="#section-1">先安排信息的阅读顺序</a></li><li><a href="#section-2">把外观写成可复用样式</a></li><li><a href="#section-3">让黑白打印也保留含义</a></li><li><a href="#references">进一步阅读</a></li></ol>
+      <p>本文目录</p><ol><li><a href="#section-1">先写节点代表什么</a></li><li><a href="#section-2">把定位和样式分开</a></li><li><a href="#section-3">调试箭头落点与图面密度</a></li><li><a href="#references">进一步阅读</a></li></ol>
     </nav>
-    <article class="note-text"><section id="section-1"><h2>先安排信息的阅读顺序</h2><p>画算法流程时，先把主路径排成一行，让输入、中间状态和输出从左到右依次出现。箭头负责表达方向，短标签只写有区分作用的信息。遇到分支可把它挪到第二行，留出标注空间。调整前先在稿件的目标栏宽下查看一次，避免图在单独打开时清楚，放进论文后却读不出来。</p></section><section id="section-2"><h2>把外观写成可复用样式</h2><p>下面的示意图用 box 统一节点的圆角、宽度和边线，用 flow 统一箭头。positioning 提供 right=of，使对齐和间距随节点内容调整。保存为 diagram.tex，用 pdflatex diagram.tex 编译即可。示例使用常见的 article 文档类，TeX 环境需要安装 PGF/TikZ。</p><pre><code>\documentclass{article}
+    <article class="note-text"><section id="section-1"><h2>先写节点代表什么</h2><p>示例把输入、模型和决策三个节点排成一行，一条边 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>→</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u\to v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> 表示从 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> 进入 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>。在画之前先写清箭头传的究竟是数据、触发条件还是控制流。主路径沿阅读方向排列，分支移到另一行，标签只记录这条边才有的条件。若某节点承担两种操作，把操作拆成两个名称比塞进一个大框更清楚。</p><p>先在纸上列出必须保留的节点和边，删掉仅重复正文的元素。用论文实际栏宽预览这部分骨架，再解决边的交叉。</p></section><section id="section-2"><h2>把定位和样式分开</h2><p>positioning 的 right=of 让后续节点随前一个节点的位置调整。box 样式集中控制轮廓、字号和最小宽度，flow 样式集中控制箭头。minimum width 给的是下限，较长的标签会把节点撑宽。若需要限制换行，给节点设置合适的 text width 与对齐方式，在目标栏宽下一起调整标签和节点间距。</p><p>示例依赖 PGF/TikZ 的 positioning 和 arrows.meta。保存为 diagram.tex 后运行 pdflatex diagram.tex。若要在稿件中反复引用这张图，保留原始 .tex 和生成的 PDF，替换节点名时沿用已有样式。</p><pre><code>\documentclass{article}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
 \pagestyle{empty}
@@ -53,7 +54,7 @@
 \draw[flow] (model) -- (output);
 \end{tikzpicture}
 \end{center}
-\end{document}</code></pre></section><section id="section-3"><h2>让黑白打印也保留含义</h2><p>需要区分常规流向与反馈时，可以用实线和虚线并加简短标注。先做一次灰度预览，确认箭头仍清晰、接在正确的节点上，长词也未把主路径挤乱。后续加节点时优先继承 box 或 flow，只把必要的差别写在对应节点或连线上。</p></section>
+\end{document}</code></pre></section><section id="section-3"><h2>调试箭头落点与图面密度</h2><p>若箭头走错边，可显式指定起点和终点的东、西等锚点。为分支留出折线空间，长注释移到图注中说明。主路径可保持实线，有不同含义的反馈用虚线并加字样。灰度打印时仍能区分两者，再检查箭头与文字是否碰撞。需要改整张图的字号时，优先在样式层修改字体并恢复目标尺寸，避免将示意图整体缩小后才发现标签不易辨认。</p></section>
       <section id="references"><h2>进一步阅读</h2><ul class="article-references"><li><a href="https://tikz.dev/tikz-shapes">PGF/TikZ 手册 · 节点、定位与连线 <span aria-hidden="true">↗</span></a></li><li><a href="https://tikz.dev/tikz-arrows">PGF/TikZ 手册 · 箭头 <span aria-hidden="true">↗</span></a></li></ul></section>
     </article>
   </div>

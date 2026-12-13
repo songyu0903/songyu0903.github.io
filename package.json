@@ -1,0 +1,12 @@
+{
+  "name": "songyu0903-academic-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node site/build.mjs",
+    "check": "node site/build.mjs --check"
+  },
+  "dependencies": {
+    "katex": "0.19.1"
+  }
+}

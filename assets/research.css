@@ -275,3 +275,8 @@
     min-height: 0;
   }
 }
+.topic-paper-readings { margin-top: 19px; padding-top: 12px; border-top: 1px solid var(--line); }
+.topic-paper-readings h3 { font-size: .95rem; }
+.topic-paper-readings ul { margin: 5px 0 0; padding-left: 1.15em; }
+.topic-paper-readings a { color: var(--accent); font-size: .89rem; font-weight: 600; }
+.topic-paper-readings a:hover { text-decoration: underline; }

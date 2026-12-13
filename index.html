@@ -10,6 +10,7 @@
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="研究笔记" href="/index.xml">
   <link rel="stylesheet" href="/assets/academic.css">
+  <link rel="stylesheet" href="/assets/math/katex.min.css">
 </head>
 <body>
   <a class="skip-nav" href="#main">跳到主要内容</a>
@@ -35,7 +36,7 @@
       </div>
     </div>
     <figure class="model-figure">
-      <div class="figure-head"><span>有向图上的路径问题</span><span class="figure-tag">A → E</span></div>
+      <div class="figure-head"><span>有向图上的路径问题</span><span class="figure-tag"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>→</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">A \to E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span></div>
       <div class="route-map" aria-hidden="true"><i class="route-edge is-path" style="--x:10%;--y:58%;--length:32.34466880337469%;--angle:-36.50144112050632deg"></i><i class="route-edge is-path" style="--x:36%;--y:21%;--length:43.52812424168999%;--angle:8.934305346332751deg"></i><i class="route-edge is-path" style="--x:79%;--y:34%;--length:20.939570196162094%;--angle:55.034879226466444deg"></i><i class="route-edge" style="--x:10%;--y:58%;--length:40.85611826887131%;--angle:11.749983571776676deg"></i><i class="route-edge" style="--x:36%;--y:21%;--length:30.912030020689357%;--angle:63.07022367149371deg"></i><i class="route-edge" style="--x:50%;--y:74%;--length:35.688093252512104%;--angle:-35.64965637157622deg"></i><i class="route-edge" style="--x:50%;--y:74%;--length:41.16126334309967%;--angle:-5.073445565784521deg"></i><span class="route-node" style="--x:10%;--y:58%">A</span><span class="route-node" style="--x:36%;--y:21%">B</span><span class="route-node" style="--x:50%;--y:74%">C</span><span class="route-node" style="--x:79%;--y:34%">D</span><span class="route-node" style="--x:91%;--y:67%">E</span></div>
       <figcaption><span>把转移写成边，路径代价就能逐步计算。</span><a href="/notes/dag-shortest-path/">阅读算例 <span aria-hidden="true">↗</span></a></figcaption>
     </figure>
@@ -51,39 +52,34 @@
   </section>
   <div class="home-reading">
     <section aria-labelledby="notes-title">
-      <div class="section-title"><h2 id="notes-title">研究笔记</h2><a href="/notes/">全部笔记 <span aria-hidden="true">↗</span></a></div>
+      <div class="section-title"><h2 id="notes-title">近期论文阅读</h2><a href="/notes/">全部笔记 <span aria-hidden="true">↗</span></a></div>
       <ol class="note-list">
     <li class="note-row">
-      <a class="note-category" href="/research/supply-chain/">供应链</a>
-      <h3><a href="/notes/inventory-critical-fractile/">单周期库存，为什么要看需求分位数</a></h3>
-      <p>用三种需求情景算出订货量，并看清缺货与积压成本如何决定分位数。</p>
+      <div class="note-list-meta"><a class="note-category" href="/research/dynamic-programming/">动态规划</a><time datetime="2026-11-27">2026-11-27</time></div>
+      <h3><a href="/notes/reading-dag-all-pairs-essential-edges/">全点对最短路的递推，为什么要比较两边的度数</a></h3>
+      <p>从有向无环图的必要边出发，读 Hengirmen 与 Yıldız 如何用两种等价递推压缩候选枚举，并用四点例子核查等号的处理。</p>
     </li>
     <li class="note-row">
-      <a class="note-category" href="/research/machine-learning/">机器学习</a>
-      <h3><a href="/notes/algorithm-selection/">让模型为每个实例选求解器</a></h3>
-      <p>用两组运行时间理解算法选择，以及什么时候值得先计算实例特征。</p>
+      <div class="note-list-meta"><a class="note-category" href="/research/supply-chain/">供应链</a><time datetime="2026-11-09">2026-11-09</time></div>
+      <h3><a href="/notes/paper-censored-newsvendor-2026/">只看见销量时，随机补货怎样帮助学习需求</a></h3>
+      <p>一篇关于报童模型的 2026 年预印本。阅读重点是额外库存提供了什么信息，以及这种信息值多少运营成本。</p>
     </li>
     <li class="note-row">
-      <a class="note-category" href="/research/scheduling/">排序与调度</a>
-      <h3><a href="/notes/earliest-due-date/">单机排程怎么压低最大延误</a></h3>
-      <p>用三个作业和一次相邻交换，理解最早交期优先的最优性。</p>
+      <div class="note-list-meta"><a class="note-category" href="/research/scheduling/">排序与调度</a><time datetime="2026-08-26">2026-08-26</time></div>
+      <h3><a href="/notes/paper-peak-power-job-shop-2026/">设备空闲却不能开机，峰值功率约束下的车间调度</a></h3>
+      <p>对比两种可证明最优的建模方式，读懂时变供电上限如何改变车间排程，以及怎样复核旧基准的可行性。</p>
     </li>
     <li class="note-row">
-      <a class="note-category" href="/research/dynamic-programming/">动态规划</a>
-      <h3><a href="/notes/dag-shortest-path/">从最后一条边推导 DAG 最短路</a></h3>
-      <p>把每个顶点看作一个子问题，用拓扑顺序求解带负边的最短路。</p>
-    </li>
-    <li class="note-row">
-      <a class="note-category" href="/research/tsp/">旅行商问题（TSP）</a>
-      <h3><a href="/notes/held-karp-tsp/">旅行商问题的子集动态规划</a></h3>
-      <p>用已访问城市与路径终点描述状态，从一组四城距离算出最优回路。</p>
+      <div class="note-list-meta"><a class="note-category" href="/research/tsp/">旅行商问题（TSP）</a><time datetime="2026-07-24">2026-07-24</time></div>
+      <h3><a href="/notes/paper-tsp-heatmap-guarantee-2026/">从边概率到整条路线，带预测保证的旅行商算法</a></h3>
+      <p>ICML 2026 论文阅读笔记。分开解读热图如何改变生成树、什么情况下有近似保证，以及实验结果来自哪个解码版本。</p>
     </li></ol>
     </section>
     <aside class="typesetting-card" aria-labelledby="typesetting-title">
-      <div class="sample-formula" aria-hidden="true">min  <i>c</i><sup>T</sup><i>x</i></div>
+      <div class="sample-formula"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>min</mi><mo>⁡</mo><mtext>  </mtext><msup><mi>c</mi><mi mathvariant="sans-serif">T</mi></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">\min\; c^{\mathsf T}x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8491em;"></span><span class="mop">min</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathsf mtight">T</span></span></span></span></span></span></span></span></span><span class="mord mathnormal">x</span></span></span></span></div>
       <h2 id="typesetting-title">LaTeX 与 TikZ</h2>
       <p>也喜欢把数学推导排成易读的文稿，用 TikZ 把网络、状态转移和算法步骤画清楚。</p>
-      <ul class="writing-preview"><li><a href="/writing/latex-equation-alignment/">LaTeX 多行公式的对齐与引用 <span aria-hidden="true">↗</span></a></li><li><a href="/writing/latex-publication-figures/">LaTeX 论文插图，从导出到并排排版 <span aria-hidden="true">↗</span></a></li><li><a href="/writing/tikz-node-edge-diagrams/">用 TikZ 画易读的节点与连线图 <span aria-hidden="true">↗</span></a></li><li><a href="/writing/reproducible-matplotlib-result-figures/">用 Matplotlib 生成可复做的实验结果图 <span aria-hidden="true">↗</span></a></li></ul>
+      <ul class="writing-preview"><li><a href="/writing/latex-equation-alignment/">LaTeX 多行推导的对齐、编号与引用 <span aria-hidden="true">↗</span></a></li><li><a href="/writing/latex-publication-figures/">用 LaTeX 把原始插图排进双栏论文 <span aria-hidden="true">↗</span></a></li><li><a href="/writing/tikz-node-edge-diagrams/">用 TikZ 排好算法图的节点、方向和间距 <span aria-hidden="true">↗</span></a></li><li><a href="/writing/reproducible-matplotlib-result-figures/">用 Matplotlib 画可复算的科研误差线 <span aria-hidden="true">↗</span></a></li></ul>
       <a class="text-link" href="/writing/">全部排版与绘图笔记 <span aria-hidden="true">→</span></a>
     </aside>
   </div>

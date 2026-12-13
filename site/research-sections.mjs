@@ -54,6 +54,8 @@ export function renderResearchTopic(topic, topics) {
       <li><a href="${directionUrl(direction.slug)}">${html(direction.title)}<span aria-hidden="true">↗</span></a></li>`)
     .join("");
   const questions = topic.questions.map((question) => `<li>${html(question)}</li>`).join("");
+  const paperLinks = topic.papers.map((paper) =>
+    `<li><a href="${noteUrl(paper.slug)}">${html(paper.title)} <span aria-hidden="true">↗</span></a></li>`).join("");
 
   return `
 <main id="main" class="research-page" tabindex="-1">
@@ -77,7 +79,7 @@ export function renderResearchTopic(topic, topics) {
         <a class="research-feature-link" href="${noteUrl(topic.note.slug)}">
           ${html(topic.note.title)}<span aria-hidden="true">↗</span>
         </a>
-        <p>${html(topic.note.summary)}</p>
+        <p>${html(topic.note.summary)}</p>${paperLinks ? `\n        <div class="topic-paper-readings"><h3>论文阅读</h3><ul>${paperLinks}</ul></div>` : ""}
       </section>
     </div>
     <section class="research-related" aria-labelledby="research-related-heading">

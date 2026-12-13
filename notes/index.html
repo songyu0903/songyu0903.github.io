@@ -25,34 +25,61 @@
   </header>
   <main id="main" tabindex="-1" class="site-container notes-page">
   <header class="page-intro">
-    <h1>研究笔记</h1><p>每篇从一个问题出发，给出模型、可核算的算例和进一步阅读的资料。</p>
+    <h1>研究笔记</h1><p>用推导和可复算的算例梳理模型，也记录近期论文的假设、方法和证据。</p>
   </header>
-  <ol class="note-list notes-archive">
+  <section class="notes-archive" aria-labelledby="paper-reading-title">
+    <h2 id="paper-reading-title">近期论文阅读</h2>
+    <ol class="note-list">
     <li class="note-row">
-      <a class="note-category" href="/research/supply-chain/">供应链</a>
-      <h3><a href="/notes/inventory-critical-fractile/">单周期库存，为什么要看需求分位数</a></h3>
-      <p>用三种需求情景算出订货量，并看清缺货与积压成本如何决定分位数。</p>
+      <div class="note-list-meta"><a class="note-category" href="/research/dynamic-programming/">动态规划</a><time datetime="2026-11-27">2026-11-27</time></div>
+      <h3><a href="/notes/reading-dag-all-pairs-essential-edges/">全点对最短路的递推，为什么要比较两边的度数</a></h3>
+      <p>从有向无环图的必要边出发，读 Hengirmen 与 Yıldız 如何用两种等价递推压缩候选枚举，并用四点例子核查等号的处理。</p>
     </li>
     <li class="note-row">
-      <a class="note-category" href="/research/machine-learning/">机器学习</a>
-      <h3><a href="/notes/algorithm-selection/">让模型为每个实例选求解器</a></h3>
-      <p>用两组运行时间理解算法选择，以及什么时候值得先计算实例特征。</p>
+      <div class="note-list-meta"><a class="note-category" href="/research/supply-chain/">供应链</a><time datetime="2026-11-09">2026-11-09</time></div>
+      <h3><a href="/notes/paper-censored-newsvendor-2026/">只看见销量时，随机补货怎样帮助学习需求</a></h3>
+      <p>一篇关于报童模型的 2026 年预印本。阅读重点是额外库存提供了什么信息，以及这种信息值多少运营成本。</p>
     </li>
     <li class="note-row">
-      <a class="note-category" href="/research/scheduling/">排序与调度</a>
-      <h3><a href="/notes/earliest-due-date/">单机排程怎么压低最大延误</a></h3>
-      <p>用三个作业和一次相邻交换，理解最早交期优先的最优性。</p>
+      <div class="note-list-meta"><a class="note-category" href="/research/scheduling/">排序与调度</a><time datetime="2026-08-26">2026-08-26</time></div>
+      <h3><a href="/notes/paper-peak-power-job-shop-2026/">设备空闲却不能开机，峰值功率约束下的车间调度</a></h3>
+      <p>对比两种可证明最优的建模方式，读懂时变供电上限如何改变车间排程，以及怎样复核旧基准的可行性。</p>
     </li>
     <li class="note-row">
-      <a class="note-category" href="/research/dynamic-programming/">动态规划</a>
-      <h3><a href="/notes/dag-shortest-path/">从最后一条边推导 DAG 最短路</a></h3>
-      <p>把每个顶点看作一个子问题，用拓扑顺序求解带负边的最短路。</p>
-    </li>
-    <li class="note-row">
-      <a class="note-category" href="/research/tsp/">旅行商问题（TSP）</a>
-      <h3><a href="/notes/held-karp-tsp/">旅行商问题的子集动态规划</a></h3>
-      <p>用已访问城市与路径终点描述状态，从一组四城距离算出最优回路。</p>
+      <div class="note-list-meta"><a class="note-category" href="/research/tsp/">旅行商问题（TSP）</a><time datetime="2026-07-24">2026-07-24</time></div>
+      <h3><a href="/notes/paper-tsp-heatmap-guarantee-2026/">从边概率到整条路线，带预测保证的旅行商算法</a></h3>
+      <p>ICML 2026 论文阅读笔记。分开解读热图如何改变生成树、什么情况下有近似保证，以及实验结果来自哪个解码版本。</p>
     </li></ol>
+  </section>
+  <section class="notes-archive" aria-labelledby="foundations-title">
+    <h2 id="foundations-title">模型与算法</h2>
+    <ol class="note-list">
+    <li class="note-row">
+      <div class="note-list-meta"><a class="note-category" href="/research/supply-chain/">供应链</a></div>
+      <h3><a href="/notes/inventory-critical-fractile/">单周期订货量为什么由分位数决定</a></h3>
+      <p>从多订一件的边际损失推导订货规则，再用三个需求情景比较分位数与均值。</p>
+    </li>
+    <li class="note-row">
+      <div class="note-list-meta"><a class="note-category" href="/research/machine-learning/">机器学习</a></div>
+      <h3><a href="/notes/algorithm-selection/">给实例选求解器，什么时候值得先算特征</a></h3>
+      <p>用端到端耗时衡量算法选择，从两类实例推导特征开销与误选的盈亏线。</p>
+    </li>
+    <li class="note-row">
+      <div class="note-list-meta"><a class="note-category" href="/research/scheduling/">排序与调度</a></div>
+      <h3><a href="/notes/earliest-due-date/">最早交期优先如何压低最大延误</a></h3>
+      <p>用相邻交换证明单机 EDD 规则，并用两个算例区分最大延误和总拖期。</p>
+    </li>
+    <li class="note-row">
+      <div class="note-list-meta"><a class="note-category" href="/research/dynamic-programming/">动态规划</a></div>
+      <h3><a href="/notes/dag-shortest-path/">从最后一条边写出 DAG 最短路递推</a></h3>
+      <p>从路径分解得到状态转移，用带负边的四点算例核对拓扑顺序、结果和路径恢复。</p>
+    </li>
+    <li class="note-row">
+      <div class="note-list-meta"><a class="note-category" href="/research/tsp/">旅行商问题（TSP）</a></div>
+      <h3><a href="/notes/held-karp-tsp/">旅行商问题如何用已访问集合做动态规划</a></h3>
+      <p>推导 Held–Karp 的状态、转移和闭合条件，手算一个四城回路并估计计算规模。</p>
+    </li></ol>
+  </section>
 </main>
   <footer class="site-footer">
     <div class="site-container footer-content">

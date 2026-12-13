@@ -81,12 +81,13 @@ section[id] { scroll-margin-top: 28px; }
 .note-row { padding: 15px 0 16px; border-top: 1px solid var(--line); }
 .note-row:last-child { border-bottom: 1px solid var(--line); }
 .note-category { display: inline-block; margin-bottom: 3px; color: var(--accent); font-size: .79rem; font-weight: 700; }
+.note-list-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.note-list-meta time { color: var(--muted); font-size: .78rem; }
 .note-row h2, .note-row h3 { font-size: 1.16rem; line-height: 1.45; letter-spacing: -.024em; }
 .note-row h2 a:hover, .note-row h3 a:hover { color: var(--accent); text-decoration: underline; }
 .note-row p { margin-top: 5px; color: var(--muted); font-size: .9rem; }
 .typesetting-card { padding: 22px; border: 1px solid #dbe1ff; border-radius: 8px; background: var(--tint); }
-.sample-formula { display: grid; grid-auto-flow: column; justify-content: start; align-items: baseline; width: fit-content; padding: 0 4px 9px 0; color: var(--accent); border-bottom: 1px solid #c7d2ff; font: 400 1.45rem Georgia, serif; }
-.sample-formula sup { align-self: start; font-size: .62em; }
+.sample-formula { width: fit-content; padding: 0 4px 9px 0; color: var(--accent); border-bottom: 1px solid #c7d2ff; font-size: 1.25rem; }
 .typesetting-card h2 { margin-top: 11px; font-size: 1.32rem; }
 .typesetting-card p { margin: 6px 0; color: var(--muted); font-size: .9rem; }
 .writing-preview { margin: 10px 0 3px; padding: 0; list-style: none; }
@@ -98,9 +99,14 @@ section[id] { scroll-margin-top: 28px; }
 .page-intro h1 { max-width: 24ch; font: 800 clamp(2.4rem, 5.1vw, 4.05rem)/1.22 var(--font-display); letter-spacing: -.062em; }
 .page-intro > p { max-width: 52rem; margin-top: 10px; color: var(--muted); font-size: 1rem; }
 .notes-archive { max-width: 760px; margin: 20px 0 66px; }
+.notes-archive > h2 { margin-bottom: 8px; font-size: 1.45rem; }
 .notes-archive .note-row:first-child { border-top: 0; }
 .article-intro { max-width: 950px; }
-.article-intro time { display: block; margin-top: 12px; color: var(--muted); font-size: .84rem; }
+.article-intro > time { display: block; margin-top: 12px; color: var(--muted); font-size: .84rem; }
+.paper-details { margin-top: 17px; padding: 11px 15px; max-width: 760px; border-left: 3px solid var(--accent); background: var(--tint); color: var(--muted); font-size: .87rem; }
+.paper-details a { color: var(--accent); font-weight: 650; }
+.paper-details a:hover { text-decoration: underline; }
+.paper-details time { white-space: nowrap; }
 .breadcrumbs { display: flex; gap: 8px; margin-bottom: 13px; color: var(--accent); font-size: .87rem; font-weight: 650; }
 .article-layout { display: grid; grid-template-columns: minmax(0, 690px) minmax(0, 200px); align-items: start; gap: 42px; padding: 24px 0 72px; }
 .article-toc { grid-column: 2; grid-row: 1; padding: 2px 0 2px 14px; border-left: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
@@ -113,6 +119,8 @@ section[id] { scroll-margin-top: 28px; }
 .note-text p { margin: 0 0 9px; line-height: 1.86; }
 .note-text pre { overflow-x: auto; max-width: 100%; margin: 12px 0; padding: 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--tint); color: var(--ink); font-size: .84rem; line-height: 1.6; }
 .note-text code { font-family: "Cascadia Code", Consolas, monospace; }
+.math-block { max-width: 100%; margin: .72rem 0; overflow-x: auto; }
+.math-block > .katex-display { width: max-content; min-width: 100%; margin: .55rem 0; }
 .article-references { margin: 0; padding-left: 1.2em; }
 .article-references a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .profile-grid { display: grid; grid-template-columns: minmax(0, 720px); gap: 20px; padding: 26px 0 70px; }
