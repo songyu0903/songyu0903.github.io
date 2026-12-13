@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>机器学习辅助组合优化，怎样验证决策真的变好了 · Y.S</title>
+<meta name="description" content="从配对回放出发，检查预测模型带来的实际成本、约束满足率和分布外表现。">
+<link rel="canonical" href="https://songyu0903.github.io/papers/machine-learning-combinatorial-optimization/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Y.S">
+<meta property="og:title" content="机器学习辅助组合优化，怎样验证决策真的变好了 · Y.S">
+<meta property="og:description" content="从配对回放出发，检查预测模型带来的实际成本、约束满足率和分布外表现。">
+<meta property="og:url" content="https://songyu0903.github.io/papers/machine-learning-combinatorial-optimization/">
+<meta property="og:locale" content="zh_CN">
+<meta name="theme-color" content="#f4f1e8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Y.S" href="/index.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var s=localStorage.getItem("ys-theme");var m=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",q==="dark"||q==="light"?q:(s||(m?"dark":"light")));}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+
+<link rel="stylesheet" href="/katex/katex.min.css">
+<script defer src="/katex/katex.min.js"></script>
+<script defer src="/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="/assets/redesign.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <span class="blob blob-1"></span><span class="blob blob-2"></span>
+  <span class="blob blob-3"></span><span class="blob blob-4"></span>
+  <span class="grid-overlay"></span>
+</div>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="nav">
+  <a class="brand academic-brand" href="/" aria-label="Y.S · 首页"><span>Y.S<span>.</span></span></a>
+  <nav class="nav-links" aria-label="主导航"><a href="/">首页</a><a href="/topics/">研究方向</a><a href="/papers/" aria-current="page">研究笔记</a><a href="/about/">关于</a></nav>
+  <div class="nav-tools">
+    <button class="icon-btn" type="button" data-search-open aria-label="搜索（Ctrl 或 ⌘ + K）" title="搜索 ⌘K" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
+    <button class="icon-btn theme-toggle" type="button" aria-label="切换深浅色" aria-pressed="false" hidden><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <a class="icon-btn" href="https://github.com/songyu0903" target="_blank" rel="noopener" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.32-3.78-1.32-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.72.39-1.22.71-1.5-2.49-.28-5.11-1.25-5.11-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.6 10.6 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.62 5.28-5.12 5.55.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a>
+    <button class="nav-toggle icon-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<div class="drawer" id="mobile-menu" hidden>
+  <nav aria-label="移动端导航"><a href="/">首页</a><a href="/topics/">研究方向</a><a href="/papers/" aria-current="page">研究笔记</a><a href="/about/">关于</a></nav>
+</div>
+<main id="main" tabindex="-1">
+<div class="progress" aria-hidden="true"></div>
+<div class="container container-article">
+  <div class="article-head">
+    <div class="breadcrumb"><a href="/">首页</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><a href="/papers/">论文与研究笔记</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><span>机器学习辅助组合优化，怎样验证决策真…</span></div>
+    <h1>机器学习辅助组合优化，怎样验证决策真的变好了</h1>
+    <div class="article-meta"><span>2026-12-13</span><span class="meta-dot"></span><span>研究笔记</span><span class="meta-dot"></span><span>约 3 分钟</span><a class="chip" href="/topics/machine-learning/">机器学习</a></div>
+  </div>
+  <div class="article-grid">
+    <article class="prose" data-reveal>
+<p>每天为订单安排车辆时，可以先预测各候选路线的行驶成本，再用优化器选路线。模型上线前要回答三个问题：成本能降多少，方案能否执行，未来遇到不同的订单还能否奏效。</p>
+<h2 id="在同一批实例上比较成本">在同一批实例上比较成本</h2>
+<p>设 <span class="math">$X$</span> 是由载重、工时等已知硬约束确定的共同可行域，<span class="math">$\hat x$</span> 是用预测成本选出的方案，<span class="math">$c$</span> 是回放中可获得的真实成本向量。事后最优方案使用完整的成本信息，可用来计算决策后悔值。</p>
+<div class="math">$$
+r(\hat x,c)=c^\mathsf{T}\hat x-\min_{x\in X}c^\mathsf{T}x.
+$$</div>
+<p>把历史均值预测、学习模型和现有规则放在相同订单上比较。汇报逐实例成本差、平均后悔值与高分位后悔值，大规模实例若只求得下界，可用它计算后悔值的上界。真实成本向量缺少未选方案的观测时，可使用经校验的模拟环境，并单独说明这部分估计。 <a href="https://arxiv.org/abs/1710.08005">Elmachtoub 与 Grigas 的决策损失框架</a></p>
+<h2 id="看看预测误差是否落在关键决策上">看看预测误差是否落在关键决策上</h2>
+<p>假设三个可行方案的真实成本是 <span class="math">$(10,11,12)$</span>。模型甲预测 <span class="math">$(10.6,10.4,12)$</span>，平均绝对误差为 <span class="math">$0.4$</span>，选择第二项，后悔值为 <span class="math">$1$</span>。模型乙预测 <span class="math">$(10,11,16)$</span>，平均绝对误差为 <span class="math">$4/3$</span>，选择第一项，后悔值为 <span class="math">$0$</span>。两个低成本方案之间的排序决定了这个实例采用哪条路线。</p>
+<h2 id="把可行性和耗时记录下来">把可行性和耗时记录下来</h2>
+<p>如果行驶时间也决定路线能否在工时内完成，回放时就要用实际到达时间重查约束。分别记录初始方案的可行率、启用备用策略的比例、补救后的总成本和端到端延迟。配对比较应包括补救成本，并给不同方法相同的求解时间预算。这样才能分辨改善来自预测、求解器，还是备用策略。</p>
+<h2 id="用将来可能遇到的实例检验泛化">用将来可能遇到的实例检验泛化</h2>
+<p>按时间切分训练、验证和测试，并把预处理和调参限定在训练与验证阶段。同一天或同一仓库的关联场景放在同一侧，另设旺季、陌生地区和较大订单量的测试组。逐组报告样本量、可行率与成本分布，便于识别收益集中在哪些条件下。 <a href="https://arxiv.org/abs/1811.06128">Bengio、Lodi 与 Prouvost 关于实例分布和泛化的综述</a></p>
+    </article>
+    <aside class="toc" aria-label="本页目录"><div class="toc-title">目录</div><ol>
+<li><a href="#%E5%9C%A8%E5%90%8C%E4%B8%80%E6%89%B9%E5%AE%9E%E4%BE%8B%E4%B8%8A%E6%AF%94%E8%BE%83%E6%88%90%E6%9C%AC">在同一批实例上比较成本</a></li>
+<li><a href="#%E7%9C%8B%E7%9C%8B%E9%A2%84%E6%B5%8B%E8%AF%AF%E5%B7%AE%E6%98%AF%E5%90%A6%E8%90%BD%E5%9C%A8%E5%85%B3%E9%94%AE%E5%86%B3%E7%AD%96%E4%B8%8A">看看预测误差是否落在关键决策上</a></li>
+<li><a href="#%E6%8A%8A%E5%8F%AF%E8%A1%8C%E6%80%A7%E5%92%8C%E8%80%97%E6%97%B6%E8%AE%B0%E5%BD%95%E4%B8%8B%E6%9D%A5">把可行性和耗时记录下来</a></li>
+<li><a href="#%E7%94%A8%E5%B0%86%E6%9D%A5%E5%8F%AF%E8%83%BD%E9%81%87%E5%88%B0%E7%9A%84%E5%AE%9E%E4%BE%8B%E6%A3%80%E9%AA%8C%E6%B3%9B%E5%8C%96">用将来可能遇到的实例检验泛化</a></li>
+    </ol></aside>
+  </div>
+  <nav class="pager" aria-label="翻页">
+    <a class="prev" href="/papers/supply-chain-optimization/"><span class="dir">← 较早</span><span class="t">供应链网络设计：仓库关停风险如何改变选址</span></a>
+    <a class="next" href="/papers/scheduling-sequencing/"><span class="dir">较新 →</span><span class="t">单机作业排序：Smith 规则为什么有效</span></a>
+  </nav>
+</div>
+</main>
+
+<footer class="footer academic-footer">
+<div class="container footer-inner">
+  <div><a class="footer-name" href="/">Y.S</a><div class="footer-note">数学 · 组合优化与机器学习</div></div>
+  <div class="footer-links"><a href="/papers/">研究笔记</a><a href="/topics/">研究方向</a><a href="/about/">关于</a><a href="/index.xml">RSS</a><a href="https://github.com/songyu0903">GitHub ↗</a></div>
+</div>
+</footer>
+
+<div class="search" id="search" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="search-box">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索论文、研究方向、笔记…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+      <button class="search-close icon-btn" type="button" data-search-close aria-label="关闭搜索">×</button>
+    </div>
+    <div class="search-results" id="searchResults" aria-live="polite"></div>
+    <div class="search-foot">
+      <span>↑↓ 选择 · ↵ 打开 · Esc 关闭</span>
+      <span id="searchCount"></span>
+    </div>
+  </div>
+</div>
+<script src="/assets/site.js" defer></script>
+
+<script>
+(function () {
+  var opts = {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "\\[", right: "\\]", display: true },
+      { left: "$", right: "$", display: false },
+      { left: "\\(", right: "\\)", display: false }
+    ],
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option"]
+  };
+  function go() {
+    if (!window.renderMathInElement) return false;
+    try { renderMathInElement(document.body, opts); } catch (e) {}
+    return true;
+  }
+  if (!go()) {
+    var n = 0;
+    var timer = setInterval(function () {
+      if (go() || ++n > 80) clearInterval(timer);
+    }, 50);
+  }
+})();
+</script>
+</body>
+</html>

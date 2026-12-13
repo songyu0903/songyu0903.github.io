@@ -19,6 +19,7 @@
 <link rel="alternate" type="application/rss+xml" title="Y.S" href="/index.xml">
 <link rel="stylesheet" href="/assets/site.css">
 <script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var s=localStorage.getItem("ys-theme");var m=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",q==="dark"||q==="light"?q:(s||(m?"dark":"light")));}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+<link rel="stylesheet" href="/assets/redesign.css">
 </head>
 <body>
 <div class="bg" aria-hidden="true">
@@ -29,10 +30,8 @@
 <a class="skip-link" href="#main">跳到主要内容</a>
 
 <header class="nav">
-  <a class="brand" href="/">
-    <span class="brand-mark">YS</span>
-  </a>
-  <nav class="nav-links" aria-label="主导航"><a href="/">首页</a><a href="/topics/">研究方向</a><a href="/papers/">论文</a><a href="/blog/">笔记</a><a href="/about/" aria-current="page">关于</a></nav>
+  <a class="brand academic-brand" href="/" aria-label="Y.S · 首页"><span>Y.S<span>.</span></span></a>
+  <nav class="nav-links" aria-label="主导航"><a href="/">首页</a><a href="/topics/">研究方向</a><a href="/papers/">研究笔记</a><a href="/about/" aria-current="page">关于</a></nav>
   <div class="nav-tools">
     <button class="icon-btn" type="button" data-search-open aria-label="搜索（Ctrl 或 ⌘ + K）" title="搜索 ⌘K" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
     <button class="icon-btn theme-toggle" type="button" aria-label="切换深浅色" aria-pressed="false" hidden><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -43,103 +42,42 @@
   </div>
 </header>
 <div class="drawer" id="mobile-menu" hidden>
-  <nav aria-label="移动端导航"><a href="/">首页</a><a href="/topics/">研究方向</a><a href="/papers/">论文</a><a href="/blog/">笔记</a><a href="/about/" aria-current="page">关于</a></nav>
+  <nav aria-label="移动端导航"><a href="/">首页</a><a href="/topics/">研究方向</a><a href="/papers/">研究笔记</a><a href="/about/" aria-current="page">关于</a></nav>
 </div>
-<main id="main" tabindex="-1">
-
+<main id="main" class="academic-about" tabindex="-1">
 <div class="container">
-  <div class="about-grid">
-    <aside class="profile-card glass" data-reveal>
-      <img class="avatar" src="/media/authors/me.jpg" alt="Y.S 的头像" width="124" height="124">
-      <div class="profile-name">Y.S</div>
-      <div class="profile-role">数学专业硕士研究生<br>数学学院</div>
-      <div class="profile-links">
-        <a href="https://github.com/songyu0903" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.32-3.78-1.32-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.72.39-1.22.71-1.5-2.49-.28-5.11-1.25-5.11-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.6 10.6 0 0 1 2.8-.38c.95 0 1.9.13 2.8.38 2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.62 5.28-5.11 5.56.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg> GitHub</a>
-        <a href="/uploads/resume.pdf" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg> 简历（PDF）</a>
-        <a href="/papers/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg> 论文列表</a>
-        <a href="/blog/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> 阅读笔记</a>
-      </div>
+  <header class="page-head"><h1>关于我</h1><p>数学专业，研究方向为组合优化与机器学习。</p></header>
+  <div class="academic-profile">
+    <aside class="academic-identity" aria-label="个人信息">
+      <div class="academic-monogram" aria-hidden="true">Y.S<span>.</span></div>
+      <div><strong>Y.S</strong><span>数学专业</span></div>
+      <a href="https://github.com/songyu0903">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="/uploads/resume.pdf">简历（PDF） <span aria-hidden="true">↗</span></a>
     </aside>
-
-    <div>
-      <header style="padding-block:8px 28px">
-        <span class="eyebrow">About</span>
-        <h1 style="font-size:clamp(2rem,3.6vw,2.6rem);margin:10px 0 14px">从离散结构到学习到的决策</h1>
-        <p style="color:var(--ink-2);font-size:1.02rem;line-height:1.85;max-width:62ch">
-          我是数学专业硕士研究生，研究方向为<strong>组合优化与机器学习</strong>。一方面关注离散优化问题的建模、算法与复杂度，另一方面关注统计学习理论与学习型优化。
-        </p>
-        <p style="color:var(--ink-2);font-size:1.02rem;line-height:1.85;max-width:62ch;margin-top:12px">
-          比起单独追求预测精度，我更关心方法能给出什么可验证的保证：近似比、泛化界，或者决策损失的界。这个站点记录两条线上的阅读与推导，尽量把每个结论还原到可以手算的例子。
-        </p>
-      </header>
-
-      <div class="about-block">
-        <h2>教育经历</h2>
-        <div class="timeline">
-          <div class="timeline-item">
-            <span class="when">硕士</span>
-            <div class="what"><b>数学 · 硕士研究生</b>数学学院 · 研究方向：组合优化与机器学习</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="about-block">
-        <h2>研究兴趣</h2>
-        <div class="chip-row">
-          <span class="chip">组合优化</span><span class="chip">整数规划</span><span class="chip">近似算法</span><span class="chip">统计学习理论</span><span class="chip">学习型优化</span>
-        </div>
-      </div>
-
-      <div class="about-block">
-        <h2>技能</h2>
-        <div class="skill-group">
-          <h3>编程与数值计算</h3>
-          <div class="badge-wall">
-            <img src="/badges/python.svg" alt="python" loading="lazy"><img src="/badges/r.svg" alt="r" loading="lazy"><img src="/badges/matlab.svg" alt="matlab" loading="lazy"><img src="/badges/cvxpy.svg" alt="cvxpy" loading="lazy"><img src="/badges/powershell.svg" alt="powershell" loading="lazy">
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3>写作与科研工作流</h3>
-          <div class="badge-wall">
-            <img src="/badges/latex.svg" alt="latex" loading="lazy"><img src="/badges/texlive.svg" alt="texlive" loading="lazy"><img src="/badges/overleaf.svg" alt="overleaf" loading="lazy"><img src="/badges/zotero.svg" alt="zotero" loading="lazy"><img src="/badges/obsidian.svg" alt="obsidian" loading="lazy"><img src="/badges/markdown.svg" alt="markdown" loading="lazy">
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3>开发与站点工具</h3>
-          <div class="badge-wall">
-            <img src="/badges/git.svg" alt="git" loading="lazy"><img src="/badges/github.svg" alt="github" loading="lazy"><img src="/badges/vscode.svg" alt="vscode" loading="lazy"><img src="/badges/windows.svg" alt="windows" loading="lazy"><img src="/badges/hugo.svg" alt="hugo" loading="lazy">
-          </div>
-        </div>
-      </div>
-
-      <div class="about-block">
-        <h2>语言</h2>
-        <div class="timeline">
-          <div class="timeline-item"><span class="when">母语</span><div class="what"><b>中文</b></div></div>
-          <div class="timeline-item"><span class="when">熟练</span><div class="what"><b>English</b> 学术阅读与写作</div></div>
-        </div>
-      </div>
+    <div class="academic-profile-copy">
+      <section aria-labelledby="about-research">
+        <h2 id="about-research">我在研究什么</h2>
+        <p>我关注供应链优化、作业排序与调度、动态规划和旅行商问题，也关注如何用机器学习改善组合优化中的预测与决策。这里的笔记从明确的假设和可手算的例子出发，记录建模、求解和评估的过程。</p>
+        <ul class="front-topic-list"><li><a href="/topics/supply-chain/"><span><strong>供应链</strong><small>库存、设施选址与供应中断下的决策</small></span><span aria-hidden="true">↗</span></a></li>
+<li><a href="/topics/machine-learning/"><span><strong>机器学习</strong><small>预测误差如何传递到下游决策</small></span><span aria-hidden="true">↗</span></a></li>
+<li><a href="/topics/scheduling/"><span><strong>排序与调度</strong><small>作业顺序、资源约束与完成时间</small></span><span aria-hidden="true">↗</span></a></li>
+<li><a href="/topics/dynamic-programming/"><span><strong>动态规划</strong><small>状态、递推与最优子结构</small></span><span aria-hidden="true">↗</span></a></li>
+<li><a href="/topics/tsp/"><span><strong>旅行商问题 TSP</strong><small>路径建模、局部搜索与最优性</small></span><span aria-hidden="true">↗</span></a></li></ul>
+      </section>
+      <section aria-labelledby="about-writing">
+        <h2 id="about-writing">LaTeX 与 TikZ</h2>
+        <p>我也喜欢用 LaTeX 排版数学公式和长文稿，用 TikZ 画网络、路径和算法示意图。</p>
+      </section>
     </div>
   </div>
 </div>
-
 </main>
 
-<footer class="footer">
-  <div class="container footer-inner">
-    <div>
-      <div style="font-weight:600;color:var(--ink)">Y.S · 数学 · 组合优化与机器学习</div>
-      <div class="footer-note">纯静态站点，托管于 GitHub Pages；公式由 KaTeX 渲染。</div>
-    </div>
-    <div class="footer-links">
-      <a href="/papers/">论文</a>
-      <a href="/topics/">研究方向</a>
-      <a href="/blog/">笔记</a>
-      <a href="/about/">关于</a>
-      <a href="/index.xml">RSS</a>
-      <a href="https://github.com/songyu0903" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
+<footer class="footer academic-footer">
+<div class="container footer-inner">
+  <div><a class="footer-name" href="/">Y.S</a><div class="footer-note">数学 · 组合优化与机器学习</div></div>
+  <div class="footer-links"><a href="/papers/">研究笔记</a><a href="/topics/">研究方向</a><a href="/about/">关于</a><a href="/index.xml">RSS</a><a href="https://github.com/songyu0903">GitHub ↗</a></div>
+</div>
 </footer>
 
 <div class="search" id="search" hidden>

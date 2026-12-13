@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动态规划的状态怎么设计，用 0/1 背包走一遍 · Y.S</title>
+<meta name="description" content="用一个能手算的背包问题理解状态、最优子结构、倒序更新和伪多项式复杂度。">
+<link rel="canonical" href="https://songyu0903.github.io/papers/dynamic-programming/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Y.S">
+<meta property="og:title" content="动态规划的状态怎么设计，用 0/1 背包走一遍 · Y.S">
+<meta property="og:description" content="用一个能手算的背包问题理解状态、最优子结构、倒序更新和伪多项式复杂度。">
+<meta property="og:url" content="https://songyu0903.github.io/papers/dynamic-programming/">
+<meta property="og:locale" content="zh_CN">
+<meta name="theme-color" content="#f4f1e8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Y.S" href="/index.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var s=localStorage.getItem("ys-theme");var m=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",q==="dark"||q==="light"?q:(s||(m?"dark":"light")));}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+
+<link rel="stylesheet" href="/katex/katex.min.css">
+<script defer src="/katex/katex.min.js"></script>
+<script defer src="/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="/assets/redesign.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <span class="blob blob-1"></span><span class="blob blob-2"></span>
+  <span class="blob blob-3"></span><span class="blob blob-4"></span>
+  <span class="grid-overlay"></span>
+</div>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="nav">
+  <a class="brand academic-brand" href="/" aria-label="Y.S · 首页"><span>Y.S<span>.</span></span></a>
+  <nav class="nav-links" aria-label="主导航"><a href="/">首页</a><a href="/topics/">研究方向</a><a href="/papers/" aria-current="page">研究笔记</a><a href="/about/">关于</a></nav>
+  <div class="nav-tools">
+    <button class="icon-btn" type="button" data-search-open aria-label="搜索（Ctrl 或 ⌘ + K）" title="搜索 ⌘K" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
+    <button class="icon-btn theme-toggle" type="button" aria-label="切换深浅色" aria-pressed="false" hidden><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <a class="icon-btn" href="https://github.com/songyu0903" target="_blank" rel="noopener" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.32-3.78-1.32-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.72.39-1.22.71-1.5-2.49-.28-5.11-1.25-5.11-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.6 10.6 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.62 5.28-5.12 5.55.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a>
+    <button class="nav-toggle icon-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<div class="drawer" id="mobile-menu" hidden>
+  <nav aria-label="移动端导航"><a href="/">首页</a><a href="/topics/">研究方向</a><a href="/papers/" aria-current="page">研究笔记</a><a href="/about/">关于</a></nav>
+</div>
+<main id="main" tabindex="-1">
+<div class="progress" aria-hidden="true"></div>
+<div class="container container-article">
+  <div class="article-head">
+    <div class="breadcrumb"><a href="/">首页</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><a href="/papers/">论文与研究笔记</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><span>动态规划的状态怎么设计，用 0/1 …</span></div>
+    <h1>动态规划的状态怎么设计，用 0/1 背包走一遍</h1>
+    <div class="article-meta"><span>2026-12-13</span><span class="meta-dot"></span><span>研究笔记</span><span class="meta-dot"></span><span>约 3 分钟</span><a class="chip" href="/topics/dynamic-programming/">动态规划</a></div>
+  </div>
+  <div class="article-grid">
+    <article class="prose" data-reveal>
+<p>一辆车有整数容量 <span class="math">$W$</span>，第 <span class="math">$i$</span> 件货物的体积为正整数 <span class="math">$w_i$</span>，价值为 <span class="math">$v_i$</span>。每件货物至多装一次，总体积不能超过容量。0/1 背包问题要在这些条件下找出价值最高的装载方案。</p>
+<h2 id="状态要保留哪些信息">状态要保留哪些信息</h2>
+<p>令 <span class="math">$F(i,c)$</span> 表示从前 <span class="math">$i$</span> 件货物中选择，总体积不超过 <span class="math">$c$</span> 时的最大价值。容量相同、可选货物不同的子问题可能有不同答案，因此状态需要同时记录 <span class="math">$i$</span> 和 <span class="math">$c$</span>。固定可选货物的范围后，前面如何腾出这部分容量，已经不会改变子问题的可行集合。</p>
+<h2 id="从取与不取写出递推">从取与不取写出递推</h2>
+<p>若不取第 <span class="math">$i$</span> 件货物，得到 <span class="math">$F(i-1,c)$</span>。若取，先记下价值 <span class="math">$v_i$</span>，再从前 <span class="math">$i-1$</span> 件货物中寻找容量上限 <span class="math">$c-w_i$</span> 的最佳组合。当 <span class="math">$c\ge w_i$</span> 时，两种选择都可比较。</p>
+<div class="math">$$
+F(i,c)=\max\{F(i-1,c),\ v_i+F(i-1,c-w_i)\}.
+$$</div>
+<p>当 <span class="math">$c&lt;w_i$</span> 时只保留第一项。初始化 <span class="math">$F(0,c)=0$</span>，按 <span class="math">$i$</span> 递增填表，答案在 <span class="math">$F(n,W)$</span>。每个可行方案必属于这两种选择之一，而取了第 <span class="math">$i$</span> 件以后的剩余方案也可以替换为对应子问题的最优解。 <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/e88f4499b351ab82ebf07c4de2859272_MIT6_006S20_r18.pdf#page=3">MIT 6.006 的 0/1 背包讲义</a></p>
+<h2 id="手算一个容量为-5-的例子">手算一个容量为 5 的例子</h2>
+<p>三件货物的体积、价值分别是 <span class="math">$(2,4)$</span>、<span class="math">$(3,5)$</span>、<span class="math">$(4,7)$</span>。前两件刚好装满，得到 <span class="math">$F(2,5)=9$</span>。如果取第三件，只剩容量 <span class="math">$1$</span>，前两件都装不下，价值是 <span class="math">$7+F(2,1)=7$</span>。比较后得到 <span class="math">$F(3,5)=9$</span>。若还要输出装了哪些货物，可以在填表时记录每格采用的选择，再从答案格回溯。</p>
+<h2 id="压缩空间时为什么要倒序">压缩空间时为什么要倒序</h2>
+<p>只求最优值时，一维数组就足够。处理一件货物时让容量从 <span class="math">$W$</span> 倒序走到 <span class="math">$w_i$</span>，这样读取的较小容量仍属于上一轮。若正序处理第一件货物，容量 <span class="math">$4$</span> 会读到刚更新的容量 <span class="math">$2$</span>，误将同一件货物计入两次。倒序更新把空间降为 <span class="math">$O(W)$</span>，时间仍是 <span class="math">$O(nW)$</span>。这个时间界依赖 <span class="math">$W$</span> 的数值，二进制只需约 <span class="math">$\log_2 W$</span> 位表示它，所以称为伪多项式时间。 <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/7232b0ff982f501556118a8552654762_MIT6_006S20_r19.pdf#page=1">MIT 6.006 的复杂度讲义</a></p>
+    </article>
+    <aside class="toc" aria-label="本页目录"><div class="toc-title">目录</div><ol>
+<li><a href="#%E7%8A%B6%E6%80%81%E8%A6%81%E4%BF%9D%E7%95%99%E5%93%AA%E4%BA%9B%E4%BF%A1%E6%81%AF">状态要保留哪些信息</a></li>
+<li><a href="#%E4%BB%8E%E5%8F%96%E4%B8%8E%E4%B8%8D%E5%8F%96%E5%86%99%E5%87%BA%E9%80%92%E6%8E%A8">从取与不取写出递推</a></li>
+<li><a href="#%E6%89%8B%E7%AE%97%E4%B8%80%E4%B8%AA%E5%AE%B9%E9%87%8F%E4%B8%BA-5-%E7%9A%84%E4%BE%8B%E5%AD%90">手算一个容量为 5 的例子</a></li>
+<li><a href="#%E5%8E%8B%E7%BC%A9%E7%A9%BA%E9%97%B4%E6%97%B6%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%80%92%E5%BA%8F">压缩空间时为什么要倒序</a></li>
+    </ol></aside>
+  </div>
+  <nav class="pager" aria-label="翻页">
+    <a class="prev" href="/papers/scheduling-sequencing/"><span class="dir">← 较早</span><span class="t">单机作业排序：Smith 规则为什么有效</span></a>
+    <a class="next" href="/papers/traveling-salesperson-problem/"><span class="dir">较新 →</span><span class="t">旅行商问题入门，从子回路约束到 2-opt</span></a>
+  </nav>
+</div>
+</main>
+
+<footer class="footer academic-footer">
+<div class="container footer-inner">
+  <div><a class="footer-name" href="/">Y.S</a><div class="footer-note">数学 · 组合优化与机器学习</div></div>
+  <div class="footer-links"><a href="/papers/">研究笔记</a><a href="/topics/">研究方向</a><a href="/about/">关于</a><a href="/index.xml">RSS</a><a href="https://github.com/songyu0903">GitHub ↗</a></div>
+</div>
+</footer>
+
+<div class="search" id="search" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="search-box">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索论文、研究方向、笔记…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+      <button class="search-close icon-btn" type="button" data-search-close aria-label="关闭搜索">×</button>
+    </div>
+    <div class="search-results" id="searchResults" aria-live="polite"></div>
+    <div class="search-foot">
+      <span>↑↓ 选择 · ↵ 打开 · Esc 关闭</span>
+      <span id="searchCount"></span>
+    </div>
+  </div>
+</div>
+<script src="/assets/site.js" defer></script>
+
+<script>
+(function () {
+  var opts = {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "\\[", right: "\\]", display: true },
+      { left: "$", right: "$", display: false },
+      { left: "\\(", right: "\\)", display: false }
+    ],
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option"]
+  };
+  function go() {
+    if (!window.renderMathInElement) return false;
+    try { renderMathInElement(document.body, opts); } catch (e) {}
+    return true;
+  }
+  if (!go()) {
+    var n = 0;
+    var timer = setInterval(function () {
+      if (go() || ++n > 80) clearInterval(timer);
+    }, 50);
+  }
+})();
+</script>
+</body>
+</html>
