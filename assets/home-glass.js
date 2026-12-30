@@ -1,11 +1,12 @@
-const nav = document.querySelector(".home-page .site-nav");
+const nav = document.querySelector(".template-page .site-nav");
 if (nav) setupGlassNavigation(nav);
 
 function setupGlassNavigation(nav) {
-  const sections = [...nav.querySelectorAll(':scope > a[href^="#"]')]
+  const links = [...nav.querySelectorAll(":scope > a")];
+  if (!links.length) return;
+  const sections = links.filter(link => link.getAttribute("href").startsWith("#"))
     .map(link => ({ link, target: document.getElementById(link.hash.slice(1)) }))
     .filter(({ target }) => target);
-  if (!sections.length) return;
 
   const indicator = nav.querySelector(".nav-indicator") ?? document.createElement("span");
   indicator.className = "nav-indicator";
@@ -13,8 +14,8 @@ function setupGlassNavigation(nav) {
   nav.prepend(indicator);
 
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const surfaces = [nav, ...document.querySelectorAll(".home-page .home-tools, .paper-filters, .home-page .closing-actions a")];
-  let activeLink;
+  const surfaces = [nav, ...document.querySelectorAll(".template-page .home-tools, .paper-filters, .template-page .closing-actions a")];
+  let activeLink = links.find(link => link.hasAttribute("aria-current"));
   let hoveredLink;
   let focusedLink;
   let updatePending = false;
@@ -22,6 +23,10 @@ function setupGlassNavigation(nav) {
   // The pill previews a link without changing the current section announced to readers.
   function moveIndicator() {
     const link = hoveredLink ?? focusedLink ?? activeLink;
+    if (!link) {
+      nav.style.setProperty("--nav-indicator-width", "0px");
+      return;
+    }
     nav.style.setProperty("--nav-indicator-x", `${link.offsetLeft}px`);
     nav.style.setProperty("--nav-indicator-y", `${link.offsetTop}px`);
     nav.style.setProperty("--nav-indicator-width", `${link.offsetWidth}px`);
@@ -30,7 +35,7 @@ function setupGlassNavigation(nav) {
 
   function select(link) {
     if (link !== activeLink) {
-      for (const { link: item } of sections) {
+      for (const item of links) {
         if (item === link) item.setAttribute("aria-current", "location");
         else item.removeAttribute("aria-current");
       }
@@ -41,7 +46,7 @@ function setupGlassNavigation(nav) {
 
   function updateSection() {
     updatePending = false;
-    let current = sections[0].link;
+    let current = sections[0]?.link ?? activeLink;
     for (const { link, target } of sections) {
       if (target.getBoundingClientRect().top <= 180) current = link;
     }
@@ -60,7 +65,7 @@ function setupGlassNavigation(nav) {
     else updateSection();
   }
 
-  for (const { link } of sections) {
+  for (const link of links) {
     link.addEventListener("pointerenter", event => {
       if (event.pointerType !== "mouse") return;
       hoveredLink = link;
@@ -101,4 +106,5 @@ function setupGlassNavigation(nav) {
   addEventListener("hashchange", selectHash);
   document.fonts?.ready.then(scheduleUpdate);
   selectHash();
+  requestAnimationFrame(() => nav.classList.add("nav-ready"));
 }

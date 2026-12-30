@@ -22,7 +22,7 @@ function renderDirectionCard(topic) {
   const titleId = `${html(topic.slug)}-title`;
 
   return `
-    <article class="research-card" id="${html(topic.slug)}" aria-labelledby="${titleId}">
+    <article class="research-card" id="${html(topic.slug)}" data-glass-row="list" aria-labelledby="${titleId}">
       <h2 id="${titleId}">
         <a class="research-card-link" href="${directionUrl(topic.slug)}">
           ${html(topic.title)}<span aria-hidden="true">↗</span>
@@ -55,7 +55,7 @@ export function renderResearchTopic(topic, topics) {
     .join("");
   const questions = topic.questions.map((question) => `<li>${html(question)}</li>`).join("");
   const paperLinks = topic.papers.map((paper) =>
-    `<li><a href="${noteUrl(paper.slug)}">${html(paper.title)} <span aria-hidden="true">↗</span></a></li>`).join("");
+    `<li data-glass-row="list"><a href="${noteUrl(paper.slug)}">${html(paper.title)} <span aria-hidden="true">↗</span></a></li>`).join("");
 
   return `
 <main id="main" class="research-page" tabindex="-1">
@@ -74,7 +74,7 @@ export function renderResearchTopic(topic, topics) {
         <h2 id="research-question-heading">关注的问题</h2>
         <ul class="research-questions">${questions}</ul>
       </section>
-      <section class="research-topic-note" aria-labelledby="research-note-heading">
+      <section class="research-topic-note" data-glass-row="paper" aria-labelledby="research-note-heading">
         <h2 id="research-note-heading">研究笔记</h2>
         <a class="research-feature-link" href="${noteUrl(topic.note.slug)}">
           ${html(topic.note.title)}<span aria-hidden="true">↗</span>

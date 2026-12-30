@@ -6,6 +6,7 @@ import { researchUpdated, topicDefinitions } from "./research-topics.mjs";
 import { renderResearchHub, renderResearchTopic } from "./research-sections.mjs";
 import { mathAssets, mathStyle, renderParagraph } from "./math.mjs";
 import { englishPapers, englishTopics, englishWriting } from "./home-english.mjs";
+import { figureDialog, paperFigure } from "./template-figures.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const notes = JSON.parse(readFileSync(new URL("./notes.json", import.meta.url), "utf8"));
@@ -20,8 +21,7 @@ const topics = topicDefinitions.map((definition) => {
 });
 const topicBySlug = new Map(topics.map((topic) => [topic.slug, topic]));
 const date = researchUpdated;
-const researchStyle = '<link rel="stylesheet" href="/assets/research.css">';
-const homeStyle = '<link rel="stylesheet" href="/assets/home.css">';
+const homeStyle = '<link rel="stylesheet" href="/assets/template-figures.css">';
 const output = mathAssets();
 const pages = [];
 
@@ -36,22 +36,54 @@ function topicLinks(english) {
     const { slug } = topic;
     const { title, short } = english ? englishTopics[slug] : topic;
     return `
-    <li><a href="/research/${slug}/"><strong>${h(title)}</strong><span>${h(short)}</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>`;
+    <li data-glass-row="list"><a href="/research/${slug}/"><strong>${h(title)}</strong><span>${h(short)}</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>`;
   }).join("");
 }
 
-function noteRows(entries, english = false, filterable = false) {
+function noteRows(entries) {
   return entries.map((note) => {
     const topic = topicBySlug.get(note.topic);
-    const category = english ? englishTopics[topic.slug].title : topic.title;
-    const { title, summary } = english ? englishPapers[note.slug] : note;
+    const { title, summary } = note;
     const date = note.paper ? `<time datetime="${note.paper.published}">${note.paper.published}</time>` : "";
     return `
-    <li class="note-row"${filterable ? ` data-paper-topic="${topic.slug}"` : ""}>
-      <div class="note-list-meta"><a class="note-category" href="/research/${topic.slug}/">${h(category)}</a>${date}</div>
-      <h3><a href="/notes/${note.slug}/">${h(title)}</a></h3>
+    <li class="note-row" data-glass-row="paper">
+      <div class="note-list-meta"><a class="note-category" href="/research/${topic.slug}/">${h(topic.title)}</a>${date}</div>
+      <h3><a class="paper-title" href="/notes/${note.slug}/"><span>${h(title)}</span></a></h3>
       <p>${h(summary)}</p>
     </li>`;
+  }).join("");
+}
+
+function publicationRows(english) {
+  return papers.map((note) => {
+    const { slug, topic, paper } = note;
+    const { title, summary } = english ? englishPapers[slug] : note;
+    const category = english ? englishTopics[topic].title : topicBySlug.get(topic).title;
+    const venue = english ? paper.venue.replace("预印本", "preprint").replace("会议论文", "conference paper") : paper.venue;
+    return `<li class="publication-row note-row" data-paper-topic="${topic}" data-glass-row="paper">
+      ${paperFigure(slug, title, english)}
+      <div class="publication-copy">
+        <h3><a class="paper-title" href="/notes/${slug}/"><span>${h(title)}</span></a> <span class="venue-badge">${h(venue)}</span></h3>
+        <p class="publication-authors">${h(paper.authors.join(english ? ", " : "、"))} <span aria-hidden="true">·</span> <time datetime="${h(paper.published)}">${h(paper.published)}</time></p>
+        <div class="publication-links"><a href="/notes/${slug}/">${english ? "Reading notes" : "阅读笔记"}</a><span aria-hidden="true">/</span><a href="${h(paper.url)}">${english ? "Original paper" : "原论文"} <span aria-hidden="true">↗</span></a><span aria-hidden="true">/</span><a href="/research/${topic}/">${h(category)}</a></div>
+        <p class="publication-summary">${h(summary)}</p>
+      </div>
+    </li>`;
+  }).join("\n");
+}
+
+function foundationRows(english) {
+  const englishTitles = {
+    "inventory-critical-fractile": "The demand quantile in single-period inventory",
+    "algorithm-selection": "Selecting a solver for each instance",
+    "earliest-due-date": "Reducing maximum lateness on a single machine",
+    "dag-shortest-path": "Shortest paths in a DAG from the final edge",
+    "held-karp-tsp": "Subset dynamic programming for the traveling salesman problem",
+  };
+  return notes.map((note) => {
+    const topic = (english ? englishTopics[note.topic] : topicBySlug.get(note.topic)).title;
+    const title = english ? englishTitles[note.slug] : note.title;
+    return `<li class="news-entry" data-glass-row="list"><span>${h(topic)}</span><a href="/notes/${note.slug}/">${h(title)}</a></li>`;
   }).join("");
 }
 
@@ -103,7 +135,7 @@ function home(english = false) {
   const writingLinks = writing.map((note) => {
     const { slug } = note;
     const { title, summary } = english ? englishWriting[slug] : note;
-    return `<li><a href="/writing/${slug}/"><strong>${h(title)}</strong><span>${h(summary)}</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>`;
+    return `<li data-glass-row="list"><a href="/writing/${slug}/"><strong>${h(title)}</strong><span>${h(summary)}</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>`;
   }).join("");
   return `<main id="main" tabindex="-1" class="site-container home-document">
   <section id="profile" class="home-profile" aria-labelledby="profile-heading">
@@ -123,19 +155,24 @@ function home(english = false) {
         </nav>
         <span class="home-sr-only" data-copy-status role="status"></span>
       </div>
+      <button type="button" class="intro-launch" data-intro-open aria-haspopup="dialog" hidden><span aria-hidden="true">▶</span>${english ? "Meet me" : "快速了解"}</button>
       <span class="profile-animation-slot" data-ascii-mobile aria-hidden="true"></span>
     </div>
     <div class="profile-bio">
-      <h1 id="profile-heading">Opt.sy</h1>
+      <div class="profile-names"><h1 id="profile-heading">Opt.sy</h1><span>songyu0903</span></div>
       <p class="profile-role">${english ? "Master’s student in mathematics" : "数学专业硕士研究生"}</p>
       ${bio}
-      <button type="button" class="intro-launch" data-intro-open aria-haspopup="dialog" hidden><span aria-hidden="true">▶</span>${english ? "Meet me" : "快速了解"}</button>
     </div>
   </section>
-  <section id="notes" class="home-section home-notes" aria-labelledby="notes-title">
+  <div id="academic-content">
+  <section class="home-section reading-section" aria-labelledby="foundation-title">
+    <div class="home-section-head"><h2 id="foundation-title">${english ? "Models &amp; Algorithms" : "模型与算法"}</h2><a href="/notes/">${english ? "All notes" : "全部笔记"} <span aria-hidden="true">↗</span></a></div>
+    <ul class="foundation-list">${foundationRows(english)}</ul>
+  </section>
+  <section id="notes" class="home-section reading-section home-notes" aria-labelledby="notes-title">
     <div class="home-section-head"><h2 id="notes-title">${english ? "Recent Paper Reading" : "近期论文阅读"}</h2><a href="/notes/">${english ? "All notes" : "全部笔记"} <span aria-hidden="true">↗</span></a></div>
     ${paperFilters(english)}
-    <ol class="note-list">${noteRows(papers, english, true)}</ol>
+    <ol class="note-list publications" id="publications">${publicationRows(english)}</ol>
   </section>
   <section id="research" class="home-section" aria-labelledby="research-title">
     <div class="home-section-head"><h2 id="research-title">${english ? "Research Interests" : "研究方向"}</h2><a href="/research/">${english ? "Research index" : "研究索引"} <span aria-hidden="true">↗</span></a></div>
@@ -146,11 +183,11 @@ function home(english = false) {
     <div class="home-section-head"><h2 id="writing-title">${english ? "Typesetting &amp; Figures" : "排版与科研绘图"}</h2><a href="/writing/">${english ? "All articles" : "全部文章"} <span aria-hidden="true">↗</span></a></div>
     <ul class="home-index writing-index">${writingLinks}</ul>
   </section>
+  </div>
 </main>
 ${introDialog(english)}
-<script type="module" src="/assets/ascii-ocean.js"></script>
-<script type="module" src="/assets/home-glass.js"></script>
-<script type="module" src="/assets/home-controls.js"></script>
+${figureDialog(english)}
+<script type="module" src="/assets/template-figures.js"></script>
 <script type="module" src="/assets/home-intro.js"></script>
 <script type="module" src="/assets/home-papers.js"></script>`;
 }
@@ -173,7 +210,7 @@ function notesIndex() {
 
 function writingIndex() {
   const rows = writing.map(({ slug, title, summary: description }) =>
-    `<li class="note-row"><h2><a href="/writing/${slug}/">${h(title)}</a></h2><p>${h(description)}</p></li>`);
+    `<li class="note-row" data-glass-row="paper"><h2><a class="paper-title" href="/writing/${slug}/"><span>${h(title)}</span></a></h2><p>${h(description)}</p></li>`);
   return `<main id="main" tabindex="-1" class="site-container notes-page">
   <header class="page-intro">
     <h1>排版与科研绘图</h1><p>LaTeX 公式与插图、TikZ 示意图，以及可复现的实验结果图。每篇都附代码示例。</p>
@@ -185,7 +222,7 @@ function writingIndex() {
 function articleSection({ heading, paragraphs, code }, index) {
   const body = paragraphs.map(renderParagraph).join("");
   const example = code ? `<pre><code>${h(code)}</code></pre>` : "";
-  return `<section id="section-${index + 1}"><h2>${h(heading)}</h2>${body}${example}</section>`;
+  return `<section id="section-${index + 1}" data-glass-row="paper"><h2>${h(heading)}</h2>${body}${example}</section>`;
 }
 
 function paperDetails(paper) {
@@ -206,7 +243,7 @@ function noteArticle(note, topic) {
     ? `<a href="/notes/">研究笔记</a><span aria-hidden="true">/</span><a href="/research/${topic.slug}/">${h(topic.title)}</a>`
     : '<a href="/writing/">排版与科研绘图</a>';
   return `<main id="main" tabindex="-1" class="site-container article-page">
-  <header class="page-intro article-intro">
+  <header class="page-intro article-intro" data-glass-row="paper">
     <nav class="breadcrumbs" aria-label="当前位置">${breadcrumb}</nav>
     <h1>${h(note.title)}</h1>
     <p>${h(note.summary)}</p>
@@ -216,8 +253,8 @@ function noteArticle(note, topic) {
     <nav class="article-toc" aria-label="本文目录">
       <p>本文目录</p><ol>${toc.join("")}<li><a href="#references">进一步阅读</a></li></ol>
     </nav>
-    <article class="note-text">${sections.join("")}
-      <section id="references"><h2>进一步阅读</h2><ul class="article-references">${references.join("")}</ul></section>
+    <article class="note-text template-article">${sections.join("")}
+      <section id="references" data-glass-row="paper"><h2>进一步阅读</h2><ul class="article-references">${references.join("")}</ul></section>
     </article>
   </div>
 </main>`;
@@ -243,7 +280,7 @@ register({
 });
 register({
   title: "研究方向", description: "供应链、机器学习、排序与调度、动态规划和旅行商问题。",
-  route: "/research/", body: renderResearchHub(topics), extraStyle: researchStyle,
+  route: "/research/", body: renderResearchHub(topics),
 });
 register({ title: "研究笔记", description: "模型、算例和进一步阅读资料。", route: "/notes/", body: notesIndex() });
 register({ title: "排版与科研绘图", description: "LaTeX、TikZ 和可复现绘图笔记。", route: "/writing/", body: writingIndex() });
@@ -254,7 +291,7 @@ for (const topic of topics) {
   register({
     title, description, route: `/research/${slug}/`, section: "/research/",
     body: renderResearchTopic(topic, topics), kind: "研究方向", tags: [title],
-    extraStyle: researchStyle, text: [description, ...questions].join(" "),
+    text: [description, ...questions].join(" "),
   });
 }
 

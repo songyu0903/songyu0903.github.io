@@ -1,0 +1,143 @@
+/* Adapted with permission from Rongsheng Wang’s academic homepage template.
+   https://github.com/w-r-s/w-r-s.github.io/blob/8b42b03e4dddb51bd976880d35f66d693a996988/assets/academic-glass.css */
+
+.template-page [data-glass-row] {
+  --rim-outset: 14px;
+  position: relative;
+  isolation: isolate;
+}
+
+.template-page [data-glass-row="paper"] {
+  --rim-light-x: calc(var(--light, 50%) + var(--rim-outset) - 14px);
+  --rim-light-y: var(--light-y, 50%);
+}
+
+.template-page [data-glass-row="paper"]::before,
+.template-page [data-glass-row="paper"]::after {
+  content: "";
+  position: absolute;
+  inset: 3px calc(-1 * var(--rim-outset));
+  border-radius: 17px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .19s ease;
+}
+
+.template-page [data-glass-row="paper"]::before {
+  z-index: -1;
+  background: radial-gradient(260px circle at var(--rim-light-x) var(--rim-light-y), #899db014, transparent), var(--glass);
+  -webkit-backdrop-filter: blur(5px) saturate(125%);
+  backdrop-filter: blur(5px) saturate(125%);
+  box-shadow: inset 0 1px 1px #ffffffb3, inset 0 -1px 2px #1627390c, 0 3px 12px #1423330e;
+}
+
+.template-page [data-glass-row="paper"]::after {
+  padding: 1px;
+  background: radial-gradient(210px circle at var(--rim-light-x) var(--rim-light-y), #8195a9b8, transparent 95%),
+    linear-gradient(135deg, #53667b36, #a1adbb2b 55%, #53667b40);
+  -webkit-mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+:is([data-theme="dark"] .template-page, .template-page[data-theme="dark"]) [data-glass-row="paper"]::before {
+  box-shadow: inset 0 1px 1px #ffffff24, 0 4px 14px #0003;
+}
+
+:is([data-theme="dark"] .template-page, .template-page[data-theme="dark"]) [data-glass-row="paper"]::after {
+  background: radial-gradient(210px circle at var(--rim-light-x) var(--rim-light-y), #ffffff91, transparent 95%), #ffffff24;
+}
+
+.template-page [data-glass-row="paper"]:is(:focus-within, .is-rim-pressed)::before,
+.template-page [data-glass-row="paper"]:is(:focus-within, .is-rim-pressed)::after {
+  opacity: 1;
+}
+
+.template-page [data-glass-row="list"]::before {
+  content: "";
+  position: absolute;
+  inset: 2px calc(-1 * var(--rim-outset));
+  z-index: -1;
+  border-radius: 16px;
+  opacity: 0;
+  background: radial-gradient(ellipse at var(--light, 50%) 0%, #879baf1a, transparent 78%), var(--glass);
+  box-shadow: inset 0 1px 1px #fff5, 0 3px 16px #00000008;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  transition: opacity .2s, transform .25s var(--ease, cubic-bezier(.2,.8,.2,1));
+  transform: scale(.985);
+  pointer-events: none;
+}
+
+.template-page [data-glass-row="list"]:is(:focus-within, .is-rim-pressed)::before {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .template-page [data-glass-row="paper"]:hover::before,
+  .template-page [data-glass-row="paper"]:hover::after { opacity: 1; }
+  .template-page [data-glass-row="list"]:hover::before { opacity: 1; transform: none; }
+}
+
+@supports not ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  .template-page [data-glass-row="paper"]::after { background: none !important; border: 1px solid var(--line); }
+}
+
+@media (max-width: 420px) {
+  .template-page [data-glass-row] { --rim-outset: 0px; }
+}
+
+.template-page :is(.pointer-orbit, .pointer-wave) {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  pointer-events: none;
+  border-radius: 50%;
+  box-sizing: border-box;
+  color: var(--ink);
+  border: 1px solid currentColor;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--page) 40%, transparent);
+}
+
+.template-page .pointer-orbit {
+  width: 24px;
+  height: 24px;
+  margin: -12px;
+  opacity: .23;
+  transition: translate 95ms ease-out, scale .18s ease, opacity .16s ease;
+}
+
+.template-page .pointer-orbit.over-link {
+  scale: 1.5;
+  opacity: .4;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+.template-page .pointer-orbit[hidden] { display: none; transition: none; }
+
+.template-page .pointer-wave {
+  width: 48px;
+  height: 48px;
+  margin: -24px;
+  animation: template-pointer-spread .46s ease-out forwards;
+}
+
+@keyframes template-pointer-spread {
+  from { scale: .2; opacity: .55; }
+  to { scale: 1.25; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .template-page [data-glass-row]::before,
+  .template-page [data-glass-row]::after { transition: none; }
+  .template-page :is(.pointer-orbit, .pointer-wave) { display: none; }
+}
+
+@media (forced-colors: active), print {
+  .template-page [data-glass-row]::before,
+  .template-page [data-glass-row]::after,
+  .template-page :is(.pointer-orbit, .pointer-wave) { display: none; }
+}

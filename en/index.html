@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fcfdfe">
+  <meta name="theme-color" content="#ffffff">
   <title>Opt.sy · Combinatorial Optimization and Machine Learning</title>
   <meta name="description" content="A mathematics master’s student studying combinatorial optimization and machine learning.">
   <link rel="canonical" href="https://songyu0903.github.io/en/">
@@ -11,20 +11,23 @@
   <link rel="alternate" hreflang="en" href="https://songyu0903.github.io/en/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Research notes" href="/index.xml">
+  <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/academic.css">
-  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/template.css">
+  <link rel="stylesheet" href="/assets/template-figures.css">
+  <link rel="stylesheet" href="/assets/template-rim.css">
   <script>try { if (localStorage.getItem("opt-home-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (_) {}</script>
 </head>
-<body id="top" class="home-page">
+<body id="top" class="template-page home-page">
   <a class="skip-nav" href="#main">Skip to content</a>
   <canvas class="ascii-canvas" id="ascii-flow" aria-hidden="true"></canvas>
   <div class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="site-container site-top">
-      <a class="site-brand" href="/en/" aria-label="Opt.sy’s academic homepage">
-        <span class="home-mark" aria-hidden="true">O<span>.</span></span>
+      <a class="site-brand glass-monogram" href="#profile" aria-label="Opt.sy’s academic homepage">
+        <canvas width="96" height="96" aria-hidden="true">Opt.sy</canvas>
       </a>
-      <nav aria-label="Primary navigation" class="site-nav"><a href="#profile">About</a><a href="#notes">Reading</a><a href="#research">Research</a><a href="#writing">Writing</a></nav>
+      <nav aria-label="Primary navigation" class="site-nav glass-nav"><a href="#profile" aria-current="location">About</a><a href="#notes">Research</a><a href="#research">Interests</a><a href="#writing">Projects</a></nav>
       <div class="home-tools"><a class="language-switch" href="/" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文">中文</a><button class="ascii-toggle" type="button" aria-controls="ascii-flow" data-play-label="Play animation" data-pause-label="Pause animation" hidden><span class="ascii-toggle-icon" aria-hidden="true"></span><span data-motion-label>Pause animation</span></button><button class="home-theme" type="button" data-light-label="Switch to light theme" data-dark-label="Switch to dark theme" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="theme-moon" d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg><span class="home-sr-only" data-theme-label>Switch to dark theme</span></button></div>
     </div>
   </header>
@@ -46,57 +49,98 @@
         </nav>
         <span class="home-sr-only" data-copy-status role="status"></span>
       </div>
+      <button type="button" class="intro-launch" data-intro-open aria-haspopup="dialog" hidden><span aria-hidden="true">▶</span>Meet me</button>
       <span class="profile-animation-slot" data-ascii-mobile aria-hidden="true"></span>
     </div>
     <div class="profile-bio">
-      <h1 id="profile-heading">Opt.sy</h1>
+      <div class="profile-names"><h1 id="profile-heading">Opt.sy</h1><span>songyu0903</span></div>
       <p class="profile-role">Master’s student in mathematics</p>
       <p>I study <a href="#research">combinatorial optimization and machine learning</a>. I’m interested in how discrete structure shapes algorithms and how models can learn to make better decisions.</p>
       <p>This site collects <a href="#notes">paper notes</a> and worked algorithm examples, along with practical notes on LaTeX, TikZ, and Matplotlib for communicating mathematics and experimental results.</p>
-      <button type="button" class="intro-launch" data-intro-open aria-haspopup="dialog" hidden><span aria-hidden="true">▶</span>Meet me</button>
     </div>
   </section>
-  <section id="notes" class="home-section home-notes" aria-labelledby="notes-title">
+  <div id="academic-content">
+  <section class="home-section reading-section" aria-labelledby="foundation-title">
+    <div class="home-section-head"><h2 id="foundation-title">Models &amp; Algorithms</h2><a href="/notes/">All notes <span aria-hidden="true">↗</span></a></div>
+    <ul class="foundation-list"><li class="news-entry" data-glass-row="list"><span>Supply Chain Optimization</span><a href="/notes/inventory-critical-fractile/">The demand quantile in single-period inventory</a></li><li class="news-entry" data-glass-row="list"><span>Machine Learning</span><a href="/notes/algorithm-selection/">Selecting a solver for each instance</a></li><li class="news-entry" data-glass-row="list"><span>Sequencing and Scheduling</span><a href="/notes/earliest-due-date/">Reducing maximum lateness on a single machine</a></li><li class="news-entry" data-glass-row="list"><span>Dynamic Programming</span><a href="/notes/dag-shortest-path/">Shortest paths in a DAG from the final edge</a></li><li class="news-entry" data-glass-row="list"><span>Traveling Salesperson Problem (TSP)</span><a href="/notes/held-karp-tsp/">Subset dynamic programming for the traveling salesman problem</a></li></ul>
+  </section>
+  <section id="notes" class="home-section reading-section home-notes" aria-labelledby="notes-title">
     <div class="home-section-head"><h2 id="notes-title">Recent Paper Reading</h2><a href="/notes/">All notes <span aria-hidden="true">↗</span></a></div>
     <div class="paper-filters" role="group" aria-label="Filter by topic" hidden>
     <button type="button" data-paper-filter="all" aria-pressed="true">All <span data-filter-count aria-hidden="true"></span></button><button type="button" data-paper-filter="dynamic-programming" aria-pressed="false">Dynamic Programming <span data-filter-count aria-hidden="true"></span></button><button type="button" data-paper-filter="supply-chain" aria-pressed="false">Supply Chain Optimization <span data-filter-count aria-hidden="true"></span></button><button type="button" data-paper-filter="scheduling" aria-pressed="false">Sequencing and Scheduling <span data-filter-count aria-hidden="true"></span></button><button type="button" data-paper-filter="tsp" aria-pressed="false">Traveling Salesperson Problem (TSP) <span data-filter-count aria-hidden="true"></span></button>
   </div>
-    <ol class="note-list">
-    <li class="note-row" data-paper-topic="dynamic-programming">
-      <div class="note-list-meta"><a class="note-category" href="/research/dynamic-programming/">Dynamic Programming</a><time datetime="2026-11-27">2026-11-27</time></div>
-      <h3><a href="/notes/reading-dag-all-pairs-essential-edges/">Why Compare Degrees in an All-Pairs Shortest Paths Recurrence?</a></h3>
-      <p>Starting from essential edges in a directed acyclic graph, I trace how two equivalent recurrences reduce the number of candidates and check the tie case on a four-vertex example.</p>
+    <ol class="note-list publications" id="publications"><li class="publication-row note-row" data-paper-topic="dynamic-programming" data-glass-row="paper">
+      <div class="paper-media">
+    <button type="button" class="paper-zoom" data-paper-zoom data-figure-title="Why Compare Degrees in an All-Pairs Shortest Paths Recurrence?" data-figure-description="Schematic. Two directed paths reach t from s, one via u and the other via v." aria-label="Enlarge the diagram for Why Compare Degrees in an All-Pairs Shortest Paths Recurrence?" aria-haspopup="dialog" aria-controls="paper-figure-dialog" disabled>
+      <span class="paper-figure paper-figure-dag" aria-hidden="true"><span class="paper-line paper-line-alternate paper-line-arrow" style="--x:14%;--y:52%;--length:37.16180835212409%;--angle:23.805943518457717deg"></span><span class="paper-line paper-line-alternate paper-line-arrow" style="--x:48%;--y:76%;--length:39.92492955535426%;--angle:-22.067899562410222deg"></span><span class="paper-line paper-line-arrow" style="--x:14%;--y:52%;--length:37.957418576610294%;--angle:-26.396286482485333deg"></span><span class="paper-line paper-line-arrow" style="--x:48%;--y:25%;--length:40.66651724699326%;--angle:24.516831591170497deg"></span><span class="paper-point" style="--x:14%;--y:52%">s</span><span class="paper-point" style="--x:48%;--y:25%">u</span><span class="paper-point" style="--x:48%;--y:76%">v</span><span class="paper-point" style="--x:85%;--y:52%">t</span></span>
+      <span class="paper-zoom-icon" aria-hidden="true">⤢</span>
+    </button>
+  </div>
+      <div class="publication-copy">
+        <h3><a class="paper-title" href="/notes/reading-dag-all-pairs-essential-edges/"><span>Why Compare Degrees in an All-Pairs Shortest Paths Recurrence?</span></a> <span class="venue-badge">arXiv preprint v1</span></h3>
+        <p class="publication-authors">Ersel Hengirmen, Hakan Yıldız <span aria-hidden="true">·</span> <time datetime="2026-11-27">2026-11-27</time></p>
+        <div class="publication-links"><a href="/notes/reading-dag-all-pairs-essential-edges/">Reading notes</a><span aria-hidden="true">/</span><a href="https://arxiv.org/abs/2611.37835v1">Original paper <span aria-hidden="true">↗</span></a><span aria-hidden="true">/</span><a href="/research/dynamic-programming/">Dynamic Programming</a></div>
+        <p class="publication-summary">Starting from essential edges in a directed acyclic graph, I trace how two equivalent recurrences reduce the number of candidates and check the tie case on a four-vertex example.</p>
+      </div>
     </li>
-    <li class="note-row" data-paper-topic="supply-chain">
-      <div class="note-list-meta"><a class="note-category" href="/research/supply-chain/">Supply Chain Optimization</a><time datetime="2026-11-09">2026-11-09</time></div>
-      <h3><a href="/notes/paper-censored-newsvendor-2026/">How Randomized Replenishment Helps Learn Demand from Sales</a></h3>
-      <p>A reading note on a 2026 newsvendor preprint, focusing on what extra inventory reveals about demand and how much it costs to obtain that information.</p>
+<li class="publication-row note-row" data-paper-topic="supply-chain" data-glass-row="paper">
+      <div class="paper-media">
+    <button type="button" class="paper-zoom" data-paper-zoom data-figure-title="How Randomized Replenishment Helps Learn Demand from Sales" data-figure-description="Schematic. Once demand D reaches inventory Q, observed sales S remain at Q." aria-label="Enlarge the diagram for How Randomized Replenishment Helps Learn Demand from Sales" aria-haspopup="dialog" aria-controls="paper-figure-dialog" disabled>
+      <span class="paper-figure paper-figure-sales" aria-hidden="true"><span class="paper-censored-zone"></span><span class="paper-line paper-line-axis" style="--x:17%;--y:81%;--length:71%;--angle:0deg"></span><span class="paper-line paper-line-axis" style="--x:17%;--y:81%;--length:41.875%;--angle:-90deg"></span><span class="paper-line " style="--x:17%;--y:81%;--length:47.8441480225116%;--angle:-33.274887984834926deg"></span><span class="paper-line " style="--x:57%;--y:39%;--length:30%;--angle:0deg"></span><span class="paper-line paper-line-alternate" style="--x:57%;--y:39%;--length:26.25%;--angle:90deg"></span><span class="paper-symbol" style="--x:58%;--y:90%">Q</span><span class="paper-symbol" style="--x:91%;--y:89%">D</span><span class="paper-symbol" style="--x:11%;--y:13%">S</span><span class="paper-symbol" style="--x:72%;--y:25%">S = Q</span></span>
+      <span class="paper-zoom-icon" aria-hidden="true">⤢</span>
+    </button>
+  </div>
+      <div class="publication-copy">
+        <h3><a class="paper-title" href="/notes/paper-censored-newsvendor-2026/"><span>How Randomized Replenishment Helps Learn Demand from Sales</span></a> <span class="venue-badge">arXiv preprint · v2</span></h3>
+        <p class="publication-authors">Zhengchao Wang, Nam Ho-Nguyen <span aria-hidden="true">·</span> <time datetime="2026-11-09">2026-11-09</time></p>
+        <div class="publication-links"><a href="/notes/paper-censored-newsvendor-2026/">Reading notes</a><span aria-hidden="true">/</span><a href="https://arxiv.org/abs/2611.02267v2">Original paper <span aria-hidden="true">↗</span></a><span aria-hidden="true">/</span><a href="/research/supply-chain/">Supply Chain Optimization</a></div>
+        <p class="publication-summary">A reading note on a 2026 newsvendor preprint, focusing on what extra inventory reveals about demand and how much it costs to obtain that information.</p>
+      </div>
     </li>
-    <li class="note-row" data-paper-topic="scheduling">
-      <div class="note-list-meta"><a class="note-category" href="/research/scheduling/">Sequencing and Scheduling</a><time datetime="2026-08-26">2026-08-26</time></div>
-      <h3><a href="/notes/paper-peak-power-job-shop-2026/">When Idle Machines Cannot Start: Job Shop Scheduling Under Peak Power Constraints</a></h3>
-      <p>Two exact formulations show how time-varying power limits affect job shop schedules and how to recheck the feasibility of existing benchmark schedules.</p>
+<li class="publication-row note-row" data-paper-topic="scheduling" data-glass-row="paper">
+      <div class="paper-media">
+    <button type="button" class="paper-zoom" data-paper-zoom data-figure-title="When Idle Machines Cannot Start: Job Shop Scheduling Under Peak Power Constraints" data-figure-description="Schematic. Rectangles show job power use below a time-varying step-shaped power cap." aria-label="Enlarge the diagram for When Idle Machines Cannot Start: Job Shop Scheduling Under Peak Power Constraints" aria-haspopup="dialog" aria-controls="paper-figure-dialog" disabled>
+      <span class="paper-figure paper-figure-power" aria-hidden="true"><span class="paper-line paper-line-axis" style="--x:17%;--y:81%;--length:72%;--angle:0deg"></span><span class="paper-line paper-line-axis" style="--x:17%;--y:81%;--length:41.25%;--angle:-90deg"></span><span class="paper-power-block" style="--x:22%;--length:8%;--height:25%"></span><span class="paper-power-block" style="--x:36%;--length:6%;--height:34%"></span><span class="paper-power-block" style="--x:49%;--length:7%;--height:44%"></span><span class="paper-power-block" style="--x:62%;--length:8%;--height:33%"></span><span class="paper-power-block" style="--x:77%;--length:9%;--height:26%"></span><span class="paper-line paper-line-cap" style="--x:17%;--y:45%;--length:27%;--angle:0deg"></span><span class="paper-line paper-line-cap" style="--x:44%;--y:45%;--length:10%;--angle:-90deg"></span><span class="paper-line paper-line-cap" style="--x:44%;--y:29%;--length:28%;--angle:0deg"></span><span class="paper-line paper-line-cap" style="--x:72%;--y:29%;--length:10.625%;--angle:90deg"></span><span class="paper-line paper-line-cap" style="--x:72%;--y:46%;--length:17%;--angle:0deg"></span><span class="paper-symbol" style="--x:58%;--y:15%">P<sub>max</sub>(t)</span><span class="paper-symbol" style="--x:91%;--y:89%">t</span><span class="paper-symbol" style="--x:11%;--y:13%">P</span></span>
+      <span class="paper-zoom-icon" aria-hidden="true">⤢</span>
+    </button>
+  </div>
+      <div class="publication-copy">
+        <h3><a class="paper-title" href="/notes/paper-peak-power-job-shop-2026/"><span>When Idle Machines Cannot Start: Job Shop Scheduling Under Peak Power Constraints</span></a> <span class="venue-badge">arXiv preprint · v1</span></h3>
+        <p class="publication-authors">Huy Tuan Nguyen, Duc Trung Kim Nguyen, Khanh To Van <span aria-hidden="true">·</span> <time datetime="2026-08-26">2026-08-26</time></p>
+        <div class="publication-links"><a href="/notes/paper-peak-power-job-shop-2026/">Reading notes</a><span aria-hidden="true">/</span><a href="https://arxiv.org/abs/2608.25351v1">Original paper <span aria-hidden="true">↗</span></a><span aria-hidden="true">/</span><a href="/research/scheduling/">Sequencing and Scheduling</a></div>
+        <p class="publication-summary">Two exact formulations show how time-varying power limits affect job shop schedules and how to recheck the feasibility of existing benchmark schedules.</p>
+      </div>
     </li>
-    <li class="note-row" data-paper-topic="tsp">
-      <div class="note-list-meta"><a class="note-category" href="/research/tsp/">Traveling Salesperson Problem (TSP)</a><time datetime="2026-07-24">2026-07-24</time></div>
-      <h3><a href="/notes/paper-tsp-heatmap-guarantee-2026/">From Edge Probabilities to Tours: TSP with Predictions and Guarantees</a></h3>
-      <p>This ICML 2026 reading note traces how a heatmap changes the spanning tree, when the approximation guarantee applies, and which decoder produced the reported results.</p>
+<li class="publication-row note-row" data-paper-topic="tsp" data-glass-row="paper">
+      <div class="paper-media">
+    <button type="button" class="paper-zoom" data-paper-zoom data-figure-title="From Edge Probabilities to Tours: TSP with Predictions and Guarantees" data-figure-description="Schematic. The left grid represents predictions for candidate edges. The graph shows a tour through selected edges." aria-label="Enlarge the diagram for From Edge Probabilities to Tours: TSP with Predictions and Guarantees" aria-haspopup="dialog" aria-controls="paper-figure-dialog" disabled>
+      <span class="paper-figure paper-figure-route" aria-hidden="true"><span class="paper-heat"><span class="paper-heat-0"></span><span class="paper-heat-2"></span><span class="paper-heat-2"></span><span class="paper-heat-1"></span><span class="paper-heat-3"></span><span class="paper-heat-2"></span><span class="paper-heat-0"></span><span class="paper-heat-2"></span><span class="paper-heat-3"></span><span class="paper-heat-1"></span><span class="paper-heat-2"></span><span class="paper-heat-2"></span><span class="paper-heat-0"></span><span class="paper-heat-1"></span><span class="paper-heat-3"></span><span class="paper-heat-1"></span><span class="paper-heat-3"></span><span class="paper-heat-1"></span><span class="paper-heat-0"></span><span class="paper-heat-2"></span><span class="paper-heat-3"></span><span class="paper-heat-1"></span><span class="paper-heat-3"></span><span class="paper-heat-2"></span><span class="paper-heat-0"></span></span><span class="paper-symbol" style="--x:26%;--y:83%">p(e)</span><span class="paper-line paper-line-alternate" style="--x:51%;--y:48%;--length:32.94147272056913%;--angle:-28.31548097244473deg"></span><span class="paper-line paper-line-alternate" style="--x:59%;--y:23%;--length:35.712611567904126%;--angle:32.855721950433deg"></span><span class="paper-line paper-line-alternate" style="--x:80%;--y:23%;--length:35.80000872904921%;--angle:106.2201936956028deg"></span><span class="paper-line " style="--x:51%;--y:48%;--length:17.553934744096548%;--angle:-62.88755357204426deg"></span><span class="paper-line " style="--x:59%;--y:23%;--length:21%;--angle:0deg"></span><span class="paper-line " style="--x:80%;--y:23%;--length:21.363300891950193%;--angle:65.08437149159644deg"></span><span class="paper-line " style="--x:89%;--y:54%;--length:24.207436873820413%;--angle:141.70983680775691deg"></span><span class="paper-line " style="--x:70%;--y:78%;--length:26.69386633666993%;--angle:-135.37943670141897deg"></span><span class="paper-point" style="--x:51%;--y:48%"></span><span class="paper-point" style="--x:59%;--y:23%"></span><span class="paper-point" style="--x:80%;--y:23%"></span><span class="paper-point" style="--x:89%;--y:54%"></span><span class="paper-point" style="--x:70%;--y:78%"></span></span>
+      <span class="paper-zoom-icon" aria-hidden="true">⤢</span>
+    </button>
+  </div>
+      <div class="publication-copy">
+        <h3><a class="paper-title" href="/notes/paper-tsp-heatmap-guarantee-2026/"><span>From Edge Probabilities to Tours: TSP with Predictions and Guarantees</span></a> <span class="venue-badge">ICML 2026 · arXiv v2</span></h3>
+        <p class="publication-authors">Marek Eliáš, Fabrizio Grandoni, Adam Polak, Eleonora Vercesi <span aria-hidden="true">·</span> <time datetime="2026-07-24">2026-07-24</time></p>
+        <div class="publication-links"><a href="/notes/paper-tsp-heatmap-guarantee-2026/">Reading notes</a><span aria-hidden="true">/</span><a href="https://arxiv.org/abs/2607.03791v2">Original paper <span aria-hidden="true">↗</span></a><span aria-hidden="true">/</span><a href="/research/tsp/">Traveling Salesperson Problem (TSP)</a></div>
+        <p class="publication-summary">This ICML 2026 reading note traces how a heatmap changes the spanning tree, when the approximation guarantee applies, and which decoder produced the reported results.</p>
+      </div>
     </li></ol>
   </section>
   <section id="research" class="home-section" aria-labelledby="research-title">
     <div class="home-section-head"><h2 id="research-title">Research Interests</h2><a href="/research/">Research index <span aria-hidden="true">↗</span></a></div>
     <ul class="home-index">
-    <li><a href="/research/supply-chain/"><strong>Supply Chain Optimization</strong><span>Facility location, inventory, and supply disruptions</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
-    <li><a href="/research/machine-learning/"><strong>Machine Learning</strong><span>From prediction error to decision quality</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
-    <li><a href="/research/scheduling/"><strong>Sequencing and Scheduling</strong><span>Job order, resources, and completion times</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
-    <li><a href="/research/dynamic-programming/"><strong>Dynamic Programming</strong><span>State design, recurrences, and complexity</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
-    <li><a href="/research/tsp/"><strong>Traveling Salesperson Problem (TSP)</strong><span>Tours, lower bounds, and local search</span><span class="link-arrow" aria-hidden="true">↗</span></a></li></ul>
+    <li data-glass-row="list"><a href="/research/supply-chain/"><strong>Supply Chain Optimization</strong><span>Facility location, inventory, and supply disruptions</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+    <li data-glass-row="list"><a href="/research/machine-learning/"><strong>Machine Learning</strong><span>From prediction error to decision quality</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+    <li data-glass-row="list"><a href="/research/scheduling/"><strong>Sequencing and Scheduling</strong><span>Job order, resources, and completion times</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+    <li data-glass-row="list"><a href="/research/dynamic-programming/"><strong>Dynamic Programming</strong><span>State design, recurrences, and complexity</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+    <li data-glass-row="list"><a href="/research/tsp/"><strong>Traveling Salesperson Problem (TSP)</strong><span>Tours, lower bounds, and local search</span><span class="link-arrow" aria-hidden="true">↗</span></a></li></ul>
     <a class="home-example" href="/notes/dag-shortest-path/">Worked example: shortest paths in a DAG <span aria-hidden="true">↗</span></a>
   </section>
   <section id="writing" class="home-section" aria-labelledby="writing-title">
     <div class="home-section-head"><h2 id="writing-title">Typesetting &amp; Figures</h2><a href="/writing/">All articles <span aria-hidden="true">↗</span></a></div>
-    <ul class="home-index writing-index"><li><a href="/writing/latex-equation-alignment/"><strong>Aligning, Numbering, and Referencing Multiline Derivations in LaTeX</strong><span>A sample-mean derivation illustrates align, aligned, and split, with checks for numbering resets, undefined references, and equations that run past the margins.</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li><a href="/writing/latex-publication-figures/"><strong>Preparing Figures for a Two-Column LaTeX Paper</strong><span>Choose an output format for the final column width, arrange figures side by side with graphicx and subcaption, and check their print dimensions and references.</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li><a href="/writing/tikz-node-edge-diagrams/"><strong>Positioning Nodes and Routing Arrows in TikZ</strong><span>Build a three-node algorithm diagram with relative positioning, meaningful node shapes, arrow anchors, and reusable styles for branches and tight layouts.</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li><a href="/writing/reproducible-matplotlib-result-figures/"><strong>Reproducible Error Bars with Matplotlib</strong><span>Compute means and sample standard deviations from raw runtimes, define what the error bars represent, and export SVG and PDF figures from the same script.</span><span class="link-arrow" aria-hidden="true">↗</span></a></li></ul>
+    <ul class="home-index writing-index"><li data-glass-row="list"><a href="/writing/latex-equation-alignment/"><strong>Aligning, Numbering, and Referencing Multiline Derivations in LaTeX</strong><span>A sample-mean derivation illustrates align, aligned, and split, with checks for numbering resets, undefined references, and equations that run past the margins.</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li data-glass-row="list"><a href="/writing/latex-publication-figures/"><strong>Preparing Figures for a Two-Column LaTeX Paper</strong><span>Choose an output format for the final column width, arrange figures side by side with graphicx and subcaption, and check their print dimensions and references.</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li data-glass-row="list"><a href="/writing/tikz-node-edge-diagrams/"><strong>Positioning Nodes and Routing Arrows in TikZ</strong><span>Build a three-node algorithm diagram with relative positioning, meaningful node shapes, arrow anchors, and reusable styles for branches and tight layouts.</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li data-glass-row="list"><a href="/writing/reproducible-matplotlib-result-figures/"><strong>Reproducible Error Bars with Matplotlib</strong><span>Compute means and sample standard deviations from raw runtimes, define what the error bars represent, and export SVG and PDF figures from the same script.</span><span class="link-arrow" aria-hidden="true">↗</span></a></li></ul>
   </section>
+  </div>
 </main>
 <dialog class="intro-dialog" aria-labelledby="intro-title">
     <div class="intro-head"><h2 id="intro-title">Meet Opt.sy</h2><button type="button" data-intro-close aria-label="Close">×</button></div>
@@ -109,9 +153,12 @@
       <span data-intro-status data-format="Slide {current} of {total}" aria-live="polite"></span>
     </div>
   </dialog>
-<script type="module" src="/assets/ascii-ocean.js"></script>
-<script type="module" src="/assets/home-glass.js"></script>
-<script type="module" src="/assets/home-controls.js"></script>
+<dialog class="paper-figure-dialog" id="paper-figure-dialog" aria-labelledby="paper-figure-title" aria-describedby="paper-figure-description">
+    <header class="paper-figure-dialog-heading"><h2 id="paper-figure-title"></h2><button type="button" data-paper-zoom-close aria-label="Close diagram" title="Close diagram" autofocus>×</button></header>
+    <div class="paper-figure-view" data-paper-figure-view></div>
+    <p id="paper-figure-description"></p>
+  </dialog>
+<script type="module" src="/assets/template-figures.js"></script>
 <script type="module" src="/assets/home-intro.js"></script>
 <script type="module" src="/assets/home-papers.js"></script>
   <footer id="closing" class="site-footer home-closing" aria-labelledby="closing-title">
@@ -126,10 +173,15 @@
       <div class="closing-identity">
         <p>Opt.sy <span>· songyu0903</span></p>
         <nav aria-label="Footer navigation">
-          <a href="/about/">About this site</a><a href="/index.xml">RSS</a>
+          <a href="/about/">About this site</a><a href="/index.xml">RSS</a><a href="https://github.com/w-r-s/w-r-s.github.io">Template by Rongsheng Wang</a>
         </nav>
       </div>
     </div>
   </footer>
+  <script type="module" src="/assets/ascii-ocean.js"></script>
+  <script type="module" src="/assets/home-glass.js"></script>
+  <script type="module" src="/assets/home-controls.js"></script>
+  <script type="module" src="/assets/template-rim.js"></script>
+  <script type="module" src="/assets/template-mark.js"></script>
 </body>
 </html>

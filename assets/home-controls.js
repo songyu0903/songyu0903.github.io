@@ -69,47 +69,6 @@ function setupReadingProgress(bar) {
   update();
 }
 
-function setupPointerHalo() {
-  const canHover = matchMedia("(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)");
-  const halo = document.createElement("span");
-  halo.className = "pointer-halo";
-  halo.setAttribute("aria-hidden", "true");
-  document.body.append(halo);
-
-  function hide() {
-    halo.classList.remove("is-visible");
-  }
-
-  function follow(event) {
-    const target = event.target instanceof Element && event.target.closest("a[href], button:not(:disabled), summary");
-    if (event.pointerType !== "mouse" || !target || target.closest('[aria-disabled="true"]')) {
-      hide();
-      return;
-    }
-
-    halo.style.left = `${event.clientX}px`;
-    halo.style.top = `${event.clientY}px`;
-    halo.classList.add("is-visible");
-  }
-
-  function refreshPointer() {
-    if (canHover.matches) {
-      addEventListener("pointermove", follow, { passive: true });
-    } else {
-      removeEventListener("pointermove", follow);
-      hide();
-    }
-  }
-
-  canHover.addEventListener("change", refreshPointer);
-  root.addEventListener("pointerleave", hide);
-  document.addEventListener("pointercancel", hide);
-  document.addEventListener("visibilitychange", hide);
-  addEventListener("scroll", hide, { passive: true });
-  addEventListener("blur", hide);
-  refreshPointer();
-}
-
 function setupEmailCopy(link) {
   if (!link) return;
   const status = document.querySelector("[data-copy-status]");
@@ -150,5 +109,4 @@ function setupEmailCopy(link) {
 
 setupTheme(document.querySelector(".home-theme"));
 setupReadingProgress(document.querySelector(".reading-progress"));
-setupPointerHalo();
 setupEmailCopy(document.querySelector('.profile-link[href^="mailto:"]'));

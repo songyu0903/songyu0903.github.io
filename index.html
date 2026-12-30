@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fcfdfe">
+  <meta name="theme-color" content="#ffffff">
   <title>Opt.sy · 组合优化与机器学习</title>
   <meta name="description" content="数学专业，研究方向为组合优化与机器学习。">
   <link rel="canonical" href="https://songyu0903.github.io/">
@@ -11,20 +11,23 @@
   <link rel="alternate" hreflang="en" href="https://songyu0903.github.io/en/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="研究笔记" href="/index.xml">
+  <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/academic.css">
-  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/template.css">
+  <link rel="stylesheet" href="/assets/template-figures.css">
+  <link rel="stylesheet" href="/assets/template-rim.css">
   <script>try { if (localStorage.getItem("opt-home-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (_) {}</script>
 </head>
-<body id="top" class="home-page">
+<body id="top" class="template-page home-page">
   <a class="skip-nav" href="#main">跳到主要内容</a>
   <canvas class="ascii-canvas" id="ascii-flow" aria-hidden="true"></canvas>
   <div class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="site-container site-top">
-      <a class="site-brand" href="/" aria-label="songyu0903 的学术主页">
-        <span class="home-mark" aria-hidden="true">O<span>.</span></span>
+      <a class="site-brand glass-monogram" href="#profile" aria-label="songyu0903 的学术主页">
+        <canvas width="96" height="96" aria-hidden="true">Opt.sy</canvas>
       </a>
-      <nav aria-label="主导航" class="site-nav"><a href="#profile">简介</a><a href="#notes">论文阅读</a><a href="#research">研究方向</a><a href="#writing">排版与绘图</a></nav>
+      <nav aria-label="主导航" class="site-nav glass-nav"><a href="#profile" aria-current="location">简介</a><a href="#notes">论文阅读</a><a href="#research">研究方向</a><a href="#writing">排版与绘图</a></nav>
       <div class="home-tools"><a class="language-switch" href="/en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a><button class="ascii-toggle" type="button" aria-controls="ascii-flow" data-play-label="播放动画" data-pause-label="暂停动画" hidden><span class="ascii-toggle-icon" aria-hidden="true"></span><span data-motion-label>暂停动画</span></button><button class="home-theme" type="button" data-light-label="切换浅色主题" data-dark-label="切换深色主题" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="theme-moon" d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg><span class="home-sr-only" data-theme-label>切换深色主题</span></button></div>
     </div>
   </header>
@@ -46,57 +49,98 @@
         </nav>
         <span class="home-sr-only" data-copy-status role="status"></span>
       </div>
+      <button type="button" class="intro-launch" data-intro-open aria-haspopup="dialog" hidden><span aria-hidden="true">▶</span>快速了解</button>
       <span class="profile-animation-slot" data-ascii-mobile aria-hidden="true"></span>
     </div>
     <div class="profile-bio">
-      <h1 id="profile-heading">Opt.sy</h1>
+      <div class="profile-names"><h1 id="profile-heading">Opt.sy</h1><span>songyu0903</span></div>
       <p class="profile-role">数学专业硕士研究生</p>
       <p>我研究<a href="#research">组合优化与机器学习</a>，关注离散结构怎样影响求解，以及数据怎样改善优化决策。</p>
       <p>这里整理<a href="#notes">论文阅读</a>和可复算的算法例子，也分享 LaTeX、TikZ 和 Matplotlib 的使用笔记。</p>
-      <button type="button" class="intro-launch" data-intro-open aria-haspopup="dialog" hidden><span aria-hidden="true">▶</span>快速了解</button>
     </div>
   </section>
-  <section id="notes" class="home-section home-notes" aria-labelledby="notes-title">
+  <div id="academic-content">
+  <section class="home-section reading-section" aria-labelledby="foundation-title">
+    <div class="home-section-head"><h2 id="foundation-title">模型与算法</h2><a href="/notes/">全部笔记 <span aria-hidden="true">↗</span></a></div>
+    <ul class="foundation-list"><li class="news-entry" data-glass-row="list"><span>供应链</span><a href="/notes/inventory-critical-fractile/">单周期订货量为什么由分位数决定</a></li><li class="news-entry" data-glass-row="list"><span>机器学习</span><a href="/notes/algorithm-selection/">给实例选求解器，什么时候值得先算特征</a></li><li class="news-entry" data-glass-row="list"><span>排序与调度</span><a href="/notes/earliest-due-date/">最早交期优先如何压低最大延误</a></li><li class="news-entry" data-glass-row="list"><span>动态规划</span><a href="/notes/dag-shortest-path/">从最后一条边写出 DAG 最短路递推</a></li><li class="news-entry" data-glass-row="list"><span>旅行商问题（TSP）</span><a href="/notes/held-karp-tsp/">旅行商问题如何用已访问集合做动态规划</a></li></ul>
+  </section>
+  <section id="notes" class="home-section reading-section home-notes" aria-labelledby="notes-title">
     <div class="home-section-head"><h2 id="notes-title">近期论文阅读</h2><a href="/notes/">全部笔记 <span aria-hidden="true">↗</span></a></div>
     <div class="paper-filters" role="group" aria-label="按方向筛选" hidden>
     <button type="button" data-paper-filter="all" aria-pressed="true">全部 <span data-filter-count aria-hidden="true"></span></button><button type="button" data-paper-filter="dynamic-programming" aria-pressed="false">动态规划 <span data-filter-count aria-hidden="true"></span></button><button type="button" data-paper-filter="supply-chain" aria-pressed="false">供应链 <span data-filter-count aria-hidden="true"></span></button><button type="button" data-paper-filter="scheduling" aria-pressed="false">排序与调度 <span data-filter-count aria-hidden="true"></span></button><button type="button" data-paper-filter="tsp" aria-pressed="false">旅行商问题（TSP） <span data-filter-count aria-hidden="true"></span></button>
   </div>
-    <ol class="note-list">
-    <li class="note-row" data-paper-topic="dynamic-programming">
-      <div class="note-list-meta"><a class="note-category" href="/research/dynamic-programming/">动态规划</a><time datetime="2026-11-27">2026-11-27</time></div>
-      <h3><a href="/notes/reading-dag-all-pairs-essential-edges/">全点对最短路的递推，为什么要比较两边的度数</a></h3>
-      <p>从有向无环图的必要边出发，读 Hengirmen 与 Yıldız 如何用两种等价递推压缩候选枚举，并用四点例子核查等号的处理。</p>
+    <ol class="note-list publications" id="publications"><li class="publication-row note-row" data-paper-topic="dynamic-programming" data-glass-row="paper">
+      <div class="paper-media">
+    <button type="button" class="paper-zoom" data-paper-zoom data-figure-title="全点对最短路的递推，为什么要比较两边的度数" data-figure-description="示意图。起点 s 经 u 或 v 到达终点 t，两条路径用不同颜色标出。" aria-label="放大《全点对最短路的递推，为什么要比较两边的度数》的示意图" aria-haspopup="dialog" aria-controls="paper-figure-dialog" disabled>
+      <span class="paper-figure paper-figure-dag" aria-hidden="true"><span class="paper-line paper-line-alternate paper-line-arrow" style="--x:14%;--y:52%;--length:37.16180835212409%;--angle:23.805943518457717deg"></span><span class="paper-line paper-line-alternate paper-line-arrow" style="--x:48%;--y:76%;--length:39.92492955535426%;--angle:-22.067899562410222deg"></span><span class="paper-line paper-line-arrow" style="--x:14%;--y:52%;--length:37.957418576610294%;--angle:-26.396286482485333deg"></span><span class="paper-line paper-line-arrow" style="--x:48%;--y:25%;--length:40.66651724699326%;--angle:24.516831591170497deg"></span><span class="paper-point" style="--x:14%;--y:52%">s</span><span class="paper-point" style="--x:48%;--y:25%">u</span><span class="paper-point" style="--x:48%;--y:76%">v</span><span class="paper-point" style="--x:85%;--y:52%">t</span></span>
+      <span class="paper-zoom-icon" aria-hidden="true">⤢</span>
+    </button>
+  </div>
+      <div class="publication-copy">
+        <h3><a class="paper-title" href="/notes/reading-dag-all-pairs-essential-edges/"><span>全点对最短路的递推，为什么要比较两边的度数</span></a> <span class="venue-badge">arXiv 预印本 v1</span></h3>
+        <p class="publication-authors">Ersel Hengirmen、Hakan Yıldız <span aria-hidden="true">·</span> <time datetime="2026-11-27">2026-11-27</time></p>
+        <div class="publication-links"><a href="/notes/reading-dag-all-pairs-essential-edges/">阅读笔记</a><span aria-hidden="true">/</span><a href="https://arxiv.org/abs/2611.37835v1">原论文 <span aria-hidden="true">↗</span></a><span aria-hidden="true">/</span><a href="/research/dynamic-programming/">动态规划</a></div>
+        <p class="publication-summary">从有向无环图的必要边出发，读 Hengirmen 与 Yıldız 如何用两种等价递推压缩候选枚举，并用四点例子核查等号的处理。</p>
+      </div>
     </li>
-    <li class="note-row" data-paper-topic="supply-chain">
-      <div class="note-list-meta"><a class="note-category" href="/research/supply-chain/">供应链</a><time datetime="2026-11-09">2026-11-09</time></div>
-      <h3><a href="/notes/paper-censored-newsvendor-2026/">只看见销量时，随机补货怎样帮助学习需求</a></h3>
-      <p>一篇关于报童模型的 2026 年预印本。阅读重点是额外库存提供了什么信息，以及这种信息值多少运营成本。</p>
+<li class="publication-row note-row" data-paper-topic="supply-chain" data-glass-row="paper">
+      <div class="paper-media">
+    <button type="button" class="paper-zoom" data-paper-zoom data-figure-title="只看见销量时，随机补货怎样帮助学习需求" data-figure-description="示意图。需求 D 达到库存 Q 后，观测销量 S 保持在 Q。" aria-label="放大《只看见销量时，随机补货怎样帮助学习需求》的示意图" aria-haspopup="dialog" aria-controls="paper-figure-dialog" disabled>
+      <span class="paper-figure paper-figure-sales" aria-hidden="true"><span class="paper-censored-zone"></span><span class="paper-line paper-line-axis" style="--x:17%;--y:81%;--length:71%;--angle:0deg"></span><span class="paper-line paper-line-axis" style="--x:17%;--y:81%;--length:41.875%;--angle:-90deg"></span><span class="paper-line " style="--x:17%;--y:81%;--length:47.8441480225116%;--angle:-33.274887984834926deg"></span><span class="paper-line " style="--x:57%;--y:39%;--length:30%;--angle:0deg"></span><span class="paper-line paper-line-alternate" style="--x:57%;--y:39%;--length:26.25%;--angle:90deg"></span><span class="paper-symbol" style="--x:58%;--y:90%">Q</span><span class="paper-symbol" style="--x:91%;--y:89%">D</span><span class="paper-symbol" style="--x:11%;--y:13%">S</span><span class="paper-symbol" style="--x:72%;--y:25%">S = Q</span></span>
+      <span class="paper-zoom-icon" aria-hidden="true">⤢</span>
+    </button>
+  </div>
+      <div class="publication-copy">
+        <h3><a class="paper-title" href="/notes/paper-censored-newsvendor-2026/"><span>只看见销量时，随机补货怎样帮助学习需求</span></a> <span class="venue-badge">arXiv 预印本 · v2</span></h3>
+        <p class="publication-authors">Zhengchao Wang、Nam Ho-Nguyen <span aria-hidden="true">·</span> <time datetime="2026-11-09">2026-11-09</time></p>
+        <div class="publication-links"><a href="/notes/paper-censored-newsvendor-2026/">阅读笔记</a><span aria-hidden="true">/</span><a href="https://arxiv.org/abs/2611.02267v2">原论文 <span aria-hidden="true">↗</span></a><span aria-hidden="true">/</span><a href="/research/supply-chain/">供应链</a></div>
+        <p class="publication-summary">一篇关于报童模型的 2026 年预印本。阅读重点是额外库存提供了什么信息，以及这种信息值多少运营成本。</p>
+      </div>
     </li>
-    <li class="note-row" data-paper-topic="scheduling">
-      <div class="note-list-meta"><a class="note-category" href="/research/scheduling/">排序与调度</a><time datetime="2026-08-26">2026-08-26</time></div>
-      <h3><a href="/notes/paper-peak-power-job-shop-2026/">设备空闲却不能开机，峰值功率约束下的车间调度</a></h3>
-      <p>对比两种可证明最优的建模方式，读懂时变供电上限如何改变车间排程，以及怎样复核旧基准的可行性。</p>
+<li class="publication-row note-row" data-paper-topic="scheduling" data-glass-row="paper">
+      <div class="paper-media">
+    <button type="button" class="paper-zoom" data-paper-zoom data-figure-title="设备空闲却不能开机，峰值功率约束下的车间调度" data-figure-description="示意图。作业的功率用矩形表示，阶梯线表示随时间变化的功率上限。" aria-label="放大《设备空闲却不能开机，峰值功率约束下的车间调度》的示意图" aria-haspopup="dialog" aria-controls="paper-figure-dialog" disabled>
+      <span class="paper-figure paper-figure-power" aria-hidden="true"><span class="paper-line paper-line-axis" style="--x:17%;--y:81%;--length:72%;--angle:0deg"></span><span class="paper-line paper-line-axis" style="--x:17%;--y:81%;--length:41.25%;--angle:-90deg"></span><span class="paper-power-block" style="--x:22%;--length:8%;--height:25%"></span><span class="paper-power-block" style="--x:36%;--length:6%;--height:34%"></span><span class="paper-power-block" style="--x:49%;--length:7%;--height:44%"></span><span class="paper-power-block" style="--x:62%;--length:8%;--height:33%"></span><span class="paper-power-block" style="--x:77%;--length:9%;--height:26%"></span><span class="paper-line paper-line-cap" style="--x:17%;--y:45%;--length:27%;--angle:0deg"></span><span class="paper-line paper-line-cap" style="--x:44%;--y:45%;--length:10%;--angle:-90deg"></span><span class="paper-line paper-line-cap" style="--x:44%;--y:29%;--length:28%;--angle:0deg"></span><span class="paper-line paper-line-cap" style="--x:72%;--y:29%;--length:10.625%;--angle:90deg"></span><span class="paper-line paper-line-cap" style="--x:72%;--y:46%;--length:17%;--angle:0deg"></span><span class="paper-symbol" style="--x:58%;--y:15%">P<sub>max</sub>(t)</span><span class="paper-symbol" style="--x:91%;--y:89%">t</span><span class="paper-symbol" style="--x:11%;--y:13%">P</span></span>
+      <span class="paper-zoom-icon" aria-hidden="true">⤢</span>
+    </button>
+  </div>
+      <div class="publication-copy">
+        <h3><a class="paper-title" href="/notes/paper-peak-power-job-shop-2026/"><span>设备空闲却不能开机，峰值功率约束下的车间调度</span></a> <span class="venue-badge">arXiv 预印本 · v1</span></h3>
+        <p class="publication-authors">Huy Tuan Nguyen、Duc Trung Kim Nguyen、Khanh To Van <span aria-hidden="true">·</span> <time datetime="2026-08-26">2026-08-26</time></p>
+        <div class="publication-links"><a href="/notes/paper-peak-power-job-shop-2026/">阅读笔记</a><span aria-hidden="true">/</span><a href="https://arxiv.org/abs/2608.25351v1">原论文 <span aria-hidden="true">↗</span></a><span aria-hidden="true">/</span><a href="/research/scheduling/">排序与调度</a></div>
+        <p class="publication-summary">对比两种可证明最优的建模方式，读懂时变供电上限如何改变车间排程，以及怎样复核旧基准的可行性。</p>
+      </div>
     </li>
-    <li class="note-row" data-paper-topic="tsp">
-      <div class="note-list-meta"><a class="note-category" href="/research/tsp/">旅行商问题（TSP）</a><time datetime="2026-07-24">2026-07-24</time></div>
-      <h3><a href="/notes/paper-tsp-heatmap-guarantee-2026/">从边概率到整条路线，带预测保证的旅行商算法</a></h3>
-      <p>ICML 2026 论文阅读笔记。分开解读热图如何改变生成树、什么情况下有近似保证，以及实验结果来自哪个解码版本。</p>
+<li class="publication-row note-row" data-paper-topic="tsp" data-glass-row="paper">
+      <div class="paper-media">
+    <button type="button" class="paper-zoom" data-paper-zoom data-figure-title="从边概率到整条路线，带预测保证的旅行商算法" data-figure-description="示意图。左侧网格表示边预测的热图，右侧表示从候选边中构造的巡回。" aria-label="放大《从边概率到整条路线，带预测保证的旅行商算法》的示意图" aria-haspopup="dialog" aria-controls="paper-figure-dialog" disabled>
+      <span class="paper-figure paper-figure-route" aria-hidden="true"><span class="paper-heat"><span class="paper-heat-0"></span><span class="paper-heat-2"></span><span class="paper-heat-2"></span><span class="paper-heat-1"></span><span class="paper-heat-3"></span><span class="paper-heat-2"></span><span class="paper-heat-0"></span><span class="paper-heat-2"></span><span class="paper-heat-3"></span><span class="paper-heat-1"></span><span class="paper-heat-2"></span><span class="paper-heat-2"></span><span class="paper-heat-0"></span><span class="paper-heat-1"></span><span class="paper-heat-3"></span><span class="paper-heat-1"></span><span class="paper-heat-3"></span><span class="paper-heat-1"></span><span class="paper-heat-0"></span><span class="paper-heat-2"></span><span class="paper-heat-3"></span><span class="paper-heat-1"></span><span class="paper-heat-3"></span><span class="paper-heat-2"></span><span class="paper-heat-0"></span></span><span class="paper-symbol" style="--x:26%;--y:83%">p(e)</span><span class="paper-line paper-line-alternate" style="--x:51%;--y:48%;--length:32.94147272056913%;--angle:-28.31548097244473deg"></span><span class="paper-line paper-line-alternate" style="--x:59%;--y:23%;--length:35.712611567904126%;--angle:32.855721950433deg"></span><span class="paper-line paper-line-alternate" style="--x:80%;--y:23%;--length:35.80000872904921%;--angle:106.2201936956028deg"></span><span class="paper-line " style="--x:51%;--y:48%;--length:17.553934744096548%;--angle:-62.88755357204426deg"></span><span class="paper-line " style="--x:59%;--y:23%;--length:21%;--angle:0deg"></span><span class="paper-line " style="--x:80%;--y:23%;--length:21.363300891950193%;--angle:65.08437149159644deg"></span><span class="paper-line " style="--x:89%;--y:54%;--length:24.207436873820413%;--angle:141.70983680775691deg"></span><span class="paper-line " style="--x:70%;--y:78%;--length:26.69386633666993%;--angle:-135.37943670141897deg"></span><span class="paper-point" style="--x:51%;--y:48%"></span><span class="paper-point" style="--x:59%;--y:23%"></span><span class="paper-point" style="--x:80%;--y:23%"></span><span class="paper-point" style="--x:89%;--y:54%"></span><span class="paper-point" style="--x:70%;--y:78%"></span></span>
+      <span class="paper-zoom-icon" aria-hidden="true">⤢</span>
+    </button>
+  </div>
+      <div class="publication-copy">
+        <h3><a class="paper-title" href="/notes/paper-tsp-heatmap-guarantee-2026/"><span>从边概率到整条路线，带预测保证的旅行商算法</span></a> <span class="venue-badge">ICML 2026 · arXiv v2</span></h3>
+        <p class="publication-authors">Marek Eliáš、Fabrizio Grandoni、Adam Polak、Eleonora Vercesi <span aria-hidden="true">·</span> <time datetime="2026-07-24">2026-07-24</time></p>
+        <div class="publication-links"><a href="/notes/paper-tsp-heatmap-guarantee-2026/">阅读笔记</a><span aria-hidden="true">/</span><a href="https://arxiv.org/abs/2607.03791v2">原论文 <span aria-hidden="true">↗</span></a><span aria-hidden="true">/</span><a href="/research/tsp/">旅行商问题（TSP）</a></div>
+        <p class="publication-summary">ICML 2026 论文阅读笔记。分开解读热图如何改变生成树、什么情况下有近似保证，以及实验结果来自哪个解码版本。</p>
+      </div>
     </li></ol>
   </section>
   <section id="research" class="home-section" aria-labelledby="research-title">
     <div class="home-section-head"><h2 id="research-title">研究方向</h2><a href="/research/">研究索引 <span aria-hidden="true">↗</span></a></div>
     <ul class="home-index">
-    <li><a href="/research/supply-chain/"><strong>供应链</strong><span>设施选址、库存与供应中断</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
-    <li><a href="/research/machine-learning/"><strong>机器学习</strong><span>从预测误差到决策质量</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
-    <li><a href="/research/scheduling/"><strong>排序与调度</strong><span>作业次序、资源与完成时间</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
-    <li><a href="/research/dynamic-programming/"><strong>动态规划</strong><span>状态设计、递推与复杂度</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
-    <li><a href="/research/tsp/"><strong>旅行商问题（TSP）</strong><span>巡回、下界与局部搜索</span><span class="link-arrow" aria-hidden="true">↗</span></a></li></ul>
+    <li data-glass-row="list"><a href="/research/supply-chain/"><strong>供应链</strong><span>设施选址、库存与供应中断</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+    <li data-glass-row="list"><a href="/research/machine-learning/"><strong>机器学习</strong><span>从预测误差到决策质量</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+    <li data-glass-row="list"><a href="/research/scheduling/"><strong>排序与调度</strong><span>作业次序、资源与完成时间</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+    <li data-glass-row="list"><a href="/research/dynamic-programming/"><strong>动态规划</strong><span>状态设计、递推与复杂度</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+    <li data-glass-row="list"><a href="/research/tsp/"><strong>旅行商问题（TSP）</strong><span>巡回、下界与局部搜索</span><span class="link-arrow" aria-hidden="true">↗</span></a></li></ul>
     <a class="home-example" href="/notes/dag-shortest-path/">从最后一条边推导 DAG 最短路 <span aria-hidden="true">↗</span></a>
   </section>
   <section id="writing" class="home-section" aria-labelledby="writing-title">
     <div class="home-section-head"><h2 id="writing-title">排版与科研绘图</h2><a href="/writing/">全部文章 <span aria-hidden="true">↗</span></a></div>
-    <ul class="home-index writing-index"><li><a href="/writing/latex-equation-alignment/"><strong>LaTeX 多行推导的对齐、编号与引用</strong><span>用样本均值推导比较 align、aligned 和 split，并排查编号重置、未定义引用与长公式溢出。</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li><a href="/writing/latex-publication-figures/"><strong>用 LaTeX 把原始插图排进双栏论文</strong><span>按最终栏宽选择输出格式，用 graphicx 与 subcaption 并排排版，并检查印刷尺寸和子图引用。</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li><a href="/writing/tikz-node-edge-diagrams/"><strong>用 TikZ 排好算法图的节点、方向和间距</strong><span>用相对定位绘制一张三节点算法图，从节点语义、箭头锚点和可复用样式入手处理拥挤与分支。</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li><a href="/writing/reproducible-matplotlib-result-figures/"><strong>用 Matplotlib 画可复算的科研误差线</strong><span>从原始运行时间计算均值与样本标准差，明确误差线含义，并从同一份代码生成 SVG 与 PDF。</span><span class="link-arrow" aria-hidden="true">↗</span></a></li></ul>
+    <ul class="home-index writing-index"><li data-glass-row="list"><a href="/writing/latex-equation-alignment/"><strong>LaTeX 多行推导的对齐、编号与引用</strong><span>用样本均值推导比较 align、aligned 和 split，并排查编号重置、未定义引用与长公式溢出。</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li data-glass-row="list"><a href="/writing/latex-publication-figures/"><strong>用 LaTeX 把原始插图排进双栏论文</strong><span>按最终栏宽选择输出格式，用 graphicx 与 subcaption 并排排版，并检查印刷尺寸和子图引用。</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li data-glass-row="list"><a href="/writing/tikz-node-edge-diagrams/"><strong>用 TikZ 排好算法图的节点、方向和间距</strong><span>用相对定位绘制一张三节点算法图，从节点语义、箭头锚点和可复用样式入手处理拥挤与分支。</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li data-glass-row="list"><a href="/writing/reproducible-matplotlib-result-figures/"><strong>用 Matplotlib 画可复算的科研误差线</strong><span>从原始运行时间计算均值与样本标准差，明确误差线含义，并从同一份代码生成 SVG 与 PDF。</span><span class="link-arrow" aria-hidden="true">↗</span></a></li></ul>
   </section>
+  </div>
 </main>
 <dialog class="intro-dialog" aria-labelledby="intro-title">
     <div class="intro-head"><h2 id="intro-title">认识 Opt.sy</h2><button type="button" data-intro-close aria-label="关闭">×</button></div>
@@ -109,9 +153,12 @@
       <span data-intro-status data-format="第 {current} / {total} 页" aria-live="polite"></span>
     </div>
   </dialog>
-<script type="module" src="/assets/ascii-ocean.js"></script>
-<script type="module" src="/assets/home-glass.js"></script>
-<script type="module" src="/assets/home-controls.js"></script>
+<dialog class="paper-figure-dialog" id="paper-figure-dialog" aria-labelledby="paper-figure-title" aria-describedby="paper-figure-description">
+    <header class="paper-figure-dialog-heading"><h2 id="paper-figure-title"></h2><button type="button" data-paper-zoom-close aria-label="关闭示意图" title="关闭示意图" autofocus>×</button></header>
+    <div class="paper-figure-view" data-paper-figure-view></div>
+    <p id="paper-figure-description"></p>
+  </dialog>
+<script type="module" src="/assets/template-figures.js"></script>
 <script type="module" src="/assets/home-intro.js"></script>
 <script type="module" src="/assets/home-papers.js"></script>
   <footer id="closing" class="site-footer home-closing" aria-labelledby="closing-title">
@@ -126,10 +173,15 @@
       <div class="closing-identity">
         <p>Opt.sy <span>· songyu0903</span></p>
         <nav aria-label="页脚导航">
-          <a href="/about/">关于本站</a><a href="/index.xml">RSS</a>
+          <a href="/about/">关于本站</a><a href="/index.xml">RSS</a><a href="https://github.com/w-r-s/w-r-s.github.io">王荣胜的模板</a>
         </nav>
       </div>
     </div>
   </footer>
+  <script type="module" src="/assets/ascii-ocean.js"></script>
+  <script type="module" src="/assets/home-glass.js"></script>
+  <script type="module" src="/assets/home-controls.js"></script>
+  <script type="module" src="/assets/template-rim.js"></script>
+  <script type="module" src="/assets/template-mark.js"></script>
 </body>
 </html>
