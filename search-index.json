@@ -10,6 +10,15 @@
   },
   {
     "kind": "页面",
+    "title": "Academic homepage",
+    "url": "/en/",
+    "date": "2026-12-13",
+    "tags": [],
+    "desc": "A mathematics master’s student studying combinatorial optimization and machine learning.",
+    "text": "A mathematics master’s student studying combinatorial optimization and machine learning."
+  },
+  {
+    "kind": "页面",
     "title": "研究方向",
     "url": "/research/",
     "date": "2026-12-13",

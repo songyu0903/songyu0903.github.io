@@ -3,91 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fcfbf7">
-  <title>songyu0903 · 组合优化与机器学习</title>
+  <meta name="theme-color" content="#fcfdfe">
+  <title>Opt.sy · 组合优化与机器学习</title>
   <meta name="description" content="数学专业，研究方向为组合优化与机器学习。">
   <link rel="canonical" href="https://songyu0903.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://songyu0903.github.io/">
+  <link rel="alternate" hreflang="en" href="https://songyu0903.github.io/en/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="研究笔记" href="/index.xml">
   <link rel="stylesheet" href="/assets/academic.css">
-  <link rel="stylesheet" href="/assets/math/katex.min.css">
+  <link rel="stylesheet" href="/assets/home.css">
+  <script>try { if (localStorage.getItem("opt-home-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (_) {}</script>
 </head>
-<body>
+<body id="top" class="home-page">
   <a class="skip-nav" href="#main">跳到主要内容</a>
+  <canvas class="ascii-canvas" id="ascii-flow" aria-hidden="true"></canvas>
+  <div class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="site-container site-top">
       <a class="site-brand" href="/" aria-label="songyu0903 的学术主页">
-        <img src="/assets/mark.svg" width="33" height="33" alt="">
-        <span>songyu0903</span>
+        <span class="home-mark" aria-hidden="true">O<span>.</span></span>
       </a>
-      <nav aria-label="主导航" class="site-nav"><a href="/" aria-current="page">首页</a><a href="/research/">研究方向</a><a href="/notes/">研究笔记</a><a href="/writing/">排版与绘图</a><a href="/about/">关于</a></nav>
-      <a class="site-github" href="https://github.com/songyu0903">GitHub <span aria-hidden="true">↗</span></a>
+      <nav aria-label="主导航" class="site-nav"><a href="#profile">简介</a><a href="#notes">论文阅读</a><a href="#research">研究方向</a><a href="#writing">排版与绘图</a></nav>
+      <div class="home-tools"><a class="language-switch" href="/en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a><button class="ascii-toggle" type="button" aria-controls="ascii-flow" data-play-label="播放动画" data-pause-label="暂停动画" hidden><span class="ascii-toggle-icon" aria-hidden="true"></span><span data-motion-label>暂停动画</span></button><button class="home-theme" type="button" data-light-label="切换浅色主题" data-dark-label="切换深色主题" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="theme-moon" d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg><span class="home-sr-only" data-theme-label>切换深色主题</span></button></div>
     </div>
   </header>
-  <main id="main" tabindex="-1" class="site-container">
-  <section class="home-hero" aria-labelledby="home-title">
-    <div>
-      <p class="hero-label"><span></span> 数学 · 学术主页</p>
-      <h1 id="home-title">从离散结构<br>到<span>优化决策</span></h1>
-      <p class="hero-copy">我学数学，研究方向是组合优化与机器学习。这里记录如何把约束写成模型、把问题拆成子问题，并用可核算的例子理解算法。</p>
-      <div class="home-actions">
-        <a class="button" href="/research/">浏览研究方向 <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="/notes/">阅读研究笔记 <span aria-hidden="true">→</span></a>
+  <main id="main" tabindex="-1" class="site-container home-document">
+  <section id="profile" class="home-profile" aria-labelledby="profile-heading">
+    <div class="profile-identity">
+      <div class="profile-illustration">
+        <img class="profile-avatar" src="/assets/profile-avatar.jpg" width="460" height="460" alt="Opt.sy 的 GitHub 头像">
+        <nav class="profile-links" aria-label="联系方式与个人主页">
+          <a class="profile-link" href="mailto:sy020903@163.com" aria-label="邮箱地址" data-hint="复制邮箱" data-copied="邮箱已复制">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+          <span class="profile-link" role="link" aria-disabled="true" aria-label="电话暂未设置" data-hint="电话暂未设置">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2 16 16 0 0 0 16 16 2 2 0 0 0 2-2v-3l-5-2-2 2a13 13 0 0 1-6-6l2-2-2-5Z"/></svg>
+          </span>
+          <a class="profile-link" href="https://github.com/songyu0903" aria-label="GitHub" data-hint="GitHub">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.5 2.7 3.2 1.9.1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.9 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.6 18.3.5 12 .5Z"/></svg>
+          </a>
+        </nav>
+        <span class="home-sr-only" data-copy-status role="status"></span>
       </div>
+      <span class="profile-animation-slot" data-ascii-mobile aria-hidden="true"></span>
     </div>
-    <figure class="model-figure">
-      <div class="figure-head"><span>有向图上的路径问题</span><span class="figure-tag"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>→</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">A \to E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span></div>
-      <div class="route-map" aria-hidden="true"><i class="route-edge is-path" style="--x:10%;--y:58%;--length:32.34466880337469%;--angle:-36.50144112050632deg"></i><i class="route-edge is-path" style="--x:36%;--y:21%;--length:43.52812424168999%;--angle:8.934305346332751deg"></i><i class="route-edge is-path" style="--x:79%;--y:34%;--length:20.939570196162094%;--angle:55.034879226466444deg"></i><i class="route-edge" style="--x:10%;--y:58%;--length:40.85611826887131%;--angle:11.749983571776676deg"></i><i class="route-edge" style="--x:36%;--y:21%;--length:30.912030020689357%;--angle:63.07022367149371deg"></i><i class="route-edge" style="--x:50%;--y:74%;--length:35.688093252512104%;--angle:-35.64965637157622deg"></i><i class="route-edge" style="--x:50%;--y:74%;--length:41.16126334309967%;--angle:-5.073445565784521deg"></i><span class="route-node" style="--x:10%;--y:58%">A</span><span class="route-node" style="--x:36%;--y:21%">B</span><span class="route-node" style="--x:50%;--y:74%">C</span><span class="route-node" style="--x:79%;--y:34%">D</span><span class="route-node" style="--x:91%;--y:67%">E</span></div>
-      <figcaption><span>把转移写成边，路径代价就能逐步计算。</span><a href="/notes/dag-shortest-path/">阅读算例 <span aria-hidden="true">↗</span></a></figcaption>
-    </figure>
+    <div class="profile-bio">
+      <h1 id="profile-heading">Opt.sy</h1>
+      <p class="profile-role">数学专业硕士研究生</p>
+      <p>我研究<a href="#research">组合优化与机器学习</a>，关注离散结构怎样影响求解，以及数据怎样改善优化决策。</p>
+      <p>这里整理<a href="#notes">论文阅读</a>和可复算的算法例子，也分享 LaTeX、TikZ 和 Matplotlib 的使用笔记。</p>
+      <button type="button" class="intro-launch" data-intro-open aria-haspopup="dialog" hidden><span aria-hidden="true">▶</span>快速了解</button>
+    </div>
   </section>
-  <section class="home-fields" aria-labelledby="fields-title">
-    <div class="section-title"><h2 id="fields-title">研究方向</h2><a href="/research/">所有方向 <span aria-hidden="true">↗</span></a></div>
-    <ul class="field-index">
-    <li><a href="/research/supply-chain/"><span><strong>供应链</strong><small>设施选址、库存与供应中断</small></span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
-    <li><a href="/research/machine-learning/"><span><strong>机器学习</strong><small>从预测误差到决策质量</small></span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
-    <li><a href="/research/scheduling/"><span><strong>排序与调度</strong><small>作业次序、资源与完成时间</small></span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
-    <li><a href="/research/dynamic-programming/"><span><strong>动态规划</strong><small>状态设计、递推与复杂度</small></span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
-    <li><a href="/research/tsp/"><span><strong>旅行商问题（TSP）</strong><small>巡回、下界与局部搜索</small></span><span class="link-arrow" aria-hidden="true">↗</span></a></li></ul>
-  </section>
-  <div class="home-reading">
-    <section aria-labelledby="notes-title">
-      <div class="section-title"><h2 id="notes-title">近期论文阅读</h2><a href="/notes/">全部笔记 <span aria-hidden="true">↗</span></a></div>
-      <ol class="note-list">
-    <li class="note-row">
+  <section id="notes" class="home-section home-notes" aria-labelledby="notes-title">
+    <div class="home-section-head"><h2 id="notes-title">近期论文阅读</h2><a href="/notes/">全部笔记 <span aria-hidden="true">↗</span></a></div>
+    <div class="paper-filters" role="group" aria-label="按方向筛选" hidden>
+    <button type="button" data-paper-filter="all" aria-pressed="true">全部 <span data-filter-count aria-hidden="true"></span></button><button type="button" data-paper-filter="dynamic-programming" aria-pressed="false">动态规划 <span data-filter-count aria-hidden="true"></span></button><button type="button" data-paper-filter="supply-chain" aria-pressed="false">供应链 <span data-filter-count aria-hidden="true"></span></button><button type="button" data-paper-filter="scheduling" aria-pressed="false">排序与调度 <span data-filter-count aria-hidden="true"></span></button><button type="button" data-paper-filter="tsp" aria-pressed="false">旅行商问题（TSP） <span data-filter-count aria-hidden="true"></span></button>
+  </div>
+    <ol class="note-list">
+    <li class="note-row" data-paper-topic="dynamic-programming">
       <div class="note-list-meta"><a class="note-category" href="/research/dynamic-programming/">动态规划</a><time datetime="2026-11-27">2026-11-27</time></div>
       <h3><a href="/notes/reading-dag-all-pairs-essential-edges/">全点对最短路的递推，为什么要比较两边的度数</a></h3>
       <p>从有向无环图的必要边出发，读 Hengirmen 与 Yıldız 如何用两种等价递推压缩候选枚举，并用四点例子核查等号的处理。</p>
     </li>
-    <li class="note-row">
+    <li class="note-row" data-paper-topic="supply-chain">
       <div class="note-list-meta"><a class="note-category" href="/research/supply-chain/">供应链</a><time datetime="2026-11-09">2026-11-09</time></div>
       <h3><a href="/notes/paper-censored-newsvendor-2026/">只看见销量时，随机补货怎样帮助学习需求</a></h3>
       <p>一篇关于报童模型的 2026 年预印本。阅读重点是额外库存提供了什么信息，以及这种信息值多少运营成本。</p>
     </li>
-    <li class="note-row">
+    <li class="note-row" data-paper-topic="scheduling">
       <div class="note-list-meta"><a class="note-category" href="/research/scheduling/">排序与调度</a><time datetime="2026-08-26">2026-08-26</time></div>
       <h3><a href="/notes/paper-peak-power-job-shop-2026/">设备空闲却不能开机，峰值功率约束下的车间调度</a></h3>
       <p>对比两种可证明最优的建模方式，读懂时变供电上限如何改变车间排程，以及怎样复核旧基准的可行性。</p>
     </li>
-    <li class="note-row">
+    <li class="note-row" data-paper-topic="tsp">
       <div class="note-list-meta"><a class="note-category" href="/research/tsp/">旅行商问题（TSP）</a><time datetime="2026-07-24">2026-07-24</time></div>
       <h3><a href="/notes/paper-tsp-heatmap-guarantee-2026/">从边概率到整条路线，带预测保证的旅行商算法</a></h3>
       <p>ICML 2026 论文阅读笔记。分开解读热图如何改变生成树、什么情况下有近似保证，以及实验结果来自哪个解码版本。</p>
     </li></ol>
-    </section>
-    <aside class="typesetting-card" aria-labelledby="typesetting-title">
-      <div class="sample-formula"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>min</mi><mo>⁡</mo><mtext>  </mtext><msup><mi>c</mi><mi mathvariant="sans-serif">T</mi></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">\min\; c^{\mathsf T}x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8491em;"></span><span class="mop">min</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathsf mtight">T</span></span></span></span></span></span></span></span></span><span class="mord mathnormal">x</span></span></span></span></div>
-      <h2 id="typesetting-title">LaTeX 与 TikZ</h2>
-      <p>也喜欢把数学推导排成易读的文稿，用 TikZ 把网络、状态转移和算法步骤画清楚。</p>
-      <ul class="writing-preview"><li><a href="/writing/latex-equation-alignment/">LaTeX 多行推导的对齐、编号与引用 <span aria-hidden="true">↗</span></a></li><li><a href="/writing/latex-publication-figures/">用 LaTeX 把原始插图排进双栏论文 <span aria-hidden="true">↗</span></a></li><li><a href="/writing/tikz-node-edge-diagrams/">用 TikZ 排好算法图的节点、方向和间距 <span aria-hidden="true">↗</span></a></li><li><a href="/writing/reproducible-matplotlib-result-figures/">用 Matplotlib 画可复算的科研误差线 <span aria-hidden="true">↗</span></a></li></ul>
-      <a class="text-link" href="/writing/">全部排版与绘图笔记 <span aria-hidden="true">→</span></a>
-    </aside>
-  </div>
+  </section>
+  <section id="research" class="home-section" aria-labelledby="research-title">
+    <div class="home-section-head"><h2 id="research-title">研究方向</h2><a href="/research/">研究索引 <span aria-hidden="true">↗</span></a></div>
+    <ul class="home-index">
+    <li><a href="/research/supply-chain/"><strong>供应链</strong><span>设施选址、库存与供应中断</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+    <li><a href="/research/machine-learning/"><strong>机器学习</strong><span>从预测误差到决策质量</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+    <li><a href="/research/scheduling/"><strong>排序与调度</strong><span>作业次序、资源与完成时间</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+    <li><a href="/research/dynamic-programming/"><strong>动态规划</strong><span>状态设计、递推与复杂度</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+    <li><a href="/research/tsp/"><strong>旅行商问题（TSP）</strong><span>巡回、下界与局部搜索</span><span class="link-arrow" aria-hidden="true">↗</span></a></li></ul>
+    <a class="home-example" href="/notes/dag-shortest-path/">从最后一条边推导 DAG 最短路 <span aria-hidden="true">↗</span></a>
+  </section>
+  <section id="writing" class="home-section" aria-labelledby="writing-title">
+    <div class="home-section-head"><h2 id="writing-title">排版与科研绘图</h2><a href="/writing/">全部文章 <span aria-hidden="true">↗</span></a></div>
+    <ul class="home-index writing-index"><li><a href="/writing/latex-equation-alignment/"><strong>LaTeX 多行推导的对齐、编号与引用</strong><span>用样本均值推导比较 align、aligned 和 split，并排查编号重置、未定义引用与长公式溢出。</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li><a href="/writing/latex-publication-figures/"><strong>用 LaTeX 把原始插图排进双栏论文</strong><span>按最终栏宽选择输出格式，用 graphicx 与 subcaption 并排排版，并检查印刷尺寸和子图引用。</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li><a href="/writing/tikz-node-edge-diagrams/"><strong>用 TikZ 排好算法图的节点、方向和间距</strong><span>用相对定位绘制一张三节点算法图，从节点语义、箭头锚点和可复用样式入手处理拥挤与分支。</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li><a href="/writing/reproducible-matplotlib-result-figures/"><strong>用 Matplotlib 画可复算的科研误差线</strong><span>从原始运行时间计算均值与样本标准差，明确误差线含义，并从同一份代码生成 SVG 与 PDF。</span><span class="link-arrow" aria-hidden="true">↗</span></a></li></ul>
+  </section>
 </main>
-  <footer class="site-footer">
-    <div class="site-container footer-content">
-      <div><a href="/" class="footer-identity">songyu0903</a><p>数学 · 组合优化与机器学习</p></div>
-      <nav aria-label="页脚导航"><a href="/research/">研究方向</a><a href="/notes/">研究笔记</a><a href="/writing/">排版与绘图</a><a href="/about/">关于</a><a href="/index.xml">RSS</a><a href="https://github.com/songyu0903">GitHub ↗</a></nav>
+<dialog class="intro-dialog" aria-labelledby="intro-title">
+    <div class="intro-head"><h2 id="intro-title">认识 Opt.sy</h2><button type="button" data-intro-close aria-label="关闭">×</button></div>
+    <section class="intro-slide" data-intro-slide><h3>数学与研究</h3><p>我是 Opt.sy，数学专业硕士研究生，研究组合优化与机器学习。</p></section><section class="intro-slide" data-intro-slide hidden><h3>算法与决策</h3><p>我关注供应链、排序与调度、动态规划和旅行商问题，也用可复算的算例检验算法保证。</p></section><section class="intro-slide" data-intro-slide hidden><h3>写作与绘图</h3><p>我整理论文阅读笔记，也分享如何用 LaTeX 排公式、用 TikZ 画示意图、用 Matplotlib 展示实验结果。</p></section>
+    <progress data-intro-progress aria-label="章节进度"></progress>
+    <div class="intro-controls">
+      <button type="button" data-intro-prev aria-label="上一页">←</button>
+      <button type="button" data-intro-play data-play-label="播放" data-pause-label="暂停">暂停</button>
+      <button type="button" data-intro-next aria-label="下一页">→</button>
+      <span data-intro-status data-format="第 {current} / {total} 页" aria-live="polite"></span>
+    </div>
+  </dialog>
+<script type="module" src="/assets/ascii-ocean.js"></script>
+<script type="module" src="/assets/home-glass.js"></script>
+<script type="module" src="/assets/home-controls.js"></script>
+<script type="module" src="/assets/home-intro.js"></script>
+<script type="module" src="/assets/home-papers.js"></script>
+  <footer id="closing" class="site-footer home-closing" aria-labelledby="closing-title">
+    <img class="closing-image" src="/assets/closing-alpine.webp" alt="" loading="lazy" decoding="async">
+    <div class="site-container closing-content">
+      <h2 id="closing-title">继续探索</h2>
+      <p>关于优化、学习与算法的笔记。</p>
+      <div class="closing-actions">
+        <a href="mailto:sy020903@163.com">邮件联系 <span aria-hidden="true">↗</span></a>
+        <a href="#top">返回顶部 <span aria-hidden="true">↑</span></a>
+      </div>
+      <div class="closing-identity">
+        <p>Opt.sy <span>· songyu0903</span></p>
+        <nav aria-label="页脚导航">
+          <a href="/about/">关于本站</a><a href="/index.xml">RSS</a>
+        </nav>
+      </div>
     </div>
   </footer>
 </body>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfdfe">
+  <title>Opt.sy · Combinatorial Optimization and Machine Learning</title>
+  <meta name="description" content="A mathematics master’s student studying combinatorial optimization and machine learning.">
+  <link rel="canonical" href="https://songyu0903.github.io/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://songyu0903.github.io/">
+  <link rel="alternate" hreflang="en" href="https://songyu0903.github.io/en/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Research notes" href="/index.xml">
+  <link rel="stylesheet" href="/assets/academic.css">
+  <link rel="stylesheet" href="/assets/home.css">
+  <script>try { if (localStorage.getItem("opt-home-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (_) {}</script>
+</head>
+<body id="top" class="home-page">
+  <a class="skip-nav" href="#main">Skip to content</a>
+  <canvas class="ascii-canvas" id="ascii-flow" aria-hidden="true"></canvas>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="site-container site-top">
+      <a class="site-brand" href="/en/" aria-label="Opt.sy’s academic homepage">
+        <span class="home-mark" aria-hidden="true">O<span>.</span></span>
+      </a>
+      <nav aria-label="Primary navigation" class="site-nav"><a href="#profile">About</a><a href="#notes">Reading</a><a href="#research">Research</a><a href="#writing">Writing</a></nav>
+      <div class="home-tools"><a class="language-switch" href="/" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文">中文</a><button class="ascii-toggle" type="button" aria-controls="ascii-flow" data-play-label="Play animation" data-pause-label="Pause animation" hidden><span class="ascii-toggle-icon" aria-hidden="true"></span><span data-motion-label>Pause animation</span></button><button class="home-theme" type="button" data-light-label="Switch to light theme" data-dark-label="Switch to dark theme" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="theme-moon" d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg><span class="home-sr-only" data-theme-label>Switch to dark theme</span></button></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="site-container home-document">
+  <section id="profile" class="home-profile" aria-labelledby="profile-heading">
+    <div class="profile-identity">
+      <div class="profile-illustration">
+        <img class="profile-avatar" src="/assets/profile-avatar.jpg" width="460" height="460" alt="Opt.sy’s GitHub avatar">
+        <nav class="profile-links" aria-label="Contact and profiles">
+          <a class="profile-link" href="mailto:sy020903@163.com" aria-label="Email address" data-hint="Copy email" data-copied="Email copied">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+          <span class="profile-link" role="link" aria-disabled="true" aria-label="Phone number not available" data-hint="Phone number not available">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2 16 16 0 0 0 16 16 2 2 0 0 0 2-2v-3l-5-2-2 2a13 13 0 0 1-6-6l2-2-2-5Z"/></svg>
+          </span>
+          <a class="profile-link" href="https://github.com/songyu0903" aria-label="GitHub" data-hint="GitHub">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.5 2.7 3.2 1.9.1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.9 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.6 18.3.5 12 .5Z"/></svg>
+          </a>
+        </nav>
+        <span class="home-sr-only" data-copy-status role="status"></span>
+      </div>
+      <span class="profile-animation-slot" data-ascii-mobile aria-hidden="true"></span>
+    </div>
+    <div class="profile-bio">
+      <h1 id="profile-heading">Opt.sy</h1>
+      <p class="profile-role">Master’s student in mathematics</p>
+      <p>I study <a href="#research">combinatorial optimization and machine learning</a>. I’m interested in how discrete structure shapes algorithms and how models can learn to make better decisions.</p>
+      <p>This site collects <a href="#notes">paper notes</a> and worked algorithm examples, along with practical notes on LaTeX, TikZ, and Matplotlib for communicating mathematics and experimental results.</p>
+      <button type="button" class="intro-launch" data-intro-open aria-haspopup="dialog" hidden><span aria-hidden="true">▶</span>Meet me</button>
+    </div>
+  </section>
+  <section id="notes" class="home-section home-notes" aria-labelledby="notes-title">
+    <div class="home-section-head"><h2 id="notes-title">Recent Paper Reading</h2><a href="/notes/">All notes <span aria-hidden="true">↗</span></a></div>
+    <div class="paper-filters" role="group" aria-label="Filter by topic" hidden>
+    <button type="button" data-paper-filter="all" aria-pressed="true">All <span data-filter-count aria-hidden="true"></span></button><button type="button" data-paper-filter="dynamic-programming" aria-pressed="false">Dynamic Programming <span data-filter-count aria-hidden="true"></span></button><button type="button" data-paper-filter="supply-chain" aria-pressed="false">Supply Chain Optimization <span data-filter-count aria-hidden="true"></span></button><button type="button" data-paper-filter="scheduling" aria-pressed="false">Sequencing and Scheduling <span data-filter-count aria-hidden="true"></span></button><button type="button" data-paper-filter="tsp" aria-pressed="false">Traveling Salesperson Problem (TSP) <span data-filter-count aria-hidden="true"></span></button>
+  </div>
+    <ol class="note-list">
+    <li class="note-row" data-paper-topic="dynamic-programming">
+      <div class="note-list-meta"><a class="note-category" href="/research/dynamic-programming/">Dynamic Programming</a><time datetime="2026-11-27">2026-11-27</time></div>
+      <h3><a href="/notes/reading-dag-all-pairs-essential-edges/">Why Compare Degrees in an All-Pairs Shortest Paths Recurrence?</a></h3>
+      <p>Starting from essential edges in a directed acyclic graph, I trace how two equivalent recurrences reduce the number of candidates and check the tie case on a four-vertex example.</p>
+    </li>
+    <li class="note-row" data-paper-topic="supply-chain">
+      <div class="note-list-meta"><a class="note-category" href="/research/supply-chain/">Supply Chain Optimization</a><time datetime="2026-11-09">2026-11-09</time></div>
+      <h3><a href="/notes/paper-censored-newsvendor-2026/">How Randomized Replenishment Helps Learn Demand from Sales</a></h3>
+      <p>A reading note on a 2026 newsvendor preprint, focusing on what extra inventory reveals about demand and how much it costs to obtain that information.</p>
+    </li>
+    <li class="note-row" data-paper-topic="scheduling">
+      <div class="note-list-meta"><a class="note-category" href="/research/scheduling/">Sequencing and Scheduling</a><time datetime="2026-08-26">2026-08-26</time></div>
+      <h3><a href="/notes/paper-peak-power-job-shop-2026/">When Idle Machines Cannot Start: Job Shop Scheduling Under Peak Power Constraints</a></h3>
+      <p>Two exact formulations show how time-varying power limits affect job shop schedules and how to recheck the feasibility of existing benchmark schedules.</p>
+    </li>
+    <li class="note-row" data-paper-topic="tsp">
+      <div class="note-list-meta"><a class="note-category" href="/research/tsp/">Traveling Salesperson Problem (TSP)</a><time datetime="2026-07-24">2026-07-24</time></div>
+      <h3><a href="/notes/paper-tsp-heatmap-guarantee-2026/">From Edge Probabilities to Tours: TSP with Predictions and Guarantees</a></h3>
+      <p>This ICML 2026 reading note traces how a heatmap changes the spanning tree, when the approximation guarantee applies, and which decoder produced the reported results.</p>
+    </li></ol>
+  </section>
+  <section id="research" class="home-section" aria-labelledby="research-title">
+    <div class="home-section-head"><h2 id="research-title">Research Interests</h2><a href="/research/">Research index <span aria-hidden="true">↗</span></a></div>
+    <ul class="home-index">
+    <li><a href="/research/supply-chain/"><strong>Supply Chain Optimization</strong><span>Facility location, inventory, and supply disruptions</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+    <li><a href="/research/machine-learning/"><strong>Machine Learning</strong><span>From prediction error to decision quality</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+    <li><a href="/research/scheduling/"><strong>Sequencing and Scheduling</strong><span>Job order, resources, and completion times</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+    <li><a href="/research/dynamic-programming/"><strong>Dynamic Programming</strong><span>State design, recurrences, and complexity</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+    <li><a href="/research/tsp/"><strong>Traveling Salesperson Problem (TSP)</strong><span>Tours, lower bounds, and local search</span><span class="link-arrow" aria-hidden="true">↗</span></a></li></ul>
+    <a class="home-example" href="/notes/dag-shortest-path/">Worked example: shortest paths in a DAG <span aria-hidden="true">↗</span></a>
+  </section>
+  <section id="writing" class="home-section" aria-labelledby="writing-title">
+    <div class="home-section-head"><h2 id="writing-title">Typesetting &amp; Figures</h2><a href="/writing/">All articles <span aria-hidden="true">↗</span></a></div>
+    <ul class="home-index writing-index"><li><a href="/writing/latex-equation-alignment/"><strong>Aligning, Numbering, and Referencing Multiline Derivations in LaTeX</strong><span>A sample-mean derivation illustrates align, aligned, and split, with checks for numbering resets, undefined references, and equations that run past the margins.</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li><a href="/writing/latex-publication-figures/"><strong>Preparing Figures for a Two-Column LaTeX Paper</strong><span>Choose an output format for the final column width, arrange figures side by side with graphicx and subcaption, and check their print dimensions and references.</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li><a href="/writing/tikz-node-edge-diagrams/"><strong>Positioning Nodes and Routing Arrows in TikZ</strong><span>Build a three-node algorithm diagram with relative positioning, meaningful node shapes, arrow anchors, and reusable styles for branches and tight layouts.</span><span class="link-arrow" aria-hidden="true">↗</span></a></li><li><a href="/writing/reproducible-matplotlib-result-figures/"><strong>Reproducible Error Bars with Matplotlib</strong><span>Compute means and sample standard deviations from raw runtimes, define what the error bars represent, and export SVG and PDF figures from the same script.</span><span class="link-arrow" aria-hidden="true">↗</span></a></li></ul>
+  </section>
+</main>
+<dialog class="intro-dialog" aria-labelledby="intro-title">
+    <div class="intro-head"><h2 id="intro-title">Meet Opt.sy</h2><button type="button" data-intro-close aria-label="Close">×</button></div>
+    <section class="intro-slide" data-intro-slide><h3>Mathematics</h3><p>I’m Opt.sy, a master’s student in mathematics. My research interests are combinatorial optimization and machine learning.</p></section><section class="intro-slide" data-intro-slide hidden><h3>Algorithms and decisions</h3><p>I read about supply chains, scheduling, dynamic programming, and the traveling salesman problem. I use worked examples to check what algorithms actually guarantee.</p></section><section class="intro-slide" data-intro-slide hidden><h3>Writing and figures</h3><p>I share paper notes and tools for explaining mathematics, including LaTeX for typesetting, TikZ for diagrams, and Matplotlib for experimental figures.</p></section>
+    <progress data-intro-progress aria-label="Slide progress"></progress>
+    <div class="intro-controls">
+      <button type="button" data-intro-prev aria-label="Previous slide">←</button>
+      <button type="button" data-intro-play data-play-label="Play" data-pause-label="Pause">Pause</button>
+      <button type="button" data-intro-next aria-label="Next slide">→</button>
+      <span data-intro-status data-format="Slide {current} of {total}" aria-live="polite"></span>
+    </div>
+  </dialog>
+<script type="module" src="/assets/ascii-ocean.js"></script>
+<script type="module" src="/assets/home-glass.js"></script>
+<script type="module" src="/assets/home-controls.js"></script>
+<script type="module" src="/assets/home-intro.js"></script>
+<script type="module" src="/assets/home-papers.js"></script>
+  <footer id="closing" class="site-footer home-closing" aria-labelledby="closing-title">
+    <img class="closing-image" src="/assets/closing-alpine.webp" alt="" loading="lazy" decoding="async">
+    <div class="site-container closing-content">
+      <h2 id="closing-title">Keep Exploring</h2>
+      <p>Notes on optimization, learning, and algorithms.</p>
+      <div class="closing-actions">
+        <a href="mailto:sy020903@163.com">Get in touch <span aria-hidden="true">↗</span></a>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+      <div class="closing-identity">
+        <p>Opt.sy <span>· songyu0903</span></p>
+        <nav aria-label="Footer navigation">
+          <a href="/about/">About this site</a><a href="/index.xml">RSS</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

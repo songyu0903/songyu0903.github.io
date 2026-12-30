@@ -1,10 +1,11 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { escapeHtml as h, github, origin, page, summary } from "./layout.mjs";
+import { email, escapeHtml as h, github, origin, page, summary } from "./layout.mjs";
 import { researchUpdated, topicDefinitions } from "./research-topics.mjs";
 import { renderResearchHub, renderResearchTopic } from "./research-sections.mjs";
-import { mathAssets, mathStyle, renderMath, renderParagraph } from "./math.mjs";
+import { mathAssets, mathStyle, renderParagraph } from "./math.mjs";
+import { englishPapers, englishTopics, englishWriting } from "./home-english.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const notes = JSON.parse(readFileSync(new URL("./notes.json", import.meta.url), "utf8"));
@@ -20,91 +21,138 @@ const topics = topicDefinitions.map((definition) => {
 const topicBySlug = new Map(topics.map((topic) => [topic.slug, topic]));
 const date = researchUpdated;
 const researchStyle = '<link rel="stylesheet" href="/assets/research.css">';
+const homeStyle = '<link rel="stylesheet" href="/assets/home.css">';
 const output = mathAssets();
 const pages = [];
 
-function register({ title, description, route, section, body, extraStyle, kind = "页面", tags = [], text = description }) {
+function register({ title, description, route, section, body, extraStyle, language, kind = "页面", tags = [], text = description }) {
   if (output.has(route)) throw new Error(`Duplicate route: ${route}`);
-  output.set(route, page({ title, description, route, section, body, extraStyle }));
+  output.set(route, page({ title, description, route, section, body, extraStyle, language }));
   pages.push({ kind, title: title === "首页" ? "学术主页" : title, url: route, date, tags, desc: description, text });
 }
 
-function routeDiagram() {
-  const nodes = { A: [10, 58], B: [36, 21], C: [50, 74], D: [79, 34], E: [91, 67] };
-  const edges = [
-    ["A", "B", true], ["B", "D", true], ["D", "E", true], ["A", "C", false],
-    ["B", "C", false], ["C", "D", false], ["C", "E", false],
-  ];
-  const lines = edges.map(([start, end, active]) => {
-    const [x, y] = nodes[start];
-    const [endX, endY] = nodes[end];
-    const dx = endX - x;
-    const dy = (endY - y) * 0.52;
-    const length = Math.hypot(dx, dy);
-    const angle = Math.atan2(dy, dx) * 180 / Math.PI;
-    return `<i class="route-edge${active ? " is-path" : ""}" style="--x:${x}%;--y:${y}%;--length:${length}%;--angle:${angle}deg"></i>`;
-  });
-  const points = Object.entries(nodes).map(([label, [x, y]]) =>
-    `<span class="route-node" style="--x:${x}%;--y:${y}%">${label}</span>`);
-  return `<div class="route-map" aria-hidden="true">${lines.join("")}${points.join("")}</div>`;
+function topicLinks(english) {
+  return topics.map((topic) => {
+    const { slug } = topic;
+    const { title, short } = english ? englishTopics[slug] : topic;
+    return `
+    <li><a href="/research/${slug}/"><strong>${h(title)}</strong><span>${h(short)}</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>`;
+  }).join("");
 }
 
-function topicLinks() {
-  return topics.map(({ slug, title, short }) => `
-    <li><a href="/research/${slug}/"><span><strong>${h(title)}</strong><small>${h(short)}</small></span><span class="link-arrow" aria-hidden="true">↗</span></a></li>`).join("");
-}
-
-function noteRows(entries) {
+function noteRows(entries, english = false, filterable = false) {
   return entries.map((note) => {
-    const { slug, title } = topicBySlug.get(note.topic);
+    const topic = topicBySlug.get(note.topic);
+    const category = english ? englishTopics[topic.slug].title : topic.title;
+    const { title, summary } = english ? englishPapers[note.slug] : note;
     const date = note.paper ? `<time datetime="${note.paper.published}">${note.paper.published}</time>` : "";
     return `
-    <li class="note-row">
-      <div class="note-list-meta"><a class="note-category" href="/research/${slug}/">${h(title)}</a>${date}</div>
-      <h3><a href="/notes/${note.slug}/">${h(note.title)}</a></h3>
-      <p>${h(note.summary)}</p>
+    <li class="note-row"${filterable ? ` data-paper-topic="${topic.slug}"` : ""}>
+      <div class="note-list-meta"><a class="note-category" href="/research/${topic.slug}/">${h(category)}</a>${date}</div>
+      <h3><a href="/notes/${note.slug}/">${h(title)}</a></h3>
+      <p>${h(summary)}</p>
     </li>`;
   }).join("");
 }
 
-function home() {
-  const demo = topics.find(({ slug }) => slug === "dynamic-programming");
-  return `<main id="main" tabindex="-1" class="site-container">
-  <section class="home-hero" aria-labelledby="home-title">
-    <div>
-      <p class="hero-label"><span></span> 数学 · 学术主页</p>
-      <h1 id="home-title">从离散结构<br>到<span>优化决策</span></h1>
-      <p class="hero-copy">我学数学，研究方向是组合优化与机器学习。这里记录如何把约束写成模型、把问题拆成子问题，并用可核算的例子理解算法。</p>
-      <div class="home-actions">
-        <a class="button" href="/research/">浏览研究方向 <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="/notes/">阅读研究笔记 <span aria-hidden="true">→</span></a>
-      </div>
+function paperFilters(english) {
+  const categories = new Set(papers.map(({ topic }) => topic));
+  const buttons = [...categories].map((slug) => {
+    const title = (english ? englishTopics[slug] : topicBySlug.get(slug)).title;
+    return `<button type="button" data-paper-filter="${slug}" aria-pressed="false">${h(title)} <span data-filter-count aria-hidden="true"></span></button>`;
+  });
+  return `<div class="paper-filters" role="group" aria-label="${english ? "Filter by topic" : "按方向筛选"}" hidden>
+    <button type="button" data-paper-filter="all" aria-pressed="true">${english ? "All" : "全部"} <span data-filter-count aria-hidden="true"></span></button>${buttons.join("")}
+  </div>`;
+}
+
+function introDialog(english) {
+  const slides = english ? [
+    ["Mathematics", "I’m Opt.sy, a master’s student in mathematics. My research interests are combinatorial optimization and machine learning."],
+    ["Algorithms and decisions", "I read about supply chains, scheduling, dynamic programming, and the traveling salesman problem. I use worked examples to check what algorithms actually guarantee."],
+    ["Writing and figures", "I share paper notes and tools for explaining mathematics, including LaTeX for typesetting, TikZ for diagrams, and Matplotlib for experimental figures."],
+  ] : [
+    ["数学与研究", "我是 Opt.sy，数学专业硕士研究生，研究组合优化与机器学习。"],
+    ["算法与决策", "我关注供应链、排序与调度、动态规划和旅行商问题，也用可复算的算例检验算法保证。"],
+    ["写作与绘图", "我整理论文阅读笔记，也分享如何用 LaTeX 排公式、用 TikZ 画示意图、用 Matplotlib 展示实验结果。"],
+  ];
+  const slidesHtml = slides.map(([title, text], index) => `<section class="intro-slide" data-intro-slide${index ? " hidden" : ""}><h3>${h(title)}</h3><p>${h(text)}</p></section>`).join("");
+  const title = english ? "Meet Opt.sy" : "认识 Opt.sy";
+  const play = english ? "Play" : "播放";
+  const pause = english ? "Pause" : "暂停";
+  return `<dialog class="intro-dialog" aria-labelledby="intro-title">
+    <div class="intro-head"><h2 id="intro-title">${title}</h2><button type="button" data-intro-close aria-label="${english ? "Close" : "关闭"}">×</button></div>
+    ${slidesHtml}
+    <progress data-intro-progress aria-label="${english ? "Slide progress" : "章节进度"}"></progress>
+    <div class="intro-controls">
+      <button type="button" data-intro-prev aria-label="${english ? "Previous slide" : "上一页"}">←</button>
+      <button type="button" data-intro-play data-play-label="${play}" data-pause-label="${pause}">${pause}</button>
+      <button type="button" data-intro-next aria-label="${english ? "Next slide" : "下一页"}">→</button>
+      <span data-intro-status data-format="${english ? "Slide {current} of {total}" : "第 {current} / {total} 页"}" aria-live="polite"></span>
     </div>
-    <figure class="model-figure">
-      <div class="figure-head"><span>有向图上的路径问题</span><span class="figure-tag">${renderMath(String.raw`A \to E`)}</span></div>
-      ${routeDiagram()}
-      <figcaption><span>把转移写成边，路径代价就能逐步计算。</span><a href="/notes/${demo.note.slug}/">阅读算例 <span aria-hidden="true">↗</span></a></figcaption>
-    </figure>
+  </dialog>`;
+}
+
+function home(english = false) {
+  const demo = topics.find(({ slug }) => slug === "dynamic-programming");
+  const bio = english
+    ? `<p>I study <a href="#research">combinatorial optimization and machine learning</a>. I’m interested in how discrete structure shapes algorithms and how models can learn to make better decisions.</p>
+      <p>This site collects <a href="#notes">paper notes</a> and worked algorithm examples, along with practical notes on LaTeX, TikZ, and Matplotlib for communicating mathematics and experimental results.</p>`
+    : `<p>我研究<a href="#research">组合优化与机器学习</a>，关注离散结构怎样影响求解，以及数据怎样改善优化决策。</p>
+      <p>这里整理<a href="#notes">论文阅读</a>和可复算的算法例子，也分享 LaTeX、TikZ 和 Matplotlib 的使用笔记。</p>`;
+  const writingLinks = writing.map((note) => {
+    const { slug } = note;
+    const { title, summary } = english ? englishWriting[slug] : note;
+    return `<li><a href="/writing/${slug}/"><strong>${h(title)}</strong><span>${h(summary)}</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>`;
+  }).join("");
+  return `<main id="main" tabindex="-1" class="site-container home-document">
+  <section id="profile" class="home-profile" aria-labelledby="profile-heading">
+    <div class="profile-identity">
+      <div class="profile-illustration">
+        <img class="profile-avatar" src="/assets/profile-avatar.jpg" width="460" height="460" alt="${english ? "Opt.sy’s GitHub avatar" : "Opt.sy 的 GitHub 头像"}">
+        <nav class="profile-links" aria-label="${english ? "Contact and profiles" : "联系方式与个人主页"}">
+          <a class="profile-link" href="mailto:${email}" aria-label="${english ? "Email address" : "邮箱地址"}" data-hint="${english ? "Copy email" : "复制邮箱"}" data-copied="${english ? "Email copied" : "邮箱已复制"}">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+          <span class="profile-link" role="link" aria-disabled="true" aria-label="${english ? "Phone number not available" : "电话暂未设置"}" data-hint="${english ? "Phone number not available" : "电话暂未设置"}">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2 16 16 0 0 0 16 16 2 2 0 0 0 2-2v-3l-5-2-2 2a13 13 0 0 1-6-6l2-2-2-5Z"/></svg>
+          </span>
+          <a class="profile-link" href="${github}" aria-label="GitHub" data-hint="GitHub">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.5 2.7 3.2 1.9.1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.9 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.6 18.3.5 12 .5Z"/></svg>
+          </a>
+        </nav>
+        <span class="home-sr-only" data-copy-status role="status"></span>
+      </div>
+      <span class="profile-animation-slot" data-ascii-mobile aria-hidden="true"></span>
+    </div>
+    <div class="profile-bio">
+      <h1 id="profile-heading">Opt.sy</h1>
+      <p class="profile-role">${english ? "Master’s student in mathematics" : "数学专业硕士研究生"}</p>
+      ${bio}
+      <button type="button" class="intro-launch" data-intro-open aria-haspopup="dialog" hidden><span aria-hidden="true">▶</span>${english ? "Meet me" : "快速了解"}</button>
+    </div>
   </section>
-  <section class="home-fields" aria-labelledby="fields-title">
-    <div class="section-title"><h2 id="fields-title">研究方向</h2><a href="/research/">所有方向 <span aria-hidden="true">↗</span></a></div>
-    <ul class="field-index">${topicLinks()}</ul>
+  <section id="notes" class="home-section home-notes" aria-labelledby="notes-title">
+    <div class="home-section-head"><h2 id="notes-title">${english ? "Recent Paper Reading" : "近期论文阅读"}</h2><a href="/notes/">${english ? "All notes" : "全部笔记"} <span aria-hidden="true">↗</span></a></div>
+    ${paperFilters(english)}
+    <ol class="note-list">${noteRows(papers, english, true)}</ol>
   </section>
-  <div class="home-reading">
-    <section aria-labelledby="notes-title">
-      <div class="section-title"><h2 id="notes-title">近期论文阅读</h2><a href="/notes/">全部笔记 <span aria-hidden="true">↗</span></a></div>
-      <ol class="note-list">${noteRows(papers)}</ol>
-    </section>
-    <aside class="typesetting-card" aria-labelledby="typesetting-title">
-      <div class="sample-formula">${renderMath(String.raw`\min\; c^{\mathsf T}x`)}</div>
-      <h2 id="typesetting-title">LaTeX 与 TikZ</h2>
-      <p>也喜欢把数学推导排成易读的文稿，用 TikZ 把网络、状态转移和算法步骤画清楚。</p>
-      <ul class="writing-preview">${writing.map(({ slug, title }) =>
-        `<li><a href="/writing/${slug}/">${h(title)} <span aria-hidden="true">↗</span></a></li>`).join("")}</ul>
-      <a class="text-link" href="/writing/">全部排版与绘图笔记 <span aria-hidden="true">→</span></a>
-    </aside>
-  </div>
-</main>`;
+  <section id="research" class="home-section" aria-labelledby="research-title">
+    <div class="home-section-head"><h2 id="research-title">${english ? "Research Interests" : "研究方向"}</h2><a href="/research/">${english ? "Research index" : "研究索引"} <span aria-hidden="true">↗</span></a></div>
+    <ul class="home-index">${topicLinks(english)}</ul>
+    <a class="home-example" href="/notes/${demo.note.slug}/">${english ? "Worked example: shortest paths in a DAG" : "从最后一条边推导 DAG 最短路"} <span aria-hidden="true">↗</span></a>
+  </section>
+  <section id="writing" class="home-section" aria-labelledby="writing-title">
+    <div class="home-section-head"><h2 id="writing-title">${english ? "Typesetting &amp; Figures" : "排版与科研绘图"}</h2><a href="/writing/">${english ? "All articles" : "全部文章"} <span aria-hidden="true">↗</span></a></div>
+    <ul class="home-index writing-index">${writingLinks}</ul>
+  </section>
+</main>
+${introDialog(english)}
+<script type="module" src="/assets/ascii-ocean.js"></script>
+<script type="module" src="/assets/home-glass.js"></script>
+<script type="module" src="/assets/home-controls.js"></script>
+<script type="module" src="/assets/home-intro.js"></script>
+<script type="module" src="/assets/home-papers.js"></script>`;
 }
 
 function notesIndex() {
@@ -186,7 +234,13 @@ function about() {
 </main>`;
 }
 
-register({ title: "首页", description: summary, route: "/", body: home(), extraStyle: mathStyle });
+register({
+  title: "首页", description: summary, route: "/", body: home(), extraStyle: homeStyle,
+});
+register({
+  title: "Academic homepage", description: "A mathematics master’s student studying combinatorial optimization and machine learning.",
+  route: "/en/", body: home(true), extraStyle: homeStyle, language: "en",
+});
 register({
   title: "研究方向", description: "供应链、机器学习、排序与调度、动态规划和旅行商问题。",
   route: "/research/", body: renderResearchHub(topics), extraStyle: researchStyle,
