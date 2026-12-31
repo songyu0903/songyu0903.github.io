@@ -1,5 +1,56 @@
 [
   {
+    "slug": "simplex-method",
+    "category": "线性规划",
+    "englishCategory": "Linear Programming",
+    "englishTitle": "The Simplex Method, Worked Through Two Pivots",
+    "updated": "2026-12-31",
+    "title": "单纯形法操作步骤详解",
+    "summary": "从基本可行解起表，用同一个算例完成两轮换基，再用检验数和对偶解核对最优值。",
+    "blocks": [
+      {
+        "heading": "先写出一张可行的表",
+        "paragraphs": [
+          "考虑最大化问题 $Ax=b$、$x\\ge 0$。从 $A$ 选出一组线性无关的列组成基矩阵 $B$。把非基变量设为零，得到基变量 $\\bar b=B^{-1}b$。当 $\\bar b\\ge0$ 时，这组变量给出一个基本可行解。单纯形表记录的是 $\\bar A=B^{-1}A$ 和 $\\bar b$，所以基列应当是单位列。",
+          "下面沿用讲义的例 2-9。三条约束对应的松弛变量 $x_3,x_4,x_5$ 已组成单位阵，初始基本可行解为 $(0,0,36,20,30)^{\\mathsf T}$。",
+          "$$\\begin{aligned}\\max\\quad &z=7x_1+12x_2\\\\ 9x_1+4x_2+x_3&=36,\\\\4x_1+5x_2+x_4&=20,\\\\3x_1+10x_2+x_5&=30,\\qquad x_1,\\ldots,x_5\\ge0.\\end{aligned}$$"
+        ]
+      },
+      {
+        "heading": "检验数决定进基，最小比值决定离基",
+        "paragraphs": [
+          "采用最大化问题的检验数约定 $\\bar c_j=c_j-c_B^{\\mathsf T}B^{-1}a_j$。若全部非基检验数都不大于零，由 $z=\\bar z+\\sum_{j\\in N}\\bar c_jx_j$ 可知当前基本可行解最优。若 $\\bar c_k>0$，则可以尝试增加 $x_k$。",
+          "设 $x_k$ 从零增加到 $\\theta$，其余非基变量保持为零。第 $i$ 个基变量变成 $\\bar b_i-\\bar a_{ik}\\theta$。只在 $\\bar a_{ik}>0$ 的行比较 $\\bar b_i/\\bar a_{ik}$。最小比值所在行的基变量先降到零，因此离基。若一列的检验数为正、约束列却全非正，$\\theta$ 可以任意增大，目标向上无界。"
+        ]
+      },
+      {
+        "heading": "例题的两轮换基",
+        "paragraphs": [
+          "初始正检验数为 $7$ 和 $12$，取 $x_2$ 进基。三行比值为 $9,4,3$，故 $x_5$ 离基。把第 3 行除以主元 $10$，再消去其他行的 $x_2$ 系数。这时 $x_2=3$，目标值为 $36$，而 $x_1$ 的新检验数是 $7-12(3/10)=17/5$。",
+          "接着让 $x_1$ 进基。三行的比值按原行序为 $40/13,2,10$，故 $x_4$ 离基。把第 2 行除以主元 $5/2$，再消去其余两行的 $x_1$ 系数。目标值增加 $(17/5)\\cdot2=34/5$。"
+        ]
+      },
+      {
+        "heading": "用末表和对偶上界验算",
+        "paragraphs": [
+          "末表非基变量为 $x_4,x_5$，其检验数分别为 $-34/25$ 和 $-13/25$。令它们为零，从末表读出 $x^*=(2,12/5,42/5,0,0)^{\\mathsf T}$ 和 $z^*=214/5$。将该解代回三条原约束即可检查原始可行性。",
+          "把原始三个不等式分别乘以 $0,34/25,13/25$ 后相加，左边恰为 $7x_1+12x_2$，右边为 $20(34/25)+30(13/25)=214/5$。这个全局上界与已知可行解的值一致，独立验证了最优性。"
+        ]
+      },
+      {
+        "heading": "零比值和没有初始可行基的情形",
+        "paragraphs": [
+          "当分母为正而右端为零时，比值零也要参加比较。此时换基可能不改变解或目标值，称为退化换基。若需要防止循环，可用 Bland 规则挑选最小下标的合格进基变量，以及并列候选中下标最小的离基变量。",
+          "没有现成的初始可行基时，可用两阶段法。第一阶段最小化人工变量之和。最优值大于零说明原约束不可行。最优值等于零时，先清理仍在基中的零值人工变量，再用所得可行基恢复原目标。"
+        ]
+      }
+    ],
+    "references": [
+      { "title": "MIT OpenCourseWare · The Simplex Method 1", "url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_lec4/" },
+      { "title": "MIT OpenCourseWare · The Simplex Method 2", "url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_lec5/" }
+    ]
+  },
+  {
     "topic": "supply-chain",
     "slug": "inventory-critical-fractile",
     "title": "单周期订货量为什么由分位数决定",

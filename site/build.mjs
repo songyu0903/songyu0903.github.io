@@ -5,13 +5,14 @@ import { email, escapeHtml as h, github, origin, page, summary } from "./layout.
 import { researchUpdated, topicDefinitions } from "./research-topics.mjs";
 import { renderResearchHub, renderResearchTopic } from "./research-sections.mjs";
 import { mathAssets, mathStyle, renderParagraph } from "./math.mjs";
-import { englishPapers, englishTopics, englishWriting } from "./home-english.mjs";
+import { englishTopics, englishWriting } from "./home-english.mjs";
 import { figureDialog, paperFigure } from "./template-figures.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const notes = JSON.parse(readFileSync(new URL("./notes.json", import.meta.url), "utf8"));
 const writing = JSON.parse(readFileSync(new URL("./writing.json", import.meta.url), "utf8"));
-const papers = JSON.parse(readFileSync(new URL("./papers.json", import.meta.url), "utf8"));
+const papers = JSON.parse(readFileSync(new URL("./paper-readings.json", import.meta.url), "utf8"));
+const archivedPapers = JSON.parse(readFileSync(new URL("./papers.json", import.meta.url), "utf8"));
 const topics = topicDefinitions.map((definition) => {
   const note = notes.find(({ topic }) => topic === definition.slug);
   if (!note) throw new Error(`No note for ${definition.slug}`);
@@ -21,14 +22,19 @@ const topics = topicDefinitions.map((definition) => {
 });
 const topicBySlug = new Map(topics.map((topic) => [topic.slug, topic]));
 const date = researchUpdated;
+const readingUpdated = [date, ...[...papers, ...notes].map((note) => note.updated ?? date)].sort().at(-1);
 const homeStyle = '<link rel="stylesheet" href="/assets/template-figures.css">';
 const output = mathAssets();
 const pages = [];
 
-function register({ title, description, route, section, body, extraStyle, language, kind = "页面", tags = [], text = description }) {
+function register({ title, description, route, section, body, extraStyle, language, updated = date, kind = "页面", tags = [], text = description }) {
   if (output.has(route)) throw new Error(`Duplicate route: ${route}`);
   output.set(route, page({ title, description, route, section, body, extraStyle, language }));
-  pages.push({ kind, title: title === "首页" ? "学术主页" : title, url: route, date, tags, desc: description, text });
+  pages.push({ kind, title: title === "首页" ? "学术主页" : title, url: route, date: updated, tags, desc: description, text });
+}
+
+function timeTag(value) {
+  return value ? `<time datetime="${h(value)}">${h(value)}</time>` : "";
 }
 
 function topicLinks(english) {
@@ -44,10 +50,10 @@ function noteRows(entries) {
   return entries.map((note) => {
     const topic = topicBySlug.get(note.topic);
     const { title, summary } = note;
-    const date = note.paper ? `<time datetime="${note.paper.published}">${note.paper.published}</time>` : "";
+    const category = topic ? `<a class="note-category" href="/research/${topic.slug}/">${h(topic.title)}</a>` : `<span class="note-category">${h(note.category)}</span>`;
     return `
     <li class="note-row" data-glass-row="paper">
-      <div class="note-list-meta"><a class="note-category" href="/research/${topic.slug}/">${h(topic.title)}</a>${date}</div>
+      <div class="note-list-meta">${category}${timeTag(note.paper?.published)}</div>
       <h3><a class="paper-title" href="/notes/${note.slug}/"><span>${h(title)}</span></a></h3>
       <p>${h(summary)}</p>
     </li>`;
@@ -57,15 +63,20 @@ function noteRows(entries) {
 function publicationRows(english) {
   return papers.map((note) => {
     const { slug, topic, paper } = note;
-    const { title, summary } = english ? englishPapers[slug] : note;
+    const { title, summary } = english ? note.english : note;
     const category = english ? englishTopics[topic].title : topicBySlug.get(topic).title;
-    const venue = english ? paper.venue.replace("预印本", "preprint").replace("会议论文", "conference paper") : paper.venue;
+    const { venue, authors } = english ? note.english : paper;
+    const links = [
+      `<a href="/notes/${slug}/">${english ? "Reading notes" : "阅读笔记"}</a>`,
+      ...(paper.url ? [`<a href="${h(paper.url)}">${english ? "Original paper" : "原论文"} <span aria-hidden="true">↗</span></a>`] : []),
+      `<a href="/research/${topic}/">${h(category)}</a>`,
+    ].join('<span aria-hidden="true">/</span>');
     return `<li class="publication-row note-row" data-paper-topic="${topic}" data-glass-row="paper">
       ${paperFigure(slug, title, english)}
       <div class="publication-copy">
         <h3><a class="paper-title" href="/notes/${slug}/"><span>${h(title)}</span></a> <span class="venue-badge">${h(venue)}</span></h3>
-        <p class="publication-authors">${h(paper.authors.join(english ? ", " : "、"))} <span aria-hidden="true">·</span> <time datetime="${h(paper.published)}">${h(paper.published)}</time></p>
-        <div class="publication-links"><a href="/notes/${slug}/">${english ? "Reading notes" : "阅读笔记"}</a><span aria-hidden="true">/</span><a href="${h(paper.url)}">${english ? "Original paper" : "原论文"} <span aria-hidden="true">↗</span></a><span aria-hidden="true">/</span><a href="/research/${topic}/">${h(category)}</a></div>
+        <p class="publication-authors">${h(authors.join(english ? ", " : "、"))}${paper.published ? ` <span aria-hidden="true">·</span> ${timeTag(paper.published)}` : ""}</p>
+        <div class="publication-links">${links}</div>
         <p class="publication-summary">${h(summary)}</p>
       </div>
     </li>`;
@@ -81,8 +92,8 @@ function foundationRows(english) {
     "held-karp-tsp": "Subset dynamic programming for the traveling salesman problem",
   };
   return notes.map((note) => {
-    const topic = (english ? englishTopics[note.topic] : topicBySlug.get(note.topic)).title;
-    const title = english ? englishTitles[note.slug] : note.title;
+    const topic = english ? (englishTopics[note.topic]?.title ?? note.englishCategory) : (topicBySlug.get(note.topic)?.title ?? note.category);
+    const title = english ? (note.englishTitle ?? englishTitles[note.slug]) : note.title;
     return `<li class="news-entry" data-glass-row="list"><span>${h(topic)}</span><a href="/notes/${note.slug}/">${h(title)}</a></li>`;
   }).join("");
 }
@@ -170,7 +181,7 @@ function home(english = false) {
     <ul class="foundation-list">${foundationRows(english)}</ul>
   </section>
   <section id="notes" class="home-section reading-section home-notes" aria-labelledby="notes-title">
-    <div class="home-section-head"><h2 id="notes-title">${english ? "Recent Paper Reading" : "近期论文阅读"}</h2><a href="/notes/">${english ? "All notes" : "全部笔记"} <span aria-hidden="true">↗</span></a></div>
+    <div class="home-section-head"><h2 id="notes-title">${english ? "Paper Readings" : "论文阅读"}</h2><a href="/notes/">${english ? "All notes" : "全部笔记"} <span aria-hidden="true">↗</span></a></div>
     ${paperFilters(english)}
     <ol class="note-list publications" id="publications">${publicationRows(english)}</ol>
   </section>
@@ -198,7 +209,7 @@ function notesIndex() {
     <h1>研究笔记</h1><p>用推导和可复算的算例梳理模型，也记录近期论文的假设、方法和证据。</p>
   </header>
   <section class="notes-archive" aria-labelledby="paper-reading-title">
-    <h2 id="paper-reading-title">近期论文阅读</h2>
+    <h2 id="paper-reading-title">论文阅读</h2>
     <ol class="note-list">${noteRows(papers)}</ol>
   </section>
   <section class="notes-archive" aria-labelledby="foundations-title">
@@ -219,42 +230,64 @@ function writingIndex() {
 </main>`;
 }
 
-function articleSection({ heading, paragraphs, code }, index) {
+function articleSection({ heading, paragraphs, code }, index, headingLevel) {
   const body = paragraphs.map(renderParagraph).join("");
   const example = code ? `<pre><code>${h(code)}</code></pre>` : "";
-  return `<section id="section-${index + 1}" data-glass-row="paper"><h2>${h(heading)}</h2>${body}${example}</section>`;
+  return `<section id="section-${index + 1}" data-glass-row="paper"><${headingLevel}>${h(heading)}</${headingLevel}>${body}${example}</section>`;
 }
 
 function paperDetails(paper) {
   if (!paper) return "";
+  const title = `<cite>${h(paper.title)}</cite>`;
   return `<aside class="paper-details" aria-label="论文出处">
-    <p><a href="${h(paper.url)}"><cite>${h(paper.title)}</cite> <span aria-hidden="true">↗</span></a></p>
-    <p>${h(paper.authors.join("、"))} · ${h(paper.venue)} · <time datetime="${h(paper.published)}">${h(paper.published)}</time></p>
+    <p>${paper.url ? `<a href="${h(paper.url)}">${title} <span aria-hidden="true">↗</span></a>` : title}</p>
+    <p>${h(paper.authors.join("、"))} · ${h(paper.venue)}${paper.published ? ` · ${timeTag(paper.published)}` : ""}</p>
   </aside>`;
 }
 
+function journalRanking(ranking) {
+  return `<dl class="journal-ranking" aria-label="期刊分区">${[["JCR 分区", ranking.jcr], ["中科院分区", ranking.cas]].map(([name, metric]) => `
+    <div><dt>${name}</dt><dd><strong>${h(metric.value)}</strong>${metric.source ? `<a href="${h(metric.source)}">${h(metric.label ?? "分区来源")} <span aria-hidden="true">↗</span></a>` : ""}</dd></div>`).join("")}
+  </dl>`;
+}
+
+function researchProgress(progress) {
+  return `<section id="research-progress" aria-labelledby="research-progress-title">
+    <h2 id="research-progress-title">最新研究进展</h2>
+    <ul class="research-progress">${progress.map(({ title, date, summary, url }) => `
+      <li data-glass-row="list">${timeTag(date)}<h3><a href="${h(url)}">${h(title)} <span aria-hidden="true">↗</span></a></h3>${renderParagraph(summary)}</li>`).join("")}
+    </ul>
+  </section>`;
+}
+
 function noteArticle(note, topic) {
-  const sections = note.blocks.map(articleSection);
+  const paperReading = Boolean(note.ranking);
+  const sections = note.blocks.map((block, index) => articleSection(block, index, paperReading ? "h3" : "h2")).join("");
+  const reading = paperReading ? `<section class="paper-reading" aria-labelledby="reading-notes"><h2 id="reading-notes">论文阅读笔记</h2>${sections}</section>` : sections;
+  const progress = note.progress?.length ? researchProgress(note.progress) : "";
+  const referencesLabel = paperReading ? "相关链接" : "进一步阅读";
   const references = note.references.map(({ title, url }) =>
     `<li><a href="${h(url)}">${h(title)} <span aria-hidden="true">↗</span></a></li>`);
   const toc = note.blocks.map(({ heading }, index) =>
     `<li><a href="#section-${index + 1}">${h(heading)}</a></li>`);
   const breadcrumb = topic
     ? `<a href="/notes/">研究笔记</a><span aria-hidden="true">/</span><a href="/research/${topic.slug}/">${h(topic.title)}</a>`
-    : '<a href="/writing/">排版与科研绘图</a>';
+    : note.category
+      ? `<a href="/notes/">研究笔记</a><span aria-hidden="true">/</span><span>${h(note.category)}</span>`
+      : '<a href="/writing/">排版与科研绘图</a>';
   return `<main id="main" tabindex="-1" class="site-container article-page">
   <header class="page-intro article-intro" data-glass-row="paper">
     <nav class="breadcrumbs" aria-label="当前位置">${breadcrumb}</nav>
     <h1>${h(note.title)}</h1>
     <p>${h(note.summary)}</p>
-    ${note.paper ? paperDetails(note.paper) : `<time datetime="${date}">${date}</time>`}
+    ${note.paper ? `${paperDetails(note.paper)}${paperReading ? journalRanking(note.ranking) : ""}` : timeTag(note.updated ?? date)}
   </header>
   <div class="article-layout">
     <nav class="article-toc" aria-label="本文目录">
-      <p>本文目录</p><ol>${toc.join("")}<li><a href="#references">进一步阅读</a></li></ol>
+      <p>本文目录</p><ol>${toc.join("")}${progress ? '<li><a href="#research-progress">最新研究进展</a></li>' : ""}<li><a href="#references">${referencesLabel}</a></li></ol>
     </nav>
-    <article class="note-text template-article">${sections.join("")}
-      <section id="references" data-glass-row="paper"><h2>进一步阅读</h2><ul class="article-references">${references.join("")}</ul></section>
+    <article class="note-text template-article">${reading}${progress ? `\n      ${progress}` : ""}
+      <section id="references" data-glass-row="paper"><h2>${referencesLabel}</h2><ul class="article-references">${references.join("")}</ul></section>
     </article>
   </div>
 </main>`;
@@ -272,17 +305,17 @@ function about() {
 }
 
 register({
-  title: "首页", description: summary, route: "/", body: home(), extraStyle: homeStyle,
+  title: "首页", description: summary, route: "/", body: home(), extraStyle: homeStyle, updated: readingUpdated,
 });
 register({
   title: "Academic homepage", description: "A mathematics master’s student studying combinatorial optimization and machine learning.",
-  route: "/en/", body: home(true), extraStyle: homeStyle, language: "en",
+  route: "/en/", body: home(true), extraStyle: homeStyle, language: "en", updated: readingUpdated,
 });
 register({
   title: "研究方向", description: "供应链、机器学习、排序与调度、动态规划和旅行商问题。",
   route: "/research/", body: renderResearchHub(topics),
 });
-register({ title: "研究笔记", description: "模型、算例和进一步阅读资料。", route: "/notes/", body: notesIndex() });
+register({ title: "研究笔记", description: "模型、算例和进一步阅读资料。", route: "/notes/", body: notesIndex(), updated: readingUpdated });
 register({ title: "排版与科研绘图", description: "LaTeX、TikZ 和可复现绘图笔记。", route: "/writing/", body: writingIndex() });
 register({ title: "关于", description: summary, route: "/about/", body: about() });
 
@@ -290,17 +323,18 @@ for (const topic of topics) {
   const { title, slug, summary: description, questions } = topic;
   register({
     title, description, route: `/research/${slug}/`, section: "/research/",
-    body: renderResearchTopic(topic, topics), kind: "研究方向", tags: [title],
+    body: renderResearchTopic(topic, topics), kind: "研究方向", tags: [title], updated: readingUpdated,
     text: [description, ...questions].join(" "),
   });
 }
 
-for (const note of [...papers, ...notes]) {
+for (const note of [...papers, ...notes, ...archivedPapers]) {
   const topic = topicBySlug.get(note.topic);
   register({
     title: note.title, description: note.summary, route: `/notes/${note.slug}/`, section: "/notes/",
     body: noteArticle(note, topic), kind: note.paper ? "论文阅读" : "研究笔记",
-    tags: [topic.title, ...(note.relatedTopics ?? []).map((slug) => topicBySlug.get(slug).title)],
+    tags: [topic?.title ?? note.category, ...(note.relatedTopics ?? []).map((slug) => topicBySlug.get(slug).title)],
+    updated: note.updated,
     extraStyle: mathStyle, text: note.blocks.flatMap(({ heading, paragraphs }) => [heading, ...paragraphs]).join(" "),
   });
 }
@@ -317,9 +351,8 @@ output.set("/404.html", page({
   title: "找不到页面", description: "回到学术主页或浏览研究方向。", route: "/404.html",
   body: '<main id="main" tabindex="-1" class="site-container page-intro not-found"><h1>找不到页面</h1><p>这个地址可能已经变更。你可以回到首页，或打开现在的研究方向。</p><div class="home-actions"><a class="button" href="/">返回首页</a><a class="text-link" href="/research/">浏览研究方向 ↗</a></div></main>',
 }));
-const published = new Date(`${date}T00:00:00+08:00`).toUTCString();
-const rss = pages.filter(({ kind }) => ["论文阅读", "研究笔记", "排版与绘图"].includes(kind)).map(({ title, url, desc }) =>
-  `    <item><title>${h(title)}</title><link>${origin}${url}</link><guid>${origin}${url}</guid><description>${h(desc)}</description><pubDate>${published}</pubDate></item>`).join("\n");
+const rss = pages.filter(({ kind }) => ["论文阅读", "研究笔记", "排版与绘图"].includes(kind)).map(({ title, url, desc, date }) =>
+  `    <item><title>${h(title)}</title><link>${origin}${url}</link><guid>${origin}${url}</guid><description>${h(desc)}</description><pubDate>${new Date(`${date}T00:00:00+08:00`).toUTCString()}</pubDate></item>`).join("\n");
 output.set("/index.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>songyu0903 · 研究笔记</title><link>${origin}/notes/</link><description>组合优化与机器学习笔记</description><language>zh-CN</language>
 ${rss}
@@ -328,7 +361,7 @@ ${rss}
 output.set("/search-index.json", JSON.stringify(pages, null, 2) + "\n");
 output.set("/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map(({ url }) => `  <url><loc>${origin}${url}</loc><lastmod>${date}</lastmod></url>`).join("\n")}
+${pages.map(({ url, date }) => `  <url><loc>${origin}${url}</loc><lastmod>${date}</lastmod></url>`).join("\n")}
 </urlset>
 `);
 

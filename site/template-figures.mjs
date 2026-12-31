@@ -21,72 +21,51 @@ function label([x, y], text) {
   return `<span class="paper-symbol" style="${position(x, y)}">${text}</span>`;
 }
 
-function dag() {
-  const start = [14, 52];
-  const upper = [48, 25];
-  const lower = [48, 76];
-  const finish = [85, 52];
-  return line(start, lower, "paper-line-alternate paper-line-arrow")
-    + line(lower, finish, "paper-line-alternate paper-line-arrow")
-    + line(start, upper, "paper-line-arrow") + line(upper, finish, "paper-line-arrow")
-    + point(start, "s") + point(upper, "u") + point(lower, "v") + point(finish, "t");
+function learning() {
+  const inputs = [[18, 23], [18, 50], [18, 77]];
+  const model = [49, 50];
+  const decision = [81, 50];
+  return inputs.map((input) => line(input, model)).join("")
+    + line(model, decision, "paper-line-arrow")
+    + inputs.map((input) => point(input)).join("")
+    + point(model, "f") + point(decision, "x");
 }
 
-function sales() {
-  return `<span class="paper-censored-zone"></span>`
-    + line([17, 81], [88, 81], "paper-line-axis") + line([17, 81], [17, 14], "paper-line-axis")
-    + line([17, 81], [57, 39]) + line([57, 39], [87, 39])
-    + line([57, 39], [57, 81], "paper-line-alternate")
-    + label([58, 90], "Q") + label([91, 89], "D") + label([11, 13], "S")
-    + label([72, 25], "S = Q");
+function coverage() {
+  const facilities = [[36, 52], [65, 44]];
+  const demand = [[16, 31], [25, 72], [45, 35], [49, 72], [76, 24], [82, 62]];
+  return facilities.map(([x, y]) => `<span class="paper-coverage" style="${position(x, y)}"></span>`).join("")
+    + demand.map((node) => `<span class="paper-demand" style="${position(...node)}"></span>`).join("")
+    + facilities.map((node) => point(node, "F")).join("");
 }
 
-function power() {
-  const blocks = [[22, 30, 25], [36, 42, 34], [49, 56, 44], [62, 70, 33], [77, 86, 26]];
-  const cap = [[17, 45], [44, 45], [44, 29], [72, 29], [72, 46], [89, 46]];
-  return line([17, 81], [89, 81], "paper-line-axis") + line([17, 81], [17, 15], "paper-line-axis")
-    + blocks.map(([start, end, height]) =>
-      `<span class="paper-power-block" style="--x:${start}%;--length:${end - start}%;--height:${height}%"></span>`).join("")
-    + cap.slice(1).map((end, index) => line(cap[index], end, "paper-line-cap")).join("")
-    + label([58, 15], "P<sub>max</sub>(t)") + label([91, 89], "t") + label([11, 13], "P");
-}
-
-function route() {
-  const nodes = [[51, 48], [59, 23], [80, 23], [89, 54], [70, 78]];
-  const cells = ["02213", "20231", "22013", "13102", "31320"];
-  return `<span class="paper-heat">${cells.join("").split("").map((shade) =>
-    `<span class="paper-heat-${shade}"></span>`).join("")}</span>`
-    + label([26, 83], "p(e)")
-    + line(nodes[0], nodes[2], "paper-line-alternate") + line(nodes[1], nodes[3], "paper-line-alternate")
-    + line(nodes[2], nodes[4], "paper-line-alternate")
-    + nodes.map((node, index) => line(node, nodes[(index + 1) % nodes.length])).join("")
-    + nodes.map((node) => point(node)).join("");
+function competition() {
+  const upper = [[26, 29], [49, 29], [75, 29]];
+  const lower = [[26, 71], [57, 71], [75, 71]];
+  return line(upper[1], lower[1], "paper-line-alternate")
+    + [upper, lower].map((lane) => line(lane[0], lane[2], "paper-line-arrow")
+    + lane.map((node, index) => point(node, String(index + 1))).join("")).join("")
+    + label([13, 29], "A") + label([13, 71], "B");
 }
 
 const figures = {
-  "reading-dag-all-pairs-essential-edges": {
-    draw: dag,
-    variant: "dag",
-    zh: "示意图。起点 s 经 u 或 v 到达终点 t，两条路径用不同颜色标出。",
-    en: "Schematic. Two directed paths reach t from s, one via u and the other via v.",
+  "machine-learning-for-combinatorial-optimization": {
+    draw: learning,
+    variant: "learning",
+    zh: "示意图。实例和搜索状态的特征进入学习模块 f，其输出用于指导优化决策 x。",
+    en: "Schematic. Features of an instance or search state enter model f, whose output guides decision x.",
   },
-  "paper-censored-newsvendor-2026": {
-    draw: sales,
-    variant: "sales",
-    zh: "示意图。需求 D 达到库存 Q 后，观测销量 S 保持在 Q。",
-    en: "Schematic. Once demand D reaches inventory Q, observed sales S remain at Q.",
+  "deep-learning-geospatial-optimization": {
+    draw: coverage,
+    variant: "coverage",
+    zh: "选址示意图。两个设施及其覆盖范围与若干需求点一起标出。",
+    en: "Facility location schematic showing two facilities, their coverage areas, and demand points.",
   },
-  "paper-peak-power-job-shop-2026": {
-    draw: power,
-    variant: "power",
-    zh: "示意图。作业的功率用矩形表示，阶梯线表示随时间变化的功率上限。",
-    en: "Schematic. Rectangles show job power use below a time-varying step-shaped power cap.",
-  },
-  "paper-tsp-heatmap-guarantee-2026": {
-    draw: route,
-    variant: "route",
-    zh: "示意图。左侧网格表示边预测的热图，右侧表示从候选边中构造的巡回。",
-    en: "Schematic. The left grid represents predictions for candidate edges. The graph shows a tour through selected edges.",
+  "nash-competitive-project-scheduling": {
+    draw: competition,
+    variant: "competition",
+    zh: "竞争调度示意图。两家公司分别安排相同活动，虚线表示可比较同一活动的完成时间。",
+    en: "Competitive scheduling schematic. Two firms schedule the same activities, and the dashed line marks a comparison of completion times.",
   },
 };
 

@@ -1,0 +1,316 @@
+[
+  {
+    "topic": "machine-learning",
+    "slug": "machine-learning-for-combinatorial-optimization",
+    "relatedTopics": ["tsp"],
+    "title": "组合优化问题的机器学习求解方法",
+    "summary": "读郭田德等的综述。从分支变量选择和旅行商问题的热图解码入手，比较学习模型如何参与特征表示、解的构造和改进，以及哪些保证仍由求解器给出。",
+    "paper": {
+      "title": "组合优化问题的机器学习求解方法",
+      "authors": [
+        "郭田德",
+        "李安琪",
+        "韩丛英"
+      ],
+      "venue": "中国科学：数学，55(2)，451–480",
+      "published": "2025-01-17",
+      "url": "https://www.sciengine.com/SSM/doi/10.1360/SSM-2024-0180"
+    },
+    "ranking": {
+      "jcr": {
+        "value": "中文刊未核实 JCR 分区",
+        "label": "中文刊收录说明",
+        "source": "https://www.sciengine.com/SSM/aboutus?scroll=section_3"
+      },
+      "cas": {
+        "value": "2025 版公开表未查到中文刊",
+        "label": "西北农林科技大学公开分区表",
+        "source": "https://ylxy.nwafu.edu.cn/tzgg/8192f9eaa0af46fe9015a5050ccc0fdc.htm"
+      }
+    },
+    "blocks": [
+      {
+        "heading": "先分清学习的环节和迭代的对象",
+        "paragraphs": [
+          "综述第 2 节把算法拆成前端和后端。前端把实例或当前搜索状态编码为特征，后端利用这些特征求解。两部分独立设计且没有统一损失函数时，作者称之为组合学习。用同一模型和损失把表示与求解连起来时，称为融合学习。",
+          "求解过程还有一个独立的划分。完整解迭代由一条已有路线或一个已有分配出发反复改进，部分解迭代则逐步加入节点、边或物品。区分这两条轴线，可以同时说明模型怎样训练，以及算法每一步在改变什么。"
+        ]
+      },
+      {
+        "heading": "分支策略可以学习，定界仍由求解器完成",
+        "paragraphs": [
+          "综述第 3.1.1 节讨论了 Gasse 等的图卷积分支方法。混合整数线性规划可以表示为变量与约束构成的二部图。变量出现在某个约束中时，两类节点之间就有一条边，相关系数进入边特征。网络读取当前节点的求解状态，并通过模仿强分支规则给候选分支变量打分。",
+          "只替换合法的选变量规则时，松弛界、剪枝判据和最优性证书仍由精确求解器负责。判断该策略能否加速，应同时看搜索树节点数和总求解时间，后者还包含特征处理与模型推断的开销。"
+        ]
+      },
+      {
+        "heading": "边热图提供线索，解码器负责组出巡回",
+        "paragraphs": [
+          "综述第 3.2.2 节里的旅行商问题展示了部分解构造。模型可以为每条边给出一个进入巡回的分数，但独立挑选高分边可能形成多个互不连通的短环。贪婪解码、束搜索或受热图引导的搜索负责把局部偏好组织成一条完整巡回。例如，Fu 等先预测若干子图的边热图，把子热图合并后再引导蒙特卡洛树搜索。",
+          "相比之下，完整解改进已经有一条巡回，学习策略只需决定优先尝试哪种调整。比较这两类方法时，需要区分模型评分、得到首个可行解和后续改进各自承担的工作。"
+        ]
+      },
+      {
+        "heading": "把泛化和求解代价放到同一张实验表",
+        "paragraphs": [
+          "综述第 5 节把计算代价、标注困难、泛化性和理论解释列为重要瓶颈。一种可复核的做法是分开报告训练分布内、规模更大以及数据分布变化的测试结果，并分别记录可行率、同时间限额下的目标差距和推断加搜索的总时间。",
+          "这样才能看出学习模块改善的是搜索顺序、初始解质量，还是整个工作流的效率。若方法还宣称能证明最优或给出近似比，应单独注明证书、性能界或保证成立的条件。"
+        ]
+      }
+    ],
+    "progress": [
+      {
+        "title": "Diffusion on a Continuous Latent Space for Contextual Combinatorial Optimization",
+        "date": "2026-12-02",
+        "summary": "arXiv 预印本。扩散模型生成不同的成本向量，再由精确组合优化例程解码为可行解。它把综述展望中的生成方法具体化，并把多样性与可行性分配给不同模块。",
+        "url": "https://arxiv.org/abs/2612.03562"
+      },
+      {
+        "title": "TSP with Predictions: Heatmap to Tour with Provable Guarantees",
+        "date": "2026-07",
+        "summary": "ICML 2026 会议论文。作者为度量旅行商问题设计热图解码算法，将巡回的近似保证与输入预测相对最优巡回的误差联系起来，补上了综述所讨论的热图方法中通常缺失的性能界。",
+        "url": "https://proceedings.mlr.press/v306/elias26a.html"
+      },
+      {
+        "title": "FrontierCO: Real-World and Large-Scale Evaluation of Machine Learning Solvers for Combinatorial Optimization",
+        "date": "2026-04",
+        "summary": "ICLR 2026 会议论文。作者用大规模和真实结构实例，对比 16 个学习型求解器与经典求解器，检验小型合成数据上的表现能否迁移到更难的实例。",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/c131c8875c7b1133ffdad2b53cb10e91-Abstract-Conference.html"
+      }
+    ],
+    "references": [
+      {
+        "title": "郭田德、李安琪、韩丛英 · 期刊原文（DOI 10.1360/SSM-2024-0180）",
+        "url": "https://www.sciengine.com/SSM/doi/10.1360/SSM-2024-0180"
+      },
+      {
+        "title": "Gasse 等 · Exact Combinatorial Optimization with Graph Convolutional Neural Networks",
+        "url": "https://arxiv.org/abs/1906.01629"
+      },
+      {
+        "title": "期刊版本及收录说明 · SCIENTIA SINICA Mathematica",
+        "url": "https://www.sciengine.com/SSM/aboutus?scroll=section_3"
+      },
+      {
+        "title": "Fu 等 · Generalize a Small Pre-trained Model to Arbitrarily Large TSP Instances",
+        "url": "https://ojs.aaai.org/index.php/AAAI/article/view/16916"
+      }
+    ],
+    "english": {
+      "title": "Where Machine Learning Fits into Combinatorial Optimization",
+      "summary": "Notes on Guo, Li, and Han’s survey. Branching and TSP heatmap decoding illustrate how learning can represent instances, construct solutions, or guide improvement, and where algorithmic guarantees come from.",
+      "venue": "Scientia Sinica Mathematica, 55(2), 451–480",
+      "authors": [
+        "Tiande Guo",
+        "Anqi Li",
+        "Congying Han"
+      ]
+    },
+    "updated": "2026-12-31"
+  },
+  {
+    "topic": "machine-learning",
+    "slug": "deep-learning-geospatial-optimization",
+    "relatedTopics": ["tsp"],
+    "title": "基于深度学习的地理空间优化问题算法研究",
+    "summary": "围绕多旅行商、p-中心、p-中值和最大覆盖选址，比较学习分支、贪婪加图卷积、学习交换操作与逐步构造的适用条件。",
+    "paper": {
+      "title": "基于深度学习的地理空间优化问题算法研究",
+      "authors": [
+        "梁浩健"
+      ],
+      "venue": "吉林大学博士学位论文",
+      "published": "2024-06-15"
+    },
+    "ranking": {
+      "jcr": {
+        "value": "不适用（博士学位论文）"
+      },
+      "cas": {
+        "value": "不适用（博士学位论文）"
+      }
+    },
+    "blocks": [
+      {
+        "heading": "阅读导引",
+        "paragraphs": [
+          "梁浩健在吉林大学人工智能学院完成这篇数学博士论文，2024 年 6 月 15 日获授学位。论文第 2 至第 5 章分别处理多旅行商、p-中心、p-中值和最大覆盖选址。阅读时可以先问：模型负责哪一步决策，解的可行性和最优性又由什么来检验？",
+          "三个选址模型都要选出若干设施，差别在于选址目标。p-中心最小化最远需求点到其最近设施的距离，p-中值最小化需求加权的服务总距离，最大覆盖选址最大化服务半径内的需求量。"
+        ]
+      },
+      {
+        "heading": "第 2 章 学习强分支如何选变量",
+        "paragraphs": [
+          "将多旅行商问题写成混合整数线性规划后，把约束和变量作为二部图的两类节点，并按非零系数连边。BiGNN 与融合注意力的 BiGAT 用 SCIP 生成的强分支决策做模仿学习，为分支定界选择变量。标准、最小化最长路线和有界多旅行商问题共用这一思路。",
+          "复核第 2 章时，把强分支一致率和端到端求解时间一起看。一致率衡量对专家动作的模仿，运行时间还受神经网络推断成本和搜索树规模影响。论文表 2.4 中，BiGNN 和 BiGAT 在不同实例上各有快慢。"
+        ]
+      },
+      {
+        "heading": "第 3 章 用图卷积改进 p-中心贪婪解",
+        "paragraphs": [
+          "固定一个服务半径后，可以把覆盖所有需求点转成图上的支配问题。论文以最小支配集方法作精确基准，再将节点坐标、邻接关系和贪婪聚类结果输入图卷积网络，更新聚类后选取设施中心。",
+          "论文对比实验中的图卷积方法比所用精确算法快，解质量也好于所用贪婪基线。这里的优势来自给定实验条件下的速度和误差比较，图卷积训练仍依赖标签。"
+        ]
+      },
+      {
+        "heading": "第 4 章 学习 p-中值局部搜索的交换动作",
+        "paragraphs": [
+          "AIAM 用交互注意力编码需求点与候选设施之间的分配信息，再由移除和插入两个解码器，从已选设施与未选设施中各挑一个点进行交换。这样每次操作都保持设施数不变，可以反复改善已有解。论文用 PPO 训练这项邻域选择策略。",
+          "表 4.3 的 PMP200 消融实验中，两个解码器都启用时，相比随机选取两个点，报告目标值从 16.3282 降至 13.8283，耗时也有所增加。这是同一实验设置下的质量和时间取舍。"
+        ]
+      },
+      {
+        "heading": "第 5 章 根据新增覆盖逐步选址",
+        "paragraphs": [
+          "动态覆盖注意力模型 DCAM 每选一个设施就更新覆盖信息，再据此调整余下候选点的选择概率。论文将逐步选址建模为马尔可夫决策过程，用 REINFORCE 训练，并将构造框架扩展到 p-中值和 p-中心。",
+          "表 5.4 的 MCLP2000 设置中，DCAM 用 1.51 秒得到相对 Gurobi 最优值 5.83% 的差距，后者用时 711.73 秒。表 5.7 表明动态覆盖的不同更新规则会随问题和规模改变效果。对照这些结果时，适合同时记录可行率、最优性差距、端到端时间和训练成本。"
+        ]
+      }
+    ],
+    "progress": [
+      {
+        "title": "CGH-PPO 将图强化学习用于带硬约束的空间覆盖",
+        "date": "2026-12-14",
+        "summary": "Electronics 正式发表。梁浩健为通讯作者。论文在灾后应急通信案例中把异质需求和多类硬约束纳入最大覆盖模型，延伸了博士论文第 5 章关注的选址问题。",
+        "url": "https://www.mdpi.com/2079-9292/15/24/5870"
+      },
+      {
+        "title": "GAT-Metas 用图注意力给传统启发式搜索提供空间信息",
+        "date": "2026-06-15",
+        "summary": "Journal of Geographical Systems 正式发表。Lee 与 Lim 的独立研究用图注意力评分引导初始解和邻域选择，在最大覆盖和 p-中值模型上测试，可与论文第 4、5 章的求解方式对读。",
+        "url": "https://doi.org/10.1007/s10109-026-00499-2"
+      },
+      {
+        "title": "AIAM 的同行评议期刊版本",
+        "date": "2025-04",
+        "summary": "International Journal of Applied Earth Observation and Geoinformation 2025 年 4 月卷次正式发表。梁浩健等的方案对应学位论文第 4 章，期刊文还报告了医疗设施选址案例。",
+        "url": "https://doi.org/10.1016/j.jag.2025.104454"
+      }
+    ],
+    "references": [
+      {
+        "title": "梁浩健｜遥感与数字地球全国重点实验室",
+        "url": "https://www.slrss.cn/kydw/zlyjyjs/202510/t20251009_780823.html"
+      },
+      {
+        "title": "BiGNN：多旅行商问题的学习分支方法",
+        "url": "https://doi.org/10.1016/j.jag.2024.103863"
+      },
+      {
+        "title": "p-中心问题的图卷积求解方法",
+        "url": "https://doi.org/10.3390/ijgi11050270"
+      },
+      {
+        "title": "SpoNet：以强化学习构造设施选址方案",
+        "url": "https://doi.org/10.1080/17538947.2023.2299211"
+      }
+    ],
+    "english": {
+      "title": "Four Deep Learning Approaches to Geospatial Optimization",
+      "summary": "Compares learned branching, greedy methods with graph convolution, learned facility swaps, and sequential construction for routing and facility location.",
+      "venue": "Doctoral dissertation, Jilin University",
+      "authors": [
+        "Haojian Liang"
+      ]
+    },
+    "updated": "2026-12-31"
+  },
+  {
+    "topic": "scheduling",
+    "slug": "nash-competitive-project-scheduling",
+    "title": "竞争性项目调度中的纳什均衡",
+    "summary": "两家企业分别完成同一张项目图，按活动完工先后分奖金。Averbakh 用一组可逐项检查的区间不等式刻画纯纳什均衡，并给出倒拓扑构造算法。",
+    "paper": {
+      "title": "Nash equilibria in competitive project scheduling",
+      "authors": [
+        "Igor Averbakh"
+      ],
+      "venue": "European Journal of Operational Research 205(3), 552-556",
+      "published": "2010-09-16",
+      "url": "https://doi.org/10.1016/j.ejor.2010.02.012"
+    },
+    "blocks": [
+      {
+        "heading": "同一张项目图，两套独立的排程",
+        "paragraphs": [
+          "两家企业从零时刻开工，各自执行同一个有向无环图 $G=(V,E)$。每家一次只做一项活动，工序不可中断，按可行拓扑序连续加工。同一活动 $a$ 在两家的工时都是 $p_a>0$，先完成的一家得奖金 $r_a>0$。",
+          "活动同时完成时，论文分别研究平局均分和企业 1 独得奖金两种规则。两家总奖金始终为 $R=\\sum_{a\\in V}r_a$。纯纳什均衡要求固定对手的排程后，任何一方都无法通过独自换成另一条可行拓扑序提高总奖金。"
+        ]
+      },
+      {
+        "heading": "平局均分给出了保底门槛",
+        "paragraphs": [
+          "记 $A(x,y)$ 为企业 1 使用 $x$、企业 2 使用 $y$ 时企业 1 的奖金。均分规则下，任一方复制对手都能拿到 $R/2$，因此纯均衡的两家奖金都等于 $R/2$。又因为总奖金额固定，对手的最优回应会把 $A(x,y)$ 压到 $Z(x)=\\min_y A(x,y)$。",
+          "论文称 $Z(x)=R/2$ 的可行拓扑序为纳什序列。若找到这样的 $x$，两家同用 $x$ 就是纯均衡。判定均衡是否存在，因而可以转化为寻找一条能保住一半奖金的顺序。"
+        ]
+      },
+      {
+        "heading": "用活动与其首个直接后继之间的区间检验",
+        "paragraphs": [
+          "将项目归约到只有一个终点 $q$。对每个 $a\\ne q$，令 $\\mu_x(a)$ 为序列 $x$ 中最早出现的直接后继，$I_x(a)$ 为严格位于 $a$ 与 $\\mu_x(a)$ 之间的活动集合。定理 1 说明，在平局均分模型中，$x$ 是纳什序列，当且仅当每项非终点活动都满足性质 P。",
+          "$$r_a\\ge\\sum_{b\\in I_x(a)}r_b\\qquad(a\\ne q).$$",
+          "如果某个区间的奖金和超过 $r_a$，对手就可把 $a$ 移到其首个直接后继紧前。区间里的活动会提前完成，$a$ 会延后，对手比双方同序时多得区间奖金与 $r_a$ 之差的一半。反过来，论文证明每项被对方抢先完成的活动都可以由某个我方先完成活动的区间覆盖，再用性质 P 比较两类奖金的总额。",
+          "例如，$a,b$ 都指向终点 $q$，三项工时均为 1，奖金依次是 5、3、2。两家同用 $(a,b,q)$ 各得 5，单边改成 $(b,a,q)$ 只得 $3+2/2=4$。这里唯一需要实质检查的是 $a$ 能否抵住区间里的 $b$。"
+        ]
+      },
+      {
+        "heading": "倒着构造候选，再检查稳定性",
+        "paragraphs": [
+          "奖励互异时，从终点开始向前填序列，每一步从剩余图的汇点中取奖金最小的一项。这个必要条件给出唯一候选，然后逐项验证性质 P。奖励并列时，原文把两个并列最小汇点保留为相邻二元组，用直接后继和性质 P 的相容性决定组内次序。若当前有三个或更多并列最小汇点，可据此排除可行的纳什序列。",
+          "两种算法都在 $O(n\\log n+m)$ 时间内找到纯均衡或判定不存在，其中 $n$ 和 $m$ 分别是节点数和约束边数。这个结论适用于同工时、单机和平局均分的模型。若平局奖金全给企业 1，文中的存在条件变为活动偏序是一条链。论文提供定理和复杂度证明，实践中的异质工时或奖励预测还需单独建模。"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "title": "Averbakh, Nash equilibria in competitive project scheduling（原文）",
+        "url": "https://doi.org/10.1016/j.ejor.2010.02.012"
+      },
+      {
+        "title": "Averbakh and Lebedev, Project scheduling under competition（前作）",
+        "url": "https://doi.org/10.1002/nav.20091"
+      }
+    ],
+    "ranking": {
+      "jcr": {
+        "value": "2026 版（2025 数据）Q1，运筹学与管理科学 11/109",
+        "source": "https://biblio.ugent.be/publication/01JKZTAPE0K6QWT0ZJB1ASYJVQ",
+        "label": "根特大学学术数据库"
+      },
+      "cas": {
+        "value": "2025 升级版管理学大类第 2 区，非 Top",
+        "source": "https://libcasjqt.scau.edu.cn/?keyword=0377-2217",
+        "label": "华南农业大学图书馆"
+      }
+    },
+    "progress": [
+      {
+        "title": "A scheduling game on parallel batch machines with setup cost",
+        "date": "2025-12-09",
+        "summary": "相邻研究。在线发表于 2025 年，编入 Journal of Scheduling 2026 年第 29 卷第 2 期。独立作业各自选择机器，在 0–1 启动成本分摊规则和最长工时优先的贪心分批机制下可保证纯均衡，作者还给出了最坏均衡效率的界。",
+        "url": "https://doi.org/10.1007/s10951-025-00863-y"
+      },
+      {
+        "title": "Nash equilibrium solutions in multi-agent project scheduling with milestones",
+        "date": "2021-10-01",
+        "summary": "项目调度均衡的后续研究，已发表于 European Journal of Operational Research。代理人分担同一项目的不同活动并选择工期，作者用延迟约束生成求最短工期的均衡，并计算检验里程碑奖励的作用。",
+        "url": "https://doi.org/10.1016/j.ejor.2021.01.023"
+      },
+      {
+        "title": "Competitive Project Scheduling on Two Unbounded Parallel Batch Machines",
+        "date": "2017-11-27",
+        "summary": "直接沿用按完工先后分奖金的竞争机制，改用两台不限批容量的机器。论文于 2017 年上线并编入 2018 年卷期，分别给出固定竞争对手排程时的最优回应，以及企业 1 最大化保底奖金的算法。",
+        "url": "https://doi.org/10.1007/s40305-017-0180-4"
+      }
+    ],
+    "english": {
+      "title": "Pure Nash equilibria in competitive project scheduling",
+      "summary": "Two firms schedule the same set of precedence-constrained activities and compete for completion rewards. The paper characterizes pure Nash equilibria through interval inequalities and constructs a candidate by working backward through the project graph.",
+      "venue": "European Journal of Operational Research 205(3), 552-556",
+      "authors": [
+        "Igor Averbakh"
+      ]
+    },
+    "updated": "2026-12-31"
+  }
+]

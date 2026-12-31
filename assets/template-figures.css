@@ -54,16 +54,15 @@
   text-align: left;
 }
 
-.paper-figure-sales { --figure-panel: #edf3e9; --figure-ink: #334f42; --figure-edge: #30694e; --figure-faint: #82a08f; }
-.paper-figure-power { --figure-panel: #faf0e6; --figure-ink: #674d3c; --figure-edge: #9b5837; --figure-faint: #ba9b82; }
-.paper-figure-route { --figure-panel: #edf0f8; --figure-ink: #464a71; --figure-edge: #576699; --figure-faint: #a1aaca; --figure-node-size: 5.9%; }
+.paper-figure-coverage { --figure-panel: #edf3e9; --figure-ink: #334f42; --figure-edge: #30694e; --figure-faint: #82a08f; }
+.paper-figure-competition { --figure-panel: #edf0f8; --figure-ink: #464a71; --figure-edge: #576699; --figure-faint: #a1aaca; }
 
-.paper-line, .paper-point, .paper-symbol, .paper-power-block {
+.paper-line, .paper-point, .paper-symbol, .paper-coverage, .paper-demand {
   position: absolute;
   left: var(--x);
 }
 
-.paper-line, .paper-point, .paper-symbol { top: var(--y); }
+.paper-line, .paper-point, .paper-symbol, .paper-coverage, .paper-demand { top: var(--y); }
 
 .paper-line {
   width: var(--length);
@@ -74,9 +73,7 @@
   color: var(--figure-edge);
 }
 
-.paper-line-axis { height: max(1px, .48cqw); color: var(--figure-faint); }
 .paper-line-alternate { color: var(--figure-faint); background: repeating-linear-gradient(to right, currentColor 0 3cqw, transparent 3cqw 4.25cqw); }
-.paper-line-cap { height: max(1px, .92cqw); }
 
 .paper-line-arrow::after {
   position: absolute;
@@ -108,36 +105,13 @@
   transform: translate(-50%, -50%);
 }
 
-.paper-symbol sub { font-size: .68em; }
-.paper-censored-zone { position: absolute; top: 39%; bottom: 19%; left: 57%; width: 30%; background: #6c9d8130; }
-
-.paper-power-block {
-  bottom: 19%;
-  width: var(--length);
-  height: var(--height);
-  border: max(1px, .58cqw) solid #a9744d;
-  border-bottom: 0;
-  background: #d7955e60;
-}
-
-.paper-heat {
-  position: absolute;
-  top: 22%;
-  left: 10%;
-  display: grid;
-  grid-template: repeat(5, 1fr) / repeat(5, 1fr);
-  gap: 1px;
-  width: 31%;
+.paper-coverage, .paper-demand {
   aspect-ratio: 1;
-  padding: 1px;
-  border-radius: 3px;
-  background: #f6f6fc;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
 }
-
-.paper-heat-0 { background: #e4e7f3; }
-.paper-heat-1 { background: #a0add1; }
-.paper-heat-2 { background: #bfc8e2; }
-.paper-heat-3 { background: #626fa1; }
+.paper-coverage { width: 43%; border: 1px dashed var(--figure-edge); background: #73a48924; }
+.paper-demand { width: 3.6%; background: var(--figure-edge); }
 
 .paper-figure-dialog {
   width: min(680px, calc(100% - 30px));

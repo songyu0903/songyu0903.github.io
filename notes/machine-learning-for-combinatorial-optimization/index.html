@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>组合优化问题的机器学习求解方法 · Opt.sy</title>
+  <meta name="description" content="读郭田德等的综述。从分支变量选择和旅行商问题的热图解码入手，比较学习模型如何参与特征表示、解的构造和改进，以及哪些保证仍由求解器给出。">
+  <link rel="canonical" href="https://songyu0903.github.io/notes/machine-learning-for-combinatorial-optimization/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="研究笔记" href="/index.xml">
+  <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/academic.css">
+  <link rel="stylesheet" href="/assets/template.css">
+  <link rel="stylesheet" href="/assets/template-inner.css">
+  <link rel="stylesheet" href="/assets/math/katex.min.css">
+  <link rel="stylesheet" href="/assets/template-rim.css">
+  <script>try { if (localStorage.getItem("opt-home-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (_) {}</script>
+</head>
+<body id="top" class="template-page inner-page">
+  <a class="skip-nav" href="#main">跳到主要内容</a>
+  <canvas class="ascii-canvas" id="ascii-flow" aria-hidden="true"></canvas>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="site-container site-top">
+      <a class="site-brand glass-monogram" href="/" aria-label="songyu0903 的学术主页">
+        <canvas width="96" height="96" aria-hidden="true">Opt.sy</canvas>
+      </a>
+      <nav aria-label="主导航" class="site-nav glass-nav"><a href="/">简介</a><a href="/notes/" aria-current="location">论文阅读</a><a href="/research/">研究方向</a><a href="/writing/">排版与绘图</a></nav>
+      <div class="home-tools"><a class="language-switch" href="/en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a><button class="ascii-toggle" type="button" aria-controls="ascii-flow" data-play-label="播放动画" data-pause-label="暂停动画" hidden><span class="ascii-toggle-icon" aria-hidden="true"></span><span data-motion-label>暂停动画</span></button><button class="home-theme" type="button" data-light-label="切换浅色主题" data-dark-label="切换深色主题" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="theme-moon" d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg><span class="home-sr-only" data-theme-label>切换深色主题</span></button></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="site-container article-page">
+  <header class="page-intro article-intro" data-glass-row="paper">
+    <nav class="breadcrumbs" aria-label="当前位置"><a href="/notes/">研究笔记</a><span aria-hidden="true">/</span><a href="/research/machine-learning/">机器学习</a></nav>
+    <h1>组合优化问题的机器学习求解方法</h1>
+    <p>读郭田德等的综述。从分支变量选择和旅行商问题的热图解码入手，比较学习模型如何参与特征表示、解的构造和改进，以及哪些保证仍由求解器给出。</p>
+    <aside class="paper-details" aria-label="论文出处">
+    <p><a href="https://www.sciengine.com/SSM/doi/10.1360/SSM-2024-0180"><cite>组合优化问题的机器学习求解方法</cite> <span aria-hidden="true">↗</span></a></p>
+    <p>郭田德、李安琪、韩丛英 · 中国科学：数学，55(2)，451–480 · <time datetime="2025-01-17">2025-01-17</time></p>
+  </aside><dl class="journal-ranking" aria-label="期刊分区">
+    <div><dt>JCR 分区</dt><dd><strong>中文刊未核实 JCR 分区</strong><a href="https://www.sciengine.com/SSM/aboutus?scroll=section_3">中文刊收录说明 <span aria-hidden="true">↗</span></a></dd></div>
+    <div><dt>中科院分区</dt><dd><strong>2025 版公开表未查到中文刊</strong><a href="https://ylxy.nwafu.edu.cn/tzgg/8192f9eaa0af46fe9015a5050ccc0fdc.htm">西北农林科技大学公开分区表 <span aria-hidden="true">↗</span></a></dd></div>
+  </dl>
+  </header>
+  <div class="article-layout">
+    <nav class="article-toc" aria-label="本文目录">
+      <p>本文目录</p><ol><li><a href="#section-1">先分清学习的环节和迭代的对象</a></li><li><a href="#section-2">分支策略可以学习，定界仍由求解器完成</a></li><li><a href="#section-3">边热图提供线索，解码器负责组出巡回</a></li><li><a href="#section-4">把泛化和求解代价放到同一张实验表</a></li><li><a href="#research-progress">最新研究进展</a></li><li><a href="#references">相关链接</a></li></ol>
+    </nav>
+    <article class="note-text template-article"><section class="paper-reading" aria-labelledby="reading-notes"><h2 id="reading-notes">论文阅读笔记</h2><section id="section-1" data-glass-row="paper"><h3>先分清学习的环节和迭代的对象</h3><p>综述第 2 节把算法拆成前端和后端。前端把实例或当前搜索状态编码为特征，后端利用这些特征求解。两部分独立设计且没有统一损失函数时，作者称之为组合学习。用同一模型和损失把表示与求解连起来时，称为融合学习。</p><p>求解过程还有一个独立的划分。完整解迭代由一条已有路线或一个已有分配出发反复改进，部分解迭代则逐步加入节点、边或物品。区分这两条轴线，可以同时说明模型怎样训练，以及算法每一步在改变什么。</p></section><section id="section-2" data-glass-row="paper"><h3>分支策略可以学习，定界仍由求解器完成</h3><p>综述第 3.1.1 节讨论了 Gasse 等的图卷积分支方法。混合整数线性规划可以表示为变量与约束构成的二部图。变量出现在某个约束中时，两类节点之间就有一条边，相关系数进入边特征。网络读取当前节点的求解状态，并通过模仿强分支规则给候选分支变量打分。</p><p>只替换合法的选变量规则时，松弛界、剪枝判据和最优性证书仍由精确求解器负责。判断该策略能否加速，应同时看搜索树节点数和总求解时间，后者还包含特征处理与模型推断的开销。</p></section><section id="section-3" data-glass-row="paper"><h3>边热图提供线索，解码器负责组出巡回</h3><p>综述第 3.2.2 节里的旅行商问题展示了部分解构造。模型可以为每条边给出一个进入巡回的分数，但独立挑选高分边可能形成多个互不连通的短环。贪婪解码、束搜索或受热图引导的搜索负责把局部偏好组织成一条完整巡回。例如，Fu 等先预测若干子图的边热图，把子热图合并后再引导蒙特卡洛树搜索。</p><p>相比之下，完整解改进已经有一条巡回，学习策略只需决定优先尝试哪种调整。比较这两类方法时，需要区分模型评分、得到首个可行解和后续改进各自承担的工作。</p></section><section id="section-4" data-glass-row="paper"><h3>把泛化和求解代价放到同一张实验表</h3><p>综述第 5 节把计算代价、标注困难、泛化性和理论解释列为重要瓶颈。一种可复核的做法是分开报告训练分布内、规模更大以及数据分布变化的测试结果，并分别记录可行率、同时间限额下的目标差距和推断加搜索的总时间。</p><p>这样才能看出学习模块改善的是搜索顺序、初始解质量，还是整个工作流的效率。若方法还宣称能证明最优或给出近似比，应单独注明证书、性能界或保证成立的条件。</p></section></section>
+      <section id="research-progress" aria-labelledby="research-progress-title">
+    <h2 id="research-progress-title">最新研究进展</h2>
+    <ul class="research-progress">
+      <li data-glass-row="list"><time datetime="2026-12-02">2026-12-02</time><h3><a href="https://arxiv.org/abs/2612.03562">Diffusion on a Continuous Latent Space for Contextual Combinatorial Optimization <span aria-hidden="true">↗</span></a></h3><p>arXiv 预印本。扩散模型生成不同的成本向量，再由精确组合优化例程解码为可行解。它把综述展望中的生成方法具体化，并把多样性与可行性分配给不同模块。</p></li>
+      <li data-glass-row="list"><time datetime="2026-07">2026-07</time><h3><a href="https://proceedings.mlr.press/v306/elias26a.html">TSP with Predictions: Heatmap to Tour with Provable Guarantees <span aria-hidden="true">↗</span></a></h3><p>ICML 2026 会议论文。作者为度量旅行商问题设计热图解码算法，将巡回的近似保证与输入预测相对最优巡回的误差联系起来，补上了综述所讨论的热图方法中通常缺失的性能界。</p></li>
+      <li data-glass-row="list"><time datetime="2026-04">2026-04</time><h3><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c131c8875c7b1133ffdad2b53cb10e91-Abstract-Conference.html">FrontierCO: Real-World and Large-Scale Evaluation of Machine Learning Solvers for Combinatorial Optimization <span aria-hidden="true">↗</span></a></h3><p>ICLR 2026 会议论文。作者用大规模和真实结构实例，对比 16 个学习型求解器与经典求解器，检验小型合成数据上的表现能否迁移到更难的实例。</p></li>
+    </ul>
+  </section>
+      <section id="references" data-glass-row="paper"><h2>相关链接</h2><ul class="article-references"><li><a href="https://www.sciengine.com/SSM/doi/10.1360/SSM-2024-0180">郭田德、李安琪、韩丛英 · 期刊原文（DOI 10.1360/SSM-2024-0180） <span aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/1906.01629">Gasse 等 · Exact Combinatorial Optimization with Graph Convolutional Neural Networks <span aria-hidden="true">↗</span></a></li><li><a href="https://www.sciengine.com/SSM/aboutus?scroll=section_3">期刊版本及收录说明 · SCIENTIA SINICA Mathematica <span aria-hidden="true">↗</span></a></li><li><a href="https://ojs.aaai.org/index.php/AAAI/article/view/16916">Fu 等 · Generalize a Small Pre-trained Model to Arbitrarily Large TSP Instances <span aria-hidden="true">↗</span></a></li></ul></section>
+    </article>
+  </div>
+</main>
+  <footer id="closing" class="site-footer home-closing" aria-labelledby="closing-title">
+    <img class="closing-image" src="/assets/closing-alpine.webp" alt="" loading="lazy" decoding="async">
+    <div class="site-container closing-content">
+      <h2 id="closing-title">继续探索</h2>
+      <p>关于优化、学习与算法的笔记。</p>
+      <div class="closing-actions">
+        <a href="mailto:sy020903@163.com">邮件联系 <span aria-hidden="true">↗</span></a>
+        <a href="#top">返回顶部 <span aria-hidden="true">↑</span></a>
+      </div>
+      <div class="closing-identity">
+        <p>Opt.sy <span>· songyu0903</span></p>
+        <nav aria-label="页脚导航">
+          <a href="/about/">关于本站</a><a href="/index.xml">RSS</a><a href="https://github.com/w-r-s/w-r-s.github.io">王荣胜的模板</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="/assets/ascii-ocean.js"></script>
+  <script type="module" src="/assets/home-glass.js"></script>
+  <script type="module" src="/assets/home-controls.js"></script>
+  <script type="module" src="/assets/template-rim.js"></script>
+  <script type="module" src="/assets/template-mark.js"></script>
+</body>
+</html>

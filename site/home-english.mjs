@@ -21,25 +21,6 @@ export const englishTopics = {
   },
 };
 
-export const englishPapers = {
-  "reading-dag-all-pairs-essential-edges": {
-    title: "Why Compare Degrees in an All-Pairs Shortest Paths Recurrence?",
-    summary: "Starting from essential edges in a directed acyclic graph, I trace how two equivalent recurrences reduce the number of candidates and check the tie case on a four-vertex example.",
-  },
-  "paper-censored-newsvendor-2026": {
-    title: "How Randomized Replenishment Helps Learn Demand from Sales",
-    summary: "A reading note on a 2026 newsvendor preprint, focusing on what extra inventory reveals about demand and how much it costs to obtain that information.",
-  },
-  "paper-peak-power-job-shop-2026": {
-    title: "When Idle Machines Cannot Start: Job Shop Scheduling Under Peak Power Constraints",
-    summary: "Two exact formulations show how time-varying power limits affect job shop schedules and how to recheck the feasibility of existing benchmark schedules.",
-  },
-  "paper-tsp-heatmap-guarantee-2026": {
-    title: "From Edge Probabilities to Tours: TSP with Predictions and Guarantees",
-    summary: "This ICML 2026 reading note traces how a heatmap changes the spanning tree, when the approximation guarantee applies, and which decoder produced the reported results.",
-  },
-};
-
 export const englishWriting = {
   "latex-equation-alignment": {
     title: "Aligning, Numbering, and Referencing Multiline Derivations in LaTeX",

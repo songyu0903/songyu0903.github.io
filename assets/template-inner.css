@@ -151,6 +151,41 @@
   margin-top: .2em;
 }
 
+.journal-ranking {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem;
+  margin: .85rem 0 0;
+}
+
+.journal-ranking > div {
+  padding: .7rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.journal-ranking dt { color: var(--muted); font-size: .83rem; }
+.journal-ranking dd { margin: .2rem 0 0; }
+.journal-ranking strong { font-weight: 550; }
+.journal-ranking a { display: block; width: fit-content; margin-top: .2rem; font-size: .82rem; }
+
+.inner-page .paper-reading > section { margin-top: 1.35rem; }
+.inner-page .template-article :is(.paper-reading, .research-progress) h3 {
+  margin: 0 0 .4rem;
+  color: var(--ink);
+  font: 550 1.15rem/1.45 var(--site-font);
+}
+
+.research-progress { margin: 0; padding: 0; list-style: none; }
+.research-progress li { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.research-progress time { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.inner-page .research-progress p { margin: .35rem 0 0; color: var(--secondary); font-size: .94rem; }
+
+@media (max-width: 510px) {
+  .journal-ranking { grid-template-columns: minmax(0, 1fr); }
+}
+
 .inner-page .article-layout {
   display: block;
   min-width: 0;
